@@ -5,7 +5,6 @@
 <meta name="theme-color" content="#0d0d0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/edificio.jpg">
 <style>
 :root{
   --negro:#0d0d0c;--carbon:#1d1c1a;--grafito:#3a3834;--piedra:#7d776d;
@@ -23,21 +22,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .script{font-family:var(--script);font-weight:400;letter-spacing:0;text-transform:none}
 
 /* ───────── INTRO ───────── */
-#intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden}
-#intro .frame{position:absolute;transform-origin:0 0;will-change:transform,filter;opacity:0;transition:opacity .9s ease}
+#intro{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;animation:introOut .9s ease 5.2s forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+/* el frame tiene el tamaño de la foto; el objetivo (ventana @ByOne) está en 66.5% / 28.5% */
+#intro .frame{position:absolute;left:50%;top:50%;width:max(100vw,56.12vh);aspect-ratio:1166/2078;
+  transform-origin:66.5% 28.5%;will-change:transform,filter;
+  transform:translate(-50%,-50%);animation:zoomIn 4.4s cubic-bezier(.55,0,.35,1) .5s both}
+@media (min-aspect-ratio:4/5){#intro .frame{width:auto;height:104vh}}
 #intro .frame img{width:100%;height:100%;object-fit:cover}
-#intro.ready .frame{opacity:1}
+@keyframes zoomIn{
+  0%{transform:translate(-50%,-50%) scale(1);filter:brightness(.85)}
+  28%{transform:translate(-50%,-50%) scale(1.06);filter:brightness(.95)}
+  62%{transform:translate(-50%,-50%) translate(-9.9%,12.9%) scale(2.4);filter:brightness(1.05) blur(0px)}
+  100%{transform:translate(-50%,-50%) translate(-16.5%,21.5%) scale(16);filter:brightness(1.7) blur(10px)}
+}
 #intro .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%)}
-#intro .light{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--blanco) 0%,var(--crema) 45%,var(--hueso) 100%);opacity:0;pointer-events:none}
-#intro .hud{position:absolute;left:0;right:0;bottom:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;color:var(--crema);pointer-events:none;opacity:0;transition:opacity .8s ease .3s}
-#intro.ready .hud{opacity:1}
+#intro .light{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--blanco) 0%,var(--crema) 45%,var(--hueso) 100%);opacity:0;pointer-events:none;animation:flash 4.4s ease-in .5s forwards}
+@keyframes flash{0%,70%{opacity:0}100%{opacity:1}}
+#intro .hud{position:absolute;left:0;right:0;bottom:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;color:var(--crema);pointer-events:none;animation:fadeIn .8s ease .3s both}
+@keyframes fadeIn{from{opacity:0}}
 .hud .where{font-size:10px;letter-spacing:.32em;text-transform:uppercase;line-height:1.9}
 .hud .where b{display:block;font-weight:600;font-size:12px;letter-spacing:.28em}
 .floor{text-align:right;font-size:10px;letter-spacing:.32em;text-transform:uppercase}
 .floor b{display:block;font-size:44px;font-weight:300;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
 .floor b sup{font-size:.4em;vertical-align:top;margin-left:2px}
 #skip{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:3;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--crema);border:1px solid rgba(245,239,227,.35);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px)}
-#intro.out{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+#intro.out{animation:introOut .6s ease forwards}
 
 /* ───────── DEMO BAR / NAV ───────── */
 .demo{background:var(--negro);color:var(--hueso);font-size:11px;text-align:center;padding:7px 12px;letter-spacing:.04em}
@@ -79,9 +89,9 @@ nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-con
   .hero-foot{grid-template-columns:1fr 1fr 1fr;gap:10px}
   .hero-foot div{font-size:9px;letter-spacing:.12em}.hero-foot b{font-size:11px}
 }
-.rise{opacity:0;transform:translateY(28px)}
-body.go .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1ms)}
-@keyframes rise{to{opacity:1;transform:none}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(5300ms + var(--d,0) * 1ms)}
+body.skipped .rise{animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
 
 /* ───────── MARQUEE ───────── */
 .marquee{background:var(--negro);color:var(--hueso);overflow:hidden;white-space:nowrap;padding:16px 0}
@@ -192,15 +202,17 @@ body.bag-open .drawer{transform:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--negro);color:var(--marfil);padding:12px 20px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:all .35s ease;z-index:70;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
   .marquee .track{animation:none}
+  #intro{display:none}
   .reveal,.rise{opacity:1!important;transform:none!important;animation:none!important}
 }
 </style></head>
-<body class="locked">
+<body>
+<script>document.documentElement.classList.add('js')</script>
 
 <!-- INTRO: el edificio Uptown Drei y zoom al 10° piso -->
 <div id="intro" aria-hidden="true">
@@ -397,52 +409,20 @@ const tr=$('track');tr.innerHTML+=tr.innerHTML;
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
 
-/* ───────── INTRO: zoom hacia el 10° piso ───────── */
+/* ───────── INTRO: la animación es CSS; acá solo contador, saltar y bloqueo de scroll ───────── */
 (function(){
-  const intro=$('intro'),frame=intro.querySelector('.frame'),img=frame.querySelector('img'),light=intro.querySelector('.light'),floorN=$('floorN');
-  const T={x:.665,y:.285};            // ventana de @ByOne en la foto (fracción)
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let done=false,anims=[],raf;
-  function finish(){
-    if(done)return;done=true;anims.forEach(a=>a.cancel&&a.finish&&a.finish());cancelAnimationFrame(raf);
-    intro.classList.add('out');document.body.classList.remove('locked');document.body.classList.add('go');
-    setTimeout(()=>intro.remove(),1000);
-  }
-  $('skip').onclick=finish;
-  if(reduce){finish();return}
-  function layout(){
-    const W=innerWidth,H=innerHeight,ar=img.naturalWidth/img.naturalHeight||.561;
-    // móvil: cubrir pantalla; escritorio: foto completa a lo alto (el cielo negro se funde)
-    let w,h;
-    if(W/H<.8){ if(W/H>ar){w=W;h=W/ar}else{h=H;w=H*ar} }
-    else { h=H*1.04;w=h*ar }
-    const left=(W-w)/2,top=(H-h)/2;
-    Object.assign(frame.style,{width:w+'px',height:h+'px',left:left+'px',top:top+'px'});
-    return {W,H,w,h,left,top};
-  }
-  function run(){
-    const L=layout();
-    const ox=T.x*L.w,oy=T.y*L.h;           // punto objetivo dentro del frame
-    const dx=L.W/2-(L.left+ox),dy=L.H/2-(L.top+oy);
-    frame.style.transformOrigin=`${ox}px ${oy}px`;
-    intro.classList.add('ready');
-    const Z=Math.max(14,L.W/L.w*16);
-    const zoom=frame.animate([
-      {transform:'translate(0,0) scale(1)',filter:'brightness(.85) blur(0px)',offset:0},
-      {transform:'translate(0,0) scale(1.06)',filter:'brightness(.95) blur(0px)',offset:.28},
-      {transform:`translate(${dx*.6}px,${dy*.6}px) scale(2.4)`,filter:'brightness(1.05) blur(0px)',offset:.62},
-      {transform:`translate(${dx}px,${dy}px) scale(${Z})`,filter:'brightness(1.7) blur(10px)',offset:1}
-    ],{duration:4200,delay:400,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'});
-    const flash=light.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:4200,delay:400,easing:'ease-in',fill:'forwards'});
-    anims=[zoom,flash];
-    // contador de ascensor 01 → 10
-    const t0=performance.now()+1300,dur=2900;
-    (function tick(t){const k=Math.min(1,Math.max(0,(t-t0)/dur));const f=1+Math.round(9*(1-Math.pow(1-k,2)));
-      floorN.innerHTML=String(f).padStart(2,'0')+(f===10?'<sup>°</sup>':'');if(k<1&&!done)raf=requestAnimationFrame(tick)})(performance.now());
-    zoom.onfinish=()=>setTimeout(finish,250);
-  }
-  if(img.complete&&img.naturalWidth)requestAnimationFrame(run);else{img.onload=run;img.onerror=finish}
-  setTimeout(finish,9000); // red de seguridad
+  const intro=$('intro'),floorN=$('floorN');if(!intro)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();return}
+  let done=false;document.body.classList.add('locked');
+  function finish(skip){if(done)return;done=true;document.body.classList.remove('locked');
+    if(skip){intro.classList.add('out');document.body.classList.add('skipped')}
+    setTimeout(()=>intro.remove(),skip?700:1000)}
+  $('skip').onclick=()=>finish(true);
+  intro.addEventListener('animationend',e=>{if(e.target===intro)finish(false)});
+  setTimeout(()=>finish(false),6300);
+  const t0=performance.now()+1300,dur=2900;
+  (function tick(t){const k=Math.min(1,Math.max(0,(t-t0)/dur)),f=1+Math.round(9*(1-Math.pow(1-k,2)));
+    floorN.innerHTML=String(f).padStart(2,'0')+(f===10?'<sup>°</sup>':'');if(k<1&&!done)requestAnimationFrame(tick)})(performance.now());
 })();
 </script>
 </body></html>
