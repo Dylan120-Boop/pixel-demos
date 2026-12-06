@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat Style · Ropa americana insana · Santa Cruz</title>
+<meta name="description" content="Jeans baggy, Y2K y piezas únicas traídas de EE.UU. Santa Cruz, Bolivia. Envíos a toda Bolivia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Permanent+Marker&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rug:#A8D914;      /* alfombra shag */
+  --rug-deep:#5E8A06;
+  --denim:#1C3560;    /* índigo crudo */
+  --ink:#000;
+  --velour:#E8197D;   /* bordado del velour */
+  --leather:#8A5A2E;  /* parche de cuero */
+  --bone:#F2EEE3;     /* papel de etiqueta */
+  --gothic:"Pirata One", serif;
+  --body:"Archivo", system-ui, sans-serif;
+  --hand:"Permanent Marker", cursive;
+  --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='%23000' stroke='%23fff' stroke-width='1.5'%3E%3Cellipse cx='17' cy='23' rx='8' ry='7'/%3E%3Ccircle cx='7' cy='13' r='3.6'/%3E%3Ccircle cx='13' cy='7' r='3.6'/%3E%3Ccircle cx='21' cy='7' r='3.6'/%3E%3Ccircle cx='27' cy='13' r='3.6'/%3E%3C/g%3E%3C/svg%3E") 17 17, auto;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--body);font-variation-settings:"wdth" 100;color:var(--ink);background:var(--ink);cursor:var(--paw);overflow-x:hidden;font-size:17px;line-height:1.5}
+a,button,input,[role=button]{cursor:var(--paw)}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px dashed var(--velour);outline-offset:4px}
+.rug{background:var(--rug) url(img/rug.jpg) 0 0/420px repeat}
+
+/* ---------- top ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,40px);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font-family:var(--gothic);font-size:34px;line-height:1;color:var(--ink);text-decoration:none;background:var(--bone);padding:4px 14px 6px;border:2px solid var(--ink);transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);background:var(--bone);border:2px solid var(--ink);padding:6px 12px;border-radius:40px}
+.top nav a.wa{background:var(--ink);color:var(--rug)}
+@media(max-width:700px){.top nav a:not(.wa){display:none}.brand{font-size:28px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center;padding:110px 0 60px}
+.giant{position:absolute;left:-6vw;right:-30vw;top:50%;transform:translateY(-58%);font-family:var(--gothic);font-size:clamp(140px,31vw,520px);line-height:.8;white-space:nowrap;color:var(--ink);pointer-events:none;user-select:none}
+.giant span{display:inline-block;transform-origin:left center;will-change:transform}
+.giant .b{color:transparent;-webkit-text-stroke:3px var(--ink);display:block;margin-left:22vw}
+.hero-jean{position:relative;z-index:2;width:min(330px,62vw);transform:rotate(-8deg);filter:drop-shadow(14px 22px 18px rgba(30,50,0,.55))}
+.hero-jean img{border-radius:3px;clip-path:polygon(3% 0,97% 1%,100% 100%,0 99%)}
+.tag{position:absolute;font-family:var(--hand);background:var(--bone);color:var(--ink);padding:10px 14px 10px 26px;border-radius:4px 10px 10px 4px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);line-height:1.15;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.tag::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--rug-deep);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero-jean .tag{right:-120px;top:70px;transform:rotate(14deg);font-size:20px;width:190px}
+.hero-copy{position:absolute;z-index:3;left:clamp(16px,4vw,48px);bottom:clamp(24px,5vh,56px);max-width:430px;background:var(--ink);color:var(--bone);padding:20px 22px;transform:rotate(1.5deg)}
+.hero-copy p{font-size:18px}
+.hero-copy .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:800;font-variation-settings:"wdth" 118;font-size:16px;text-decoration:none;border:2px solid currentColor;padding:10px 18px;border-radius:40px;background:none;color:inherit}
+.btn.fill{background:var(--rug);color:var(--ink);border-color:var(--rug)}
+@media(max-width:700px){
+  .hero{align-items:start;padding-top:96px;min-height:0}
+  .giant{top:84px;transform:none;font-size:40vw;line-height:.78}
+  .giant .b{margin-left:14vw;-webkit-text-stroke:2px var(--ink)}
+  .hero-jean{margin-top:250px;width:44vw;margin-right:22vw}
+  .hero-jean .tag{right:-26vw;top:30px;font-size:16px;width:150px}
+  .hero-copy{position:relative;left:auto;bottom:auto;margin:40px 16px 0;transform:rotate(-1deg)}
+}
+
+/* ---------- reglamento ---------- */
+.rules{background:var(--bone);padding:clamp(70px,10vw,130px) clamp(16px,6vw,90px);position:relative}
+.rules h2{font-family:var(--gothic);font-weight:400;font-size:clamp(54px,9vw,120px);line-height:.9;max-width:14ch}
+.rules .sub{max-width:52ch;margin-top:14px;font-size:18px}
+.rulelist{list-style:none;margin-top:50px;display:grid;gap:30px 60px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.rulelist li{position:relative;padding-top:8px}
+.old{font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(28px,3.6vw,44px);line-height:1.05;position:relative;display:inline;background:linear-gradient(var(--velour),var(--velour)) no-repeat 0 55%/0% 6px;transition:background-size .6s cubic-bezier(.7,0,.2,1)}
+.rulelist li.on .old{background-size:100% 6px}
+.new{display:block;font-family:var(--hand);color:var(--velour);font-size:clamp(26px,3vw,36px);transform:rotate(-3deg) translateY(6px);opacity:0;transition:opacity .3s .55s,transform .4s .55s}
+.rulelist li.on .new{opacity:1;transform:rotate(-3deg) translateY(0)}
+
+/* ---------- el piso ---------- */
+.floor{position:relative;padding:110px 0 80px;min-height:100vh}
+.floor-head{position:relative;z-index:5;margin:0 clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.floor-head h2{font-family:var(--gothic);font-weight:400;font-size:clamp(60px,11vw,150px);line-height:.8;background:var(--ink);color:var(--rug);padding:6px 20px 16px;transform:rotate(-2deg)}
+.floor-head .side{background:var(--bone);border:2px solid var(--ink);padding:14px 16px;max-width:380px;transform:rotate(1deg)}
+.floor-head .side p{font-size:15px}
+.floor-head .side .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.floor-head .side button{font:inherit;font-weight:700;font-size:14px;padding:6px 12px;border:2px solid var(--ink);border-radius:40px;background:var(--rug);color:var(--ink)}
+.floor-head .side button[aria-pressed=true]{background:var(--ink);color:var(--rug)}
+.pile{position:relative;height:1500px;margin-top:20px}
+.piece{position:absolute;width:var(--w,220px);touch-action:none;user-select:none;transition:opacity .35s,filter .35s}
+.piece .ph{filter:drop-shadow(10px 16px 12px rgba(25,45,0,.5));transform:rotate(var(--r,0deg));transition:transform .2s}
+.piece img{pointer-events:none;border-radius:2px}
+.piece.grab .ph{transform:rotate(var(--r,0deg)) scale(1.05);filter:drop-shadow(20px 30px 20px rgba(25,45,0,.55))}
+.piece .tag{left:62%;top:14%;font-size:17px;width:170px;transform:rotate(var(--tr,8deg));pointer-events:none}
+.piece .tag small{display:block;font-size:13px;opacity:.75;margin-top:3px}
+.piece .tag .one{position:absolute;right:-12px;top:-14px;background:var(--velour);color:#fff;font-size:13px;padding:3px 7px;border-radius:30px;transform:rotate(12deg)}
+.piece.out{opacity:.18;filter:grayscale(1) blur(1px)}
+.piece:focus-visible{outline-offset:10px}
+.pile.tidy{height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:70px 40px;padding:30px clamp(16px,4vw,48px) 40px}
+.pile.tidy .piece{position:relative;left:auto!important;top:auto!important;width:auto;z-index:auto!important}
+.pile.tidy .piece .ph{transform:none}
+.pile.tidy .piece .tag{left:auto;right:-8px;top:auto;bottom:-34px;transform:rotate(-4deg)}
+@media(max-width:820px){.floor-head .side .row .mix{display:none}}
+
+/* ---------- ancho ---------- */
+.width{background:var(--denim);color:var(--bone);padding:clamp(70px,10vw,130px) clamp(16px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;overflow:hidden}
+.width h2{font-family:var(--body);font-weight:900;line-height:.85;font-size:clamp(48px,6.6vw,104px);font-variation-settings:"wdth" var(--wd,62);letter-spacing:-.02em;transition:font-variation-settings .25s;white-space:nowrap}
+.width p{max-width:46ch;margin-top:18px;font-size:18px}
+.width label{display:block;font-family:var(--hand);font-size:24px;margin-top:30px}
+.width input[type=range]{width:100%;max-width:440px;margin-top:10px;accent-color:var(--rug);height:30px}
+.width .read{font-family:var(--gothic);font-size:56px;line-height:1;color:var(--rug);margin-top:8px}
+.width .read small{display:block;font-family:var(--body);font-size:16px;color:var(--bone);opacity:.8;margin-top:6px}
+.legwrap{display:grid;place-items:center}
+.legwrap svg{width:100%;max-width:440px;height:auto;overflow:visible}
+.legwrap path{transition:d .35s cubic-bezier(.3,1.4,.5,1)}
+@media(max-width:820px){.width{grid-template-columns:1fr}.width h2{white-space:normal}}
+
+/* ---------- comprar ---------- */
+.buy{background:var(--bone);padding:clamp(70px,10vw,120px) clamp(16px,6vw,90px)}
+.buy h2{font-family:var(--gothic);font-weight:400;font-size:clamp(52px,8vw,110px);line-height:.9}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:44px}
+.steps li{counter-increment:s;background:var(--leather);color:#F7E7CF;padding:26px 22px 24px;border-radius:6px;position:relative;box-shadow:inset 0 0 0 7px var(--leather),inset 0 0 0 9px #F7E7CF55;outline:2px dashed #F7E7CFaa;outline-offset:-14px}
+.steps li:nth-child(1){transform:rotate(-1.5deg)}.steps li:nth-child(2){transform:rotate(1deg) translateY(18px)}.steps li:nth-child(3){transform:rotate(-.5deg)}
+.steps li::before{content:counter(s);font-family:var(--gothic);font-size:64px;line-height:.9;display:block}
+.steps b{display:block;font-size:20px;font-variation-settings:"wdth" 115;margin:6px 0 4px}
+.brands{margin-top:80px}
+.brands h3{font-size:22px;font-variation-settings:"wdth" 120;font-weight:900}
+.patches{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.patches span{font-family:var(--gothic);font-size:28px;padding:8px 20px 10px;border-radius:60px;background:var(--ink);color:var(--bone);outline:2px dashed var(--bone);outline-offset:-7px}
+.patches span:nth-child(3n+2){background:var(--velour)}
+.patches span:nth-child(3n){background:var(--denim)}
+.patches span:nth-child(odd){transform:rotate(-3deg)}.patches span:nth-child(even){transform:rotate(2deg)}
+
+/* ---------- pretina (footer) ---------- */
+.band{background:var(--denim);background-image:repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 5px);color:var(--bone);padding:0 clamp(16px,6vw,90px) 40px;position:relative}
+.loops{display:flex;justify-content:space-around;transform:translateY(-1px)}
+.loops i{width:26px;height:56px;background:inherit;background:var(--denim);border:2px dashed #E8B04A;border-top:0;border-radius:0 0 4px 4px}
+.band-inner{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between;padding-top:30px;border-top:2px dashed #E8B04A}
+.patch{background:var(--leather);color:#F7E7CF;padding:18px 26px;border-radius:6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 2px #00000033}
+.patch .n{font-family:var(--gothic);font-size:52px;line-height:.9}
+.contact{display:grid;gap:6px;font-size:17px}
+.contact a{color:var(--bone)}
+.band .small{width:100%;font-size:13px;opacity:.6;margin-top:10px}
+
+/* ---------- probador (dialog) ---------- */
+dialog{position:fixed;border:0;padding:0;background:none;max-width:min(940px,94vw);width:100%;margin:auto;overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+.fit{display:grid;grid-template-columns:1.1fr 1fr;background:var(--bone);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--rug)}
+.fit .pics{background:var(--rug) url(img/rug.jpg) 0 0/300px;position:relative;min-height:420px;display:grid;place-items:center;padding:24px}
+.fit .pics img{max-height:68vh;width:auto;filter:drop-shadow(8px 12px 10px rgba(25,45,0,.5))}
+.fit .flip{position:absolute;bottom:14px;left:14px;font:inherit;font-weight:700;padding:6px 14px;border-radius:30px;border:2px solid var(--ink);background:var(--bone)}
+.fit .info{padding:30px 28px;display:flex;flex-direction:column;gap:14px}
+.fit h3{font-family:var(--gothic);font-weight:400;font-size:48px;line-height:.95}
+.fit .meta{display:flex;flex-wrap:wrap;gap:8px}
+.fit .meta span{border:2px solid var(--ink);border-radius:30px;padding:3px 12px;font-weight:700;font-size:14px}
+.fit .info .btn.fill{background:var(--ink);color:var(--rug);border-color:var(--ink);align-self:start;margin-top:auto}
+dialog .x{position:absolute;top:-18px;right:-14px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--velour);color:#fff;font-size:22px;font-weight:900}
+@media(max-width:700px){.fit{grid-template-columns:1fr}.fit .pics{min-height:0}.fit .pics img{max-height:46vh}dialog .x{right:6px}}
+
+/* huellas */
+.print{position:absolute;width:26px;height:26px;pointer-events:none;z-index:4;opacity:.55;animation:fade 2.4s forwards}
+@keyframes fade{to{opacity:0}}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:64px;height:64px;border-radius:50%;background:var(--velour);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink)}
+.wa-float svg{width:34px;height:34px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">Cat Style</a>
+  <nav aria-label="Secciones">
+    <a href="#piso">El piso</a>
+    <a href="#ancho">Qué tan ancho</a>
+    <a href="#comprar">Cómo comprar</a>
+    <a class="wa" href="https://wa.me/59176322289?text=Hola%20Cat%20Style%2C%20vi%20la%20p%C3%A1gina" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero rug paws" aria-labelledby="t-hero">
+  <h1 class="giant" id="t-hero" aria-label="Cat Style"><span data-stretch>Cat</span><span class="b" data-stretch>Style</span></h1>
+  <div class="hero-jean">
+    <img src="img/hero-celeste.jpg" alt="Jean baggy celeste con bordado en el bolsillo, tendido sobre la alfombra verde" width="535" height="714">
+    <div class="tag">Ropa americana insana</div>
+  </div>
+  <div class="hero-copy">
+    <p>Jeans anchos, Y2K y piezas únicas traídas de Estados Unidos. Desde Santa Cruz, con envíos a toda Bolivia.</p>
+    <div class="ctas">
+      <a class="btn fill" href="#piso">Ver lo que hay</a>
+      <a class="btn" href="https://wa.me/59176322289?text=Hola%20Cat%20Style%2C%20quiero%20ver%20lo%20nuevo" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="rules" aria-labelledby="t-rules">
+  <h2 id="t-rules">Las reglas de la moda no aplican acá</h2>
+  <p class="sub">Todo lo que te dijeron sobre cómo debe quedar un jean, nosotros lo tachamos.</p>
+  <ol class="rulelist">
+    <li><span class="old">Usá tu talla exacta</span><span class="new">una o dos más</span></li>
+    <li><span class="old">El jean no toca el piso</span><span class="new">que arrastre</span></li>
+    <li><span class="old">Menos es más</span><span class="new">más tela es más</span></li>
+    <li><span class="old">Lo de 2003 ya pasó</span><span class="new">volvió y es único</span></li>
+  </ol>
+</section>
+
+<section class="floor rug paws" id="piso" aria-labelledby="t-piso">
+  <div class="floor-head">
+    <h2 id="t-piso">El piso</h2>
+    <div class="side">
+      <p>Así llega la ropa: tirada en la alfombra. Arrastrá las piezas, revolvé el montón y tocá una para verla de cerca. Cada pieza es única.</p>
+      <div class="row">
+        <button type="button" id="tidy" aria-pressed="false">Ordenar el piso</button>
+        <button type="button" id="mix" class="mix">Revolver</button>
+      </div>
+    </div>
+  </div>
+  <div class="pile" id="pile"></div>
+</section>
+
+<section class="width" id="ancho" aria-labelledby="t-ancho">
+  <div>
+    <h2 id="t-ancho">Qué tan ancho</h2>
+    <p>Mové la barra y la pierna se abre. En el piso quedan solo las piezas que llegan a ese ancho.</p>
+    <label for="w">Elegí tu ancho</label>
+    <input type="range" id="w" min="1" max="4" step="1" value="1">
+    <div class="read" id="read">Recto<small>Para empezar. Todavía cabe en la bici.</small></div>
+  </div>
+  <div class="legwrap" aria-hidden="true">
+    <svg viewBox="0 0 440 520">
+      <path id="leg" fill="#3D62A3" stroke="#E8B04A" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round" d=""/>
+      <path id="hem" fill="none" stroke="#F2EEE3" stroke-width="4" d=""/>
+      <rect x="118" y="6" width="204" height="26" rx="3" fill="#2F5390" stroke="#E8B04A" stroke-width="3" stroke-dasharray="7 6"/>
+    </svg>
+  </div>
+</section>
+
+<section class="buy" id="comprar" aria-labelledby="t-buy">
+  <h2 id="t-buy">Cómo comprar</h2>
+  <ol class="steps">
+    <li><b>Elegí tu pieza</b>Del piso, de nuestro TikTok o de Instagram. Si te gusta, no esperes: hay una sola.</li>
+    <li><b>Escribinos al WhatsApp</b>Mandá la foto o el nombre. Te pasamos precio, medidas y más fotos.</li>
+    <li><b>Recibilo</b>Entrega en Santa Cruz o envío a cualquier ciudad de Bolivia.</li>
+  </ol>
+  <div class="brands">
+    <h3>Lo que más buscamos en EE.UU.</h3>
+    <div class="patches"><span>Southpole</span><span>JNCO</span><span>Ecko</span><span>Coogi</span><span>Rocawear</span><span>Phat Farm</span><span>Sean John</span><span>Velour Y2K</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="band" aria-label="Contacto">
+  <div class="loops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="band-inner">
+    <div class="patch"><div class="n">Cat Style</div>Stcz. · Santa Cruz, Bolivia</div>
+    <div class="contact">
+      <a href="https://wa.me/59176322289" target="_blank" rel="noopener">WhatsApp +591 763 22289</a>
+      <a href="https://instagram.com/catstyle.bo" target="_blank" rel="noopener">Instagram @catstyle.bo</a>
+      <span>TikTok: Cat Style Stcz.</span>
+      <span>Envíos a toda Bolivia · Entregas en Santa Cruz</span>
+    </div>
+  </div>
+  <p class="small">Página de muestra. Fotos de la tienda.</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/59176322289?text=Hola%20Cat%20Style" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 34 34" fill="#fff" aria-hidden="true"><ellipse cx="17" cy="23" rx="8" ry="7"/><circle cx="7" cy="13" r="3.6"/><circle cx="13" cy="7" r="3.6"/><circle cx="21" cy="7" r="3.6"/><circle cx="27" cy="13" r="3.6"/></svg>
+</a>
+
+<dialog id="fit" aria-labelledby="fit-name">
+  <div class="fit">
+    <div class="pics"><img id="fit-img" alt=""><button class="flip" id="fit-flip" type="button">Ver atrás</button></div>
+    <div class="info">
+      <h3 id="fit-name"></h3>
+      <div class="meta" id="fit-meta"></div>
+      <p id="fit-desc"></p>
+      <a class="btn fill" id="fit-wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
+  </div>
+  <button class="x" type="button" id="fit-x" aria-label="Cerrar" autofocus>×</button>
+</dialog>
+
+<script>
+// w: 1 recto · 2 ancho · 3 baggy · 4 ultra baggy
+const P=[
+ {n:"Baggy celeste bordado",fit:"Ancho",w:2,img:["hero-celeste"],d:"Lavado claro, bordado en el bolsillo delantero y pierna recta y ancha. Detalles de pintura en la rodilla."},
+ {n:"Heaven Can Wait",fit:"Ultra baggy",w:4,img:["heaven"],d:"Negro con bordado rojo: esqueleto en el bolsillo y cruz tribal en toda la pierna. Costura blanca de contraste."},
+ {n:"Baggy índigo de cadena",fit:"Ultra baggy",w:4,img:["azul-back","azul-front"],d:"Lavado medio con bigotes marcados y cadena bordada en el bolsillo trasero. Arrastra sobre las Converse."},
+ {n:"Conjunto velour negro y rosa",fit:"Set completo",w:0,img:["velour-rosa"],d:"Campera con capucha y pantalón de velour, bordado fucsia con pedrería. Va con cartera de cruz."},
+ {n:"Southpole azul",fit:"Baggy",w:3,img:["south"],d:"Southpole original con etiqueta de cuero. Desgaste en los muslos y bolsillos con remaches."},
+ {n:"Jean de la estrella",fit:"Baggy",w:3,img:["estrella-back","estrella-front"],d:"Lavado arrugado con estrella cosida en cordón sobre el bolsillo y vivos blancos adelante."},
+ {n:"Baggy gris carbón",fit:"Baggy",w:3,img:["gris-front","gris-side"],d:"Denim gris con costuras claras. Tiro bajo y pierna que cae pesada."},
+ {n:"Baggy índigo crudo",fit:"Ultra baggy",w:4,img:["oscuro-back","oscuro-front"],d:"Índigo oscuro con reflejo violeta y bolsillo de costura en V. El más ancho del montón."},
+ {n:"TBJ negro de tapa",fit:"Ancho",w:2,img:["tbj-negro"],d:"Negro lavado, bolsillos traseros con tapa y botón. Etiqueta TBJ."},
+ {n:"Jean ácido",fit:"Recto",w:1,img:["acido-a"],d:"Lavado ácido nevado de punta a punta, efecto arrugado en las rodillas."},
+ {n:"Jean costura gruesa",fit:"Recto",w:1,img:["acido-b"],d:"Costura blanca gruesa, bolsillos con pespunte en zigzag y desgaste arena atrás."},
+ {n:"Jean roto de tapa",fit:"Recto",w:1,img:["tbj-azul"],d:"Azul medio con rasgados en los bolsillos de tapa."},
+];
+// posiciones del montón (en % del ancho, px de alto)
+const L=[[4,40,250,-9],[30,10,230,7],[57,60,240,-4],[78,0,250,10],[12,520,230,5],[40,430,250,-12],[66,500,220,8],[83,640,200,-6],[3,960,220,-3],[28,900,215,11],[52,1000,200,-8],[74,1020,205,4]];
+const pile=document.getElementById('pile');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+P.forEach((p,i)=>{
+  const el=document.createElement('div');
+  el.className='piece';el.tabIndex=0;el.setAttribute('role','button');
+  el.setAttribute('aria-label',`${p.n}, ${p.fit}. Ver de cerca`);
+  el.dataset.i=i;
+  const [x,y,w,r]=L[i];
+  el.style.left=`min(${x}%, calc(100% - ${w}px))`;el.style.top=y+'px';
+  el.style.setProperty('--w',w+'px');el.style.setProperty('--r',r+'deg');el.style.setProperty('--tr',(r>0?-6:9)+'deg');
+  el.style.zIndex=i+1;
+  el.innerHTML=`<div class="ph"><img src="img/${p.img[0]}.jpg" alt="" loading="lazy"></div><div class="tag">${p.n}<small>${p.fit}</small><span class="one">1/1</span></div>`;
+  pile.appendChild(el);
+});
+let z=50;
+// arrastrar
+pile.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.piece'); if(!el)return;
+  if(pile.classList.contains('tidy')||e.pointerType==='touch'&&innerWidth<820){el._tap={x:e.clientX,y:e.clientY};return}
+  e.preventDefault();
+  const pr=pile.getBoundingClientRect(),er=el.getBoundingClientRect();
+  const ox=e.clientX-er.left,oy=e.clientY-er.top;let moved=0;
+  el.style.zIndex=++z;el.classList.add('grab');el.setPointerCapture(e.pointerId);
+  const mv=ev=>{moved+=Math.abs(ev.movementX)+Math.abs(ev.movementY);
+    el.style.left=(ev.clientX-pr.left-ox)+'px';el.style.top=(ev.clientY-pile.getBoundingClientRect().top-oy)+'px'};
+  const up=()=>{el.classList.remove('grab');el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);if(moved<6)openFit(+el.dataset.i)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);
+});
+pile.addEventListener('click',e=>{const el=e.target.closest('.piece');if(el&&el._tap){el._tap=null;openFit(+el.dataset.i)}});
+pile.addEventListener('keydown',e=>{const el=e.target.closest('.piece');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFit(+el.dataset.i)}});
+const tidy=document.getElementById('tidy');
+const setTidy=on=>{pile.classList.toggle('tidy',on);tidy.setAttribute('aria-pressed',on);tidy.textContent=on?'Tirarlo al piso':'Ordenar el piso'};
+tidy.onclick=()=>setTidy(!pile.classList.contains('tidy'));
+if(innerWidth<820)setTidy(true);
+document.getElementById('mix').onclick=()=>{setTidy(false);[...pile.children].forEach(el=>{
+  el.style.left=`calc(${Math.random()*80}% )`;el.style.top=Math.random()*1150+'px';
+  el.style.setProperty('--r',(Math.random()*30-15).toFixed(1)+'deg');el.style.zIndex=++z})};
+
+// probador
+const dlg=document.getElementById('fit'),fi=document.getElementById('fit-img'),flip=document.getElementById('fit-flip');
+let cur,side=0;
+function openFit(i){cur=P[i];side=0;
+  fi.src=`img/${cur.img[0]}.jpg`;fi.alt=cur.n;
+  document.getElementById('fit-name').textContent=cur.n;
+  document.getElementById('fit-meta').innerHTML=`<span>${cur.fit}</span><span>Pieza única</span><span>Original de EE.UU.</span>`;
+  document.getElementById('fit-desc').textContent=cur.d+' Preguntanos precio y medidas.';
+  document.getElementById('fit-wa').href='https://wa.me/59176322289?text='+encodeURIComponent(`Hola Cat Style, me interesa: ${cur.n}. ¿Sigue disponible?`);
+  flip.hidden=cur.img.length<2;flip.textContent='Ver el otro lado';
+  dlg.showModal()}
+flip.onclick=()=>{side^=1;fi.src=`img/${cur.img[side]}.jpg`};
+document.getElementById('fit-x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// reglas tachadas al aparecer
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.8});
+document.querySelectorAll('.rulelist li').forEach((li,k)=>{li.style.transitionDelay=k*.15+'s';io.observe(li)});
+
+// el logo gigante se ensancha con el scroll
+const st=document.querySelectorAll('[data-stretch]');
+if(!reduce)addEventListener('scroll',()=>{const t=Math.min(scrollY/innerHeight,1);
+  st.forEach((s,k)=>s.style.transform=`scaleX(${1+t*(k?1.6:.9)})`)},{passive:true});
+
+// qué tan ancho
+const W=[
+ null,
+ ['Recto','Para empezar. Todavía cabe en la bici.',62],
+ ['Ancho','Se mueve cuando caminás.',90],
+ ['Baggy','Tapa la zapatilla entera.',112],
+ ['Ultra baggy','Ilegal en tres colegios.',125],
+];
+const leg=document.getElementById('leg'),hem=document.getElementById('hem'),wr=document.getElementById('w'),read=document.getElementById('read'),h2w=document.getElementById('t-ancho');
+function drawLeg(v){
+  const h=[0,34,62,92,124][v]; // media boca de cada pierna
+  const L=130,R=310,B=500,cr=210;
+  const legP=(cx,s)=>{const o=cx-s*h,i=cx+s*h,ot=s>0?120:320;
+    return `M${ot} 30 C${ot-s*4} 220 ${o+s*6} 380 ${o} ${B} L${i} ${B} C${i-s*10} 380 220 ${cr+40} 220 ${cr} L220 30Z`};
+  leg.setAttribute('d',legP(L,1)+' '+legP(R,-1));
+  hem.setAttribute('d',`M${L-h+6} ${B-14} L${L+h-6} ${B-14} M${R-h+6} ${B-14} L${R+h-6} ${B-14}`);
+  read.innerHTML=`${W[v][0]}<small>${W[v][1]}</small>`;
+  h2w.style.setProperty('--wd',W[v][2]);
+  [...pile.children].forEach(el=>{const p=P[+el.dataset.i];el.classList.toggle('out',v>1&&p.w>0&&p.w<v)});
+}
+wr.addEventListener('input',()=>drawLeg(+wr.value));drawLeg(1);
+
+// huellas de gato en la alfombra
+const pawSVG=`<svg viewBox="0 0 34 34" fill="#000"><ellipse cx="17" cy="23" rx="8" ry="7"/><circle cx="7" cy="13" r="3.6"/><circle cx="13" cy="7" r="3.6"/><circle cx="21" cy="7" r="3.6"/><circle cx="27" cy="13" r="3.6"/></svg>`;
+document.querySelectorAll('.paws').forEach(sec=>sec.addEventListener('click',e=>{
+  if(e.target.closest('a,button,.piece,.hero-copy,.side'))return;
+  const r=sec.getBoundingClientRect(),d=document.createElement('div');
+  d.className='print';d.innerHTML=pawSVG;d.style.left=(e.clientX-r.left-13)+'px';d.style.top=(e.clientY-r.top-13)+'px';
+  d.style.transform=`rotate(${Math.random()*60-30}deg)`;sec.appendChild(d);setTimeout(()=>d.remove(),2500)}));
+</script>
+</body>
+</html>
