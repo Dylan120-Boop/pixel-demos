@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIPCHIC SC · Fabricantes de moda en Santa Cruz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--k:#0d0a0c;--k2:#181316;--k3:#241c21;--line:rgba(255,255,255,.12);--p:#e3197d;--p2:#ff5fa8;--pl:#fde7f1;--cr:#fff8fb;--g:#8a7c84;--gold:#d8b25a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cr);color:var(--k);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .serif{font-family:"Playfair Display",Georgia,serif}
+
+  .demo-bar{position:fixed;top:0;left:0;right:0;z-index:60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--p);color:#fff;font-size:11.5px;text-align:center;padding:7px 12px;font-weight:500}
+  nav{position:fixed;top:30px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(13,10,12,.88);backdrop-filter:blur(10px);color:#fff}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:15px}
+  .logo i{width:34px;height:34px;border-radius:50%;background:var(--k);border:2px solid var(--p);display:grid;place-items:center;font-family:"Playfair Display",serif;font-style:italic;color:var(--p2);font-size:11px;letter-spacing:0}
+  .cartbtn{position:relative;font-size:13px;font-weight:700;background:var(--p);color:#fff;padding:9px 15px;border-radius:999px}
+  .cartbtn b{position:absolute;top:-6px;right:-6px;background:#fff;color:var(--p);font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+
+  .hero{position:relative;min-height:100vh;overflow:hidden;background:var(--k);color:#fff}
+  .hero img{position:absolute;inset:0;object-position:center 30%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,12,.1) 0%,rgba(13,10,12,.25) 40%,rgba(13,10,12,.96) 80%)}
+  .hero-c{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 22px 44px}
+  .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--p);margin-bottom:12px}
+  .hero .eyebrow{color:var(--p2)}
+  .hero h1{font-family:"Playfair Display",serif;font-size:50px;font-weight:900;line-height:.98;letter-spacing:-.02em;margin-bottom:14px}
+  .hero h1 em{color:var(--p2)}
+  .hero p{color:#e9dde3;font-size:15px;margin-bottom:22px;max-width:480px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px}
+  .btn-p{background:var(--p);color:#fff}
+  .btn-o{border:1px solid rgba(255,255,255,.45);color:#fff}
+  .btn-k{background:var(--k);color:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--k);color:#fff;border-top:1px solid var(--line)}
+  .stat{text-align:center;padding:20px 6px;border-right:1px solid var(--line)}
+  .stat:last-child{border:0}
+  .stat b{display:block;font-family:"Playfair Display",serif;font-size:26px}
+  .stat span{font-size:10px;color:#bfaeb7;text-transform:uppercase;letter-spacing:.14em}
+
+  /* LIVE */
+  .live{display:flex;gap:14px;align-items:center;margin:18px;padding:14px;border-radius:20px;background:var(--k);color:#fff}
+  .live .ph{width:74px;height:74px;border-radius:14px;overflow:hidden;flex:none}
+  .live small{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--p2);font-weight:800}
+  .live small i{width:8px;height:8px;border-radius:50%;background:#ff3355;animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .live b{display:block;font-size:16px;margin:2px 0}
+  .live span{font-size:12.5px;color:#cdbdc6}
+  .live .cd{margin-left:auto;text-align:center;flex:none}
+  .live .cd b{font-size:20px;font-variant-numeric:tabular-nums}
+
+  section{padding:64px 18px}
+  .sec-h{margin-bottom:22px}
+  .sec-h h2{font-family:"Playfair Display",serif;font-size:36px;font-weight:900;line-height:1.02;letter-spacing:-.01em}
+  .sec-h p{color:var(--g);margin-top:8px;font-size:15px}
+  .dark{background:var(--k);color:#fff}
+  .dark .sec-h p{color:#bfaeb7}
+
+  /* CATALOGO */
+  .bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+  .f{flex:none;padding:9px 15px;border-radius:999px;border:1.5px solid var(--k);font-size:13px;font-weight:700}
+  .f.on{background:var(--k);color:#fff}
+  .mode{display:inline-flex;background:var(--pl);border-radius:999px;padding:4px;margin-bottom:18px}
+  .mode button{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--g)}
+  .mode button.on{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(227,25,125,.18)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #f1dbe6;position:relative}
+  .card .im{aspect-ratio:3/4;background:#f3e6ec;position:relative}
+  .card .badge{position:absolute;top:8px;left:8px;background:var(--p);color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;letter-spacing:.04em}
+  .card .badge.k{background:var(--k)}
+  .card .tx{padding:10px 11px 12px}
+  .card h3{font-size:13.5px;font-weight:700;line-height:1.25;min-height:34px}
+  .price{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}
+  .price b{font-size:16px;color:var(--p)}
+  .price s{font-size:11.5px;color:var(--g)}
+  .price small{font-size:10.5px;color:var(--g)}
+  .sizes{display:flex;gap:5px;margin-bottom:9px}
+  .sz{width:30px;height:28px;border-radius:8px;border:1px solid #e6d3dc;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+  .sz.on{background:var(--k);color:#fff;border-color:var(--k)}
+  .add{width:100%;padding:10px;border-radius:12px;background:var(--pl);color:var(--p);font-weight:800;font-size:13px;transition:.15s}
+  .add.ok{background:var(--p);color:#fff}
+  .note{font-size:12px;color:var(--g);margin-top:14px}
+
+  /* COMBOS */
+  .combo{border-radius:24px;background:linear-gradient(140deg,#2a0f1d,#0d0a0c 70%);padding:22px;border:1px solid rgba(255,95,168,.3)}
+  .combo .big{font-family:"Playfair Display",serif;font-size:58px;font-weight:900;line-height:1;color:var(--p2)}
+  .combo .big span{font-size:22px;color:#fff;font-style:italic}
+  .prog{height:10px;border-radius:5px;background:rgba(255,255,255,.12);margin:16px 0 8px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:var(--p);transition:.3s}
+  .picks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}
+  .picks div{aspect-ratio:3/4;border-radius:10px;border:1.5px dashed rgba(255,255,255,.25);overflow:hidden;display:grid;place-items:center;font-size:12px;color:#8d7a85}
+  .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .mini button{aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;border:2px solid transparent}
+  .mini button span{position:absolute;bottom:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--p);font-weight:900;font-size:15px;display:grid;place-items:center}
+  .combo .btn{width:100%;margin-top:16px;opacity:.35;pointer-events:none}
+  .combo .btn.ready{opacity:1;pointer-events:auto}
+
+  /* MAYORISTAS */
+  .steps{display:grid;gap:10px}
+  .st{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px}
+  .st i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+  .st b{display:block}
+  .st small{color:var(--g);font-size:13.5px}
+  .form{margin-top:16px;background:#fff;border-radius:20px;padding:18px;display:grid;gap:10px}
+  .form input,.form select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #ead7e0;font:inherit;font-size:15px;background:var(--cr)}
+
+  /* GALERIA */
+  .gal{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:150px;gap:6px}
+  .gal div{border-radius:12px;overflow:hidden;position:relative}
+  .gal .t{grid-row:span 2}
+  .gal div::after{content:"▶";position:absolute;left:8px;bottom:6px;color:#fff;font-size:11px;text-shadow:0 1px 4px #000}
+  .tt{display:inline-block;margin-top:16px;font-weight:700;border-bottom:1.5px solid var(--p);color:var(--p2)}
+
+  /* PANEL */
+  .panel{border-radius:22px;background:var(--k2);overflow:hidden;border:1px solid var(--line)}
+  .phd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .phd span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#bfaeb7;border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .kpi{padding:15px 12px;border-right:1px solid var(--line)}
+  .kpi:last-child{border:0}
+  .kpi b{display:block;font-size:21px;font-weight:800}
+  .kpi span{font-size:10px;color:#bfaeb7;text-transform:uppercase;letter-spacing:.1em}
+  .ptabs{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .ptabs button{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#bfaeb7;border:1px solid var(--line)}
+  .ptabs button.on{background:var(--p);border-color:var(--p);color:#fff}
+  .pv{display:none}.pv.on{display:block}
+  .row{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .row:last-child{border:0}
+  .row .th{width:42px;height:52px;border-radius:8px;overflow:hidden}
+  .row small{display:block;color:#bfaeb7;font-size:12px}
+  .tag{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;border:1px solid #6d5b65;white-space:nowrap}
+  .tag.new{background:var(--p);border-color:var(--p);color:#fff}
+  .tag.ok{background:#fff;color:var(--k);border-color:#fff}
+  .tag.low{border-color:var(--gold);color:var(--gold)}
+  .sw{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}
+  .sw small{display:block;color:#bfaeb7;font-size:12px}
+  .tg{width:46px;height:26px;border-radius:13px;background:#43363d;position:relative;flex:none;transition:.2s}
+  .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .tg.on{background:var(--p)}.tg.on::after{left:23px}
+  .feat{display:grid;gap:8px;margin-top:16px}
+  .feat div{font-size:14px;color:#e9dde3;padding-left:22px;position:relative}
+  .feat div::before{content:"✓";position:absolute;left:0;color:var(--p2);font-weight:900}
+
+  .info{display:grid;gap:12px}
+  .info div{display:flex;gap:14px;align-items:flex-start;padding:16px;background:#fff;border-radius:18px;font-size:14.5px}
+  .info b{display:block}
+  .info small{color:var(--g)}
+  .info a{color:var(--p);font-weight:700;font-size:13px}
+
+  .cta{text-align:center;padding:80px 22px;background:var(--p);color:#fff}
+  .cta h2{font-family:"Playfair Display",serif;font-size:40px;font-weight:900;line-height:1.02;margin-bottom:12px}
+  .cta p{opacity:.9;margin-bottom:24px}
+
+  footer{padding:28px 20px 110px;text-align:center;font-size:12px;color:var(--g);background:var(--cr)}
+  .wa{width:22px;height:22px}
+
+  /* CARRITO */
+  .drawer{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.25);transform:translateY(105%);transition:.3s;max-height:80vh;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px;font-weight:800;font-size:17px}
+  .dl{overflow:auto;padding:0 18px}
+  .li{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e3ea;font-size:14px}
+  .li .th{width:46px;height:58px;border-radius:9px;overflow:hidden}
+  .li small{color:var(--g);display:block;font-size:12px}
+  .li button{color:var(--g);font-size:20px;padding:4px 8px}
+  .df{padding:14px 18px 22px;border-top:1px solid #f1e3ea}
+  .df .tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-bottom:12px}
+  .df .btn{width:100%}
+  .empty{padding:24px 0;color:var(--g);text-align:center;font-size:14px}
+  .float{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;display:none;justify-content:space-between;align-items:center;background:var(--k);color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .float.show{display:flex}
+  .float span{color:var(--p2)}
+
+  @media(min-width:900px){
+    .hero h1{font-size:92px}.hero-c{padding:0 8vw 80px}
+    section{padding:100px 8vw}
+    .live{margin:24px 8vw}
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .gal{grid-template-columns:repeat(5,1fr);grid-auto-rows:220px}
+    .combo,.panel,.info,.steps,.form{max-width:760px}
+    .drawer{left:auto;width:420px;right:20px;bottom:20px;border-radius:24px}
+    .float{left:auto;width:380px}
+  }
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.2 16 5.2s11 4.6 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></symbol></svg>
+
+<div class="demo-bar">Demo de propuesta para <b>TIPCHIC SC</b> · Pixel Studio Bolivia</div>
+<nav><div class="logo"><i>Tip Chic</i>TIPCHIC SC</div><button class="cartbtn" onclick="openCart()">Mi pedido <b id="cnt">0</b></button></nav>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="Conjunto fucsia con encaje negro en maniquí, de TIPCHIC">
+  <div class="hero-c">
+    <div class="eyebrow">Fabricantes de moda · Santa Cruz</div>
+    <h1>Moda que se ve <em>chic</em>, a precio de fábrica.</h1>
+    <p>Vestidos, conjuntos y prendas de fiesta hechos por nosotras. Por menor y por mayor, con pedidos directo por WhatsApp.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="#catalogo">Ver catálogo</a>
+      <a class="btn btn-o" href="#mayoristas">Soy mayorista</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>11,2 mil</b><span>Seguidoras</span></div>
+  <div class="stat"><b>45,4 mil</b><span>Me gusta</span></div>
+  <div class="stat"><b>2</b><span>Locales</span></div>
+</div>
+
+<a class="live" href="https://www.tiktok.com/@tipchic" target="_blank" rel="noopener">
+  <div class="ph"><img src="img/live.jpg" alt="Estantes con prendas para el live mayorista"></div>
+  <div><small><i></i>En vivo en TikTok</small><b id="liveName">Live mayorista · 3 pm</b><span>Y live de saldos a las 6 pm</span></div>
+  <div class="cd"><b id="cd">--:--</b><span style="font-size:10px;display:block">faltan</span></div>
+</a>
+
+<section id="catalogo">
+  <div class="sec-h"><div class="eyebrow">Catálogo</div><h2 class="serif">Lo nuevo de la semana</h2><p>Elige tu talla, agrégalo a tu pedido y lo confirmas por WhatsApp.</p></div>
+  <div class="bar" id="filters"></div>
+  <div class="mode"><button class="on" data-m="menor">Por menor</button><button data-m="mayor">Por mayor</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Precios de ejemplo: TIPCHIC los carga y cambia desde su panel. «Por mayor» desde 6 prendas.</p>
+</section>
+
+<section class="dark" id="combos">
+  <div class="sec-h"><div class="eyebrow">Promo de la semana</div><h2 class="serif">Arma tu combo</h2><p>Elige 6 prendas entre vestidos y conjuntos.</p></div>
+  <div class="combo">
+    <div class="big">6 <span>por</span> Bs 500</div>
+    <div class="prog"><i id="cprog"></i></div>
+    <div style="font-size:13px;color:#cdbdc6"><b id="ccount" style="color:#fff">0 de 6</b> elegidas · toca una prenda para sumarla</div>
+    <div class="picks" id="picks"></div>
+    <div class="mini" id="mini"></div>
+    <a class="btn btn-p" id="cgo" href="#"><svg class="wa"><use href="#wa"/></svg>Pedir mi combo</a>
+  </div>
+</section>
+
+<section class="gal-s">
+  <div class="sec-h"><div class="eyebrow">Así se ven puestas</div><h2 class="serif">Desde nuestro TikTok</h2><p>Los videos que más les gustaron.</p></div>
+  <div class="gal">
+    <div class="t"><img src="img/azul.jpg" alt="Vestido azul estampado"></div>
+    <div><img src="img/capa.jpg" alt="Conjunto con capa café"></div>
+    <div><img src="img/lentejuela.jpg" alt="Vestido de lentejuelas plateado"></div>
+    <div><img src="img/halter.jpg" alt="Vestido halter rosa"></div>
+    <div class="t"><img src="img/polka.jpg" alt="Vestido rosa con lunares"></div>
+    <div><img src="img/amarillo.jpg" alt="Vestido amarillo con tul"></div>
+    <div><img src="img/floral.jpg" alt="Vestidos con flores en maniquí"></div>
+  </div>
+  <a class="tt" href="https://www.tiktok.com/@tipchic" target="_blank" rel="noopener" style="color:var(--p)">Ver más en @tipchic →</a>
+</section>
+
+<section id="mayoristas" style="background:var(--pl)">
+  <div class="sec-h"><div class="eyebrow">Para tiendas y revendedoras</div><h2 class="serif">Compra por mayor</h2><p>Precio de fábrica desde 6 prendas, con reposición todas las semanas.</p></div>
+  <div class="steps">
+    <div class="st"><i>1</i><span><b>Regístrate una vez</b><small>Te damos acceso a los precios por mayor.</small></span></div>
+    <div class="st"><i>2</i><span><b>Arma tu pedido en la página</b><small>O en el live mayorista de las 3 pm.</small></span></div>
+    <div class="st"><i>3</i><span><b>Recoge o coordina el envío</b><small>Te avisamos por WhatsApp cuando está listo.</small></span></div>
+  </div>
+  <form class="form" id="may">
+    <input id="mn" placeholder="Tu nombre" required>
+    <input id="mc" placeholder="Ciudad" required>
+    <select id="mt"><option>Tengo tienda física</option><option>Vendo por redes</option><option>Recién empiezo</option></select>
+    <button class="btn btn-k" type="submit"><svg class="wa"><use href="#wa"/></svg>Quiero precios por mayor</button>
+  </form>
+</section>
+
+<section class="dark" id="panel">
+  <div class="sec-h"><div class="eyebrow">Panel de TIPCHIC</div><h2 class="serif">Los pedidos, ordenados</h2><p>Lo que llega del live y de la página, en una sola lista. Nadie se queda sin respuesta.</p></div>
+  <div class="panel">
+    <div class="phd"><b>Hoy · TIPCHIC SC</b><span>Datos de ejemplo</span></div>
+    <div class="kpis">
+      <div class="kpi"><b>37</b><span>Pedidos hoy</span></div>
+      <div class="kpi"><b>12</b><span>Por mayor</span></div>
+      <div class="kpi"><b>Bs 6.840</b><span>Vendido</span></div>
+    </div>
+    <div class="ptabs"><button class="on" data-v="ped">Pedidos</button><button data-v="stock">Stock</button><button data-v="promo">Promos</button></div>
+    <div class="pv on" id="v-ped">
+      <div class="row"><div class="th"><img src="img/hero.jpg" alt=""></div><div>Combo 6x500 · Mariela C.<small>Desde el live · hace 2 min</small></div><span class="tag new">Nuevo</span></div>
+      <div class="row"><div class="th"><img src="img/qipao.jpg" alt=""></div><div>12 vestidos · Tienda Rosa (Montero)<small>Mayorista · página</small></div><span class="tag new">Nuevo</span></div>
+      <div class="row"><div class="th"><img src="img/short.jpg" alt=""></div><div>Short lentejuelas M · Daniela P.<small>Página · Bs 90</small></div><span class="tag ok">Confirmado</span></div>
+      <div class="row"><div class="th"><img src="img/azul.jpg" alt=""></div><div>Vestido azul S + M · Karen V.<small>Envío a Cochabamba</small></div><span class="tag">Enviado</span></div>
+    </div>
+    <div class="pv" id="v-stock">
+      <div class="row"><div class="th"><img src="img/lentejuela.jpg" alt=""></div><div>Vestido lentejuelas<small>S 4 · M 2 · L 0</small></div><span class="tag low">Reponer L</span></div>
+      <div class="row"><div class="th"><img src="img/polka.jpg" alt=""></div><div>Vestido rosa lunares<small>S 10 · M 8 · L 6</small></div><span class="tag ok">OK</span></div>
+      <div class="row"><div class="th"><img src="img/amarillo.jpg" alt=""></div><div>Vestido amarillo con tul<small>S 1 · M 3 · L 2</small></div><span class="tag low">Poco stock</span></div>
+      <div class="row"><div class="th" style="display:grid;place-items:center;background:var(--p);font-size:22px;font-weight:800">+</div><div>Subir prenda nueva<small>Foto, precio y tallas · sale al instante</small></div><span class="tag">Nuevo</span></div>
+    </div>
+    <div class="pv" id="v-promo">
+      <div class="sw"><div>Combo 6 x Bs 500<small>Se muestra arriba en la página</small></div><button class="tg on" onclick="this.classList.toggle('on')" aria-label="Combo"></button></div>
+      <div class="sw"><div>Live de saldos · 70% off<small>Avisa del live a quien entra a la página</small></div><button class="tg" onclick="this.classList.toggle('on')" aria-label="Saldos"></button></div>
+      <div class="sw" style="border:0"><div>Abierto domingo<small>Cambia el horario visible en un toque</small></div><button class="tg on" onclick="this.classList.toggle('on')" aria-label="Domingo"></button></div>
+    </div>
+  </div>
+  <div class="feat">
+    <div>Cada pedido llega con prenda, talla y cantidad: no hay que preguntar de nuevo.</div>
+    <div>Precios por menor y por mayor separados.</div>
+    <div>Stock por talla, con aviso cuando algo se acaba.</div>
+    <div>Promos y horarios se cambian desde el celular.</div>
+  </div>
+</section>
+
+<section id="locales">
+  <div class="sec-h"><div class="eyebrow">Visítanos</div><h2 class="serif">Nuestros locales</h2></div>
+  <div class="info">
+    <div>📍<span><b>Comercial AVIPC · Feria Barrio Lindo</b><small>Pasillo 7, locales 50 y 70</small><br><a href="https://www.google.com/maps/search/?api=1&query=Comercial+AVIPC+Feria+Barrio+Lindo+Santa+Cruz" target="_blank" rel="noopener">Cómo llegar →</a></span></div>
+    <div>📍<span><b>Comercial Promayor</b><small>Bloque 5, local 20 (parte de afuera)</small><br><a href="https://www.google.com/maps/search/?api=1&query=Comercial+Promayor+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar →</a></span></div>
+    <div>🕒<span><b>Horario de atención</b><small>Lo carga TIPCHIC desde su panel (incluye domingos y feriados)</small></span></div>
+    <div>📱<span><b>75083280</b><small>Número oficial · WhatsApp</small></span></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="eyebrow" style="color:#fff;opacity:.8">TIPCHIC SC</div>
+  <h2>¿Te gustó algo?</h2>
+  <p>Escríbenos y te lo separamos.</p>
+  <a class="btn btn-k" href="https://wa.me/59175083280?text=Hola%20TIPCHIC%2C%20vi%20su%20cat%C3%A1logo%20y%20quiero%20hacer%20un%20pedido"><svg class="wa"><use href="#wa"/></svg>Escribir por WhatsApp</a>
+</section>
+
+<footer>© TIPCHIC SC · Página demo creada por Pixel Studio Bolivia</footer>
+
+<button class="float" id="float" onclick="openCart()"><b id="fl">0 prendas</b><span>Ver pedido →</span></button>
+<div class="drawer" id="drawer">
+  <div class="dh">Mi pedido <button onclick="closeCart()" style="font-size:22px">×</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df"><div class="tot"><span>Total</span><span id="tot">Bs 0</span></div>
+  <a class="btn btn-p" id="send" href="#"><svg class="wa"><use href="#wa"/></svg>Enviar pedido por WhatsApp</a></div>
+</div>
+
+<script>
+const WA='59175083280';
+const P=[
+ {n:'Conjunto halter con encaje',c:'Conjuntos',i:'hero',m:120,y:95,b:'Nuevo'},
+ {n:'Vestido de lentejuelas',c:'Fiesta',i:'lentejuela',m:150,y:120,b:'Más vendido'},
+ {n:'Vestido azul estampado',c:'Vestidos',i:'azul',m:110,y:85},
+ {n:'Vestido rosa con lunares',c:'Vestidos',i:'polka',m:100,y:80},
+ {n:'Short de lentejuelas',c:'Fiesta',i:'short',m:90,y:70,b:'Reposición'},
+ {n:'Vestido estilo oriental',c:'Vestidos',i:'qipao',m:110,y:85},
+ {n:'Vestido amarillo con tul',c:'Vestidos',i:'amarillo',m:130,y:100},
+ {n:'Vestido halter rosa',c:'Vestidos',i:'halter',m:110,y:85},
+ {n:'Conjunto capa café',c:'Conjuntos',i:'capa',m:120,y:95},
+ {n:'Vestidos con flores',c:'Vestidos',i:'floral',m:100,y:80},
+ {n:'Blusas de gasa',c:'Blusas',i:'blusas',m:70,y:55},
+ {n:'Conjuntos rosa pastel',c:'Conjuntos',i:'rosa',m:110,y:85}];
+const CATS=['Todo','Vestidos','Conjuntos','Fiesta','Blusas'];
+const $=id=>document.getElementById(id);
+let cat='Todo',mode='menor',cart=[];const size={};
+$('filters').innerHTML=CATS.map(c=>`<button class="f${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+$('filters').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;document.querySelectorAll('.f').forEach(f=>f.classList.toggle('on',f.dataset.c===c));draw();};
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b));draw();});
+const pr=p=>mode==='menor'?p.m:p.y;
+function draw(){
+ $('grid').innerHTML=P.map((p,k)=>({p,k})).filter(o=>cat==='Todo'||o.p.c===cat).map(({p,k})=>`<div class="card"><div class="im"><img src="img/${p.i}.jpg" alt="${p.n}" loading="lazy">${p.b?`<span class="badge${p.b==='Reposición'?' k':''}">${p.b}</span>`:''}</div>
+ <div class="tx"><h3>${p.n}</h3><div class="price"><b>Bs ${pr(p)}</b>${mode==='mayor'?`<s>Bs ${p.m}</s><small>c/u</small>`:''}</div>
+ <div class="sizes">${['S','M','L'].map(s=>`<button class="sz${(size[k]||'M')===s?' on':''}" onclick="setSize(${k},'${s}')">${s}</button>`).join('')}</div>
+ <button class="add" id="a${k}" onclick="add(${k})">Agregar</button></div></div>`).join('');}
+function setSize(k,s){size[k]=s;draw();}
+function add(k){cart.push({k,s:size[k]||'M',mode});sync();const b=$('a'+k);b.textContent='Agregado ✓';b.classList.add('ok');setTimeout(()=>{if($('a'+k)){$('a'+k).textContent='Agregar';$('a'+k).classList.remove('ok')}},1200);}
+function del(i){cart.splice(i,1);sync();}
+function sync(){
+ const n=cart.length,tot=cart.reduce((a,c)=>a+(c.mode==='menor'?P[c.k].m:P[c.k].y),0);
+ $('cnt').textContent=n;$('fl').textContent=n+(n===1?' prenda':' prendas')+' · Bs '+tot;$('float').classList.toggle('show',n>0&&!$('drawer').classList.contains('open'));
+ $('tot').textContent='Bs '+tot;
+ $('dl').innerHTML=n?cart.map((c,i)=>{const p=P[c.k];return `<div class="li"><div class="th"><img src="img/${p.i}.jpg" alt=""></div><div>${p.n}<small>Talla ${c.s} · ${c.mode==='menor'?'por menor':'por mayor'}</small></div><div><b>Bs ${c.mode==='menor'?p.m:p.y}</b><button onclick="del(${i})" aria-label="Quitar">×</button></div></div>`}).join(''):'<div class="empty">Todavía no agregaste prendas.</div>';
+ const msg='Hola TIPCHIC, quiero hacer este pedido:\n'+cart.map(c=>`• ${P[c.k].n} · talla ${c.s} (${c.mode})`).join('\n')+`\nTotal: Bs ${tot}`;
+ $('send').href=n?`https://wa.me/${WA}?text=`+encodeURIComponent(msg):'#';}
+function openCart(){$('drawer').classList.add('open');$('float').classList.remove('show');}
+function closeCart(){$('drawer').classList.remove('open');sync();}
+draw();sync();
+
+// COMBO 6x500
+const CP=P.filter(p=>p.c!=='Blusas').slice(0,8);let combo=[];
+$('mini').innerHTML=CP.map((p,i)=>`<button onclick="pickC(${i})" aria-label="${p.n}"><img src="img/${p.i}.jpg" alt=""><span>+</span></button>`).join('');
+function pickC(i){if(combo.length<6)combo.push(i);drawC();}
+function unC(j){combo.splice(j,1);drawC();}
+function drawC(){
+ $('picks').innerHTML=Array.from({length:6},(_,j)=>combo[j]!=null?`<div onclick="unC(${j})" style="border-style:solid;border-color:var(--p)"><img src="img/${CP[combo[j]].i}.jpg" alt=""></div>`:`<div>${j+1}</div>`).join('');
+ $('ccount').textContent=combo.length+' de 6';$('cprog').style.width=(combo.length/6*100)+'%';
+ const ok=combo.length===6;$('cgo').classList.toggle('ready',ok);
+ $('cgo').href=ok?`https://wa.me/${WA}?text=`+encodeURIComponent('Hola TIPCHIC, quiero el combo 6 x Bs 500 con:\n'+combo.map(i=>'• '+CP[i].n).join('\n')):'#';}
+drawC();
+
+// PANEL tabs
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pv').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));});
+
+// MAYORISTAS
+$('may').onsubmit=e=>{e.preventDefault();location.href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Hola TIPCHIC, soy ${$('mn').value} de ${$('mc').value} (${$('mt').value}). Quiero los precios por mayor.`);};
+
+// LIVE countdown (hora Bolivia, UTC-4)
+function tick(){const now=new Date(Date.now()-4*36e5);const h=now.getUTCHours()+now.getUTCMinutes()/60;
+ let target=15,name='Live mayorista · 3 pm';if(h>=15&&h<18){target=18;name='Live de saldos · 6 pm'}else if(h>=18){target=39}
+ const mins=Math.round((target-h)*60);$('cd').textContent=Math.floor(mins/60)+'h '+String(mins%60).padStart(2,'0')+'m';$('liveName').textContent=name;}
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>
