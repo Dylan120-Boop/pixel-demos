@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Bocana Cafetería · Tortas, postres, desayunos y café</title>
+<meta name="claude:search" content="Página web de una cafetería y repostería con catálogo de tortas, postres, desayunos, salados y bebidas con precios. El visitante elige porción o torta entera, arma su pedido y lo envía por WhatsApp, o encarga una torta para una fecha especial. Diseño verde oliva y crema, con fotos de productos y pensado para celular.">
 <meta name="description" content="Tortas enteras y por porción, postres, desayunos, salados y café. Pedí por WhatsApp en La Bocana Cafetería.">
 <meta property="og:title" content="La Bocana Cafetería">
 <meta property="og:description" content="Tu cafetería favorita: tortas, postres, desayunos y café. Pedí por WhatsApp.">
@@ -471,7 +472,7 @@ $("#so").onsubmit = e => {
   const fecha = new Date(f.fecha.value + "T12:00").toLocaleDateString("es-BO", { weekday: "long", day: "numeric", month: "long" });
   const txt = `Hola La Bocana 👋 Soy ${f.nombre.value.trim()} y quisiera encargar una torta entera.\n• Torta: ${f.torta.value}\n• Para el: ${fecha}\n• Ocasión: ${f.ocasion.value}` +
     (f.detalle.value.trim() ? `\n• Detalles: ${f.detalle.value.trim()}` : "") + `\n¿Me confirman disponibilidad?`;
-  window.open(waURL(txt), "_blank", "noopener");
+  const a = document.createElement("a"); a.href = waURL(txt); a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
 };
 
 /* info */
