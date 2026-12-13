@@ -159,6 +159,11 @@ footer a{color:#f0dca8}
 .ci span{flex:1}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);font-weight:700}
+.snd{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;background:var(--paper)}
+.hd-r{display:flex;align-items:center;gap:8px}
+@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes bump{30%{transform:translateY(-6px)}100%{transform:none}}
+.pop{animation:pop .35s ease}.cart.bump{animation:bump .4s ease}
 .toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-20px);opacity:0;background:var(--olive);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:50;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -168,7 +173,7 @@ footer a{color:#f0dca8}
   .collage{height:420px}
   .special{grid-template-columns:1fr 1fr;padding:44px;align-items:center}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -182,10 +187,11 @@ footer a{color:#f0dca8}
     <nav class="links" aria-label="Secciones">
       <a href="#menu">Menú</a><a href="#bebidas">Bebidas</a><a href="#especiales">Pedidos especiales</a><a href="#visitanos">Visítanos</a>
     </nav>
+    <div class="hd-r"><button class="snd" id="snd" type="button" aria-label="Silenciar sonidos" aria-pressed="false">🔊</button>
     <a class="wa-sm" data-wa="Hola La Bocana 👋 Quisiera hacer un pedido." href="#" target="_blank" rel="noopener">
       <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
       <span>Pedir</span>
-    </a>
+    </a></div>
   </div>
 </header>
 
@@ -460,6 +466,44 @@ $("#cart-toggle").onclick = e => {
   e.target.setAttribute("aria-expanded", o); e.target.textContent = o ? "Ocultar" : "Ver pedido";
 };
 let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 1400); }
+
+/* sonidos (generados, sin archivos) */
+let ac, muted = false;
+try { muted = localStorage.getItem("bocana-mute") === "1"; } catch (e) {}
+const sb = $("#snd");
+const setSnd = () => { sb.textContent = muted ? "🔇" : "🔊"; sb.setAttribute("aria-pressed", muted); sb.setAttribute("aria-label", muted ? "Activar sonidos" : "Silenciar sonidos"); };
+setSnd();
+sb.onclick = () => { muted = !muted; setSnd(); try { localStorage.setItem("bocana-mute", muted ? "1" : "0"); } catch (e) {} if (!muted) play("tick"); };
+function tone(f, t0, dur, type, vol, f2) {
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function play(k) {
+  if (muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    if (k === "tick") tone(1400, 0, .05, "sine", .06);
+    if (k === "sel") { tone(660, 0, .08, "triangle", .09); tone(990, .05, .1, "triangle", .07); }
+    if (k === "add") { tone(320, 0, .09, "sine", .16, 720); tone(1046, .08, .22, "sine", .09); tone(1568, .13, .28, "sine", .05); }
+    if (k === "del") tone(500, 0, .1, "sine", .1, 260);
+    if (k === "send") [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .07, .3, "sine", .08));
+  } catch (e) {}
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,a"); if (!b || b === sb || b.type === "submit") return;
+  if (b.classList.contains("add")) { play("add"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+    const c = $("#cart"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+  else if (b.classList.contains("opt")) play("sel");
+  else if (b.closest(".qty")) play(b.dataset.d === "1" ? "add" : "del");
+  else if (b.classList.contains("btn-wa") || b.classList.contains("wa-sm")) play("send");
+  else play("tick");
+}, true);
+$("#so").addEventListener("submit", () => play("send"));
 
 /* special orders */
 const st = $("#so-torta");
