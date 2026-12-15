@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boske Muebles · Camas Montessori en Santa Cruz</title>
+<meta name="description" content="Camas Montessori tipo casita y muebles infantiles hechos en madera. Elige modelo, medida y color, y haz tu pedido en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--bg2:#f1e9dc;--card:#fff;--ink:#2f2a24;--muted:#7d7266;--acc:#5f7a5a;--acc2:#c9824f;--wood:#d9b48a;--line:rgba(47,42,36,.12)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.ser{font-family:Fraunces,Georgia,serif}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:var(--bg);font-size:11px;text-align:center;padding:6px 10px}
+nav{position:sticky;top:27px;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body{padding-top:27px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:22px;display:flex;align-items:center;gap:8px}.logo svg{width:28px;height:28px}
+.logo small{font-family:Inter;font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:-4px}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:9px 15px;border-radius:999px;font-weight:600;font-size:14px}
+.cart-btn i{font-style:normal;background:var(--acc2);color:#fff;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:11px;padding:0 5px}
+.hero{padding:40px 22px 30px;display:grid;gap:26px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:12px}
+.hero h1{font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.05;letter-spacing:-.01em}.hero h1 em{color:var(--acc2);font-style:italic}
+.hero p{color:var(--muted);font-size:16px;margin:16px 0 22px;max-width:520px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px}
+.btn-main{background:var(--acc);color:#fff;box-shadow:0 10px 26px rgba(95,122,90,.3)}.btn-ghost{border:1px solid var(--line);background:#fff}
+.btn-wa{background:#25d366;color:#08210f}.wa-ic{width:20px;height:20px}
+.hero-art{background:radial-gradient(90% 80% at 50% 30%,#fff 0%,var(--bg2) 75%);border-radius:28px;aspect-ratio:1.15;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+.hero-art svg{width:86%}
+.tag{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.t1{left:14px;top:16px}.t2{right:14px;bottom:16px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px 10px}
+.perk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;font-size:12px;color:var(--muted)}.perk b{display:block;color:var(--ink);font-size:14px;margin-top:4px}.perk span{font-size:22px}
+section{padding:60px 22px}.sec-h{margin-bottom:24px}.sec-h h2{font-family:Fraunces,serif;font-weight:600;font-size:32px;line-height:1.1}.sec-h p{color:var(--muted);margin-top:8px}
+/* promo */
+.promo{margin:20px 22px 0;border-radius:26px;background:var(--acc);color:#fff;padding:26px 22px;display:grid;gap:18px;position:relative;overflow:hidden}
+.promo:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07);right:-90px;top:-110px}
+.promo .badge{display:inline-block;background:var(--acc2);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.promo h2{font-family:Fraunces,serif;font-size:30px;line-height:1.1;margin:12px 0 6px}
+.promo .pr{display:flex;align-items:baseline;gap:10px;margin:10px 0 16px}.promo .pr b{font-family:Fraunces,serif;font-size:34px}.promo .pr s{opacity:.7}
+.promo .art{background:rgba(255,255,255,.1);border-radius:20px;padding:14px;position:relative}
+.count{display:flex;gap:8px;font-size:12px;opacity:.95}.count div{background:rgba(0,0,0,.18);border-radius:10px;padding:6px 9px;text-align:center;min-width:48px}.count b{display:block;font-size:18px}
+/* catalog */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:transform .2s,box-shadow .2s}
+.prod:active{transform:scale(.98)}
+.prod .im{background:var(--bg2);aspect-ratio:1;display:grid;place-items:center;position:relative}.prod .im svg{width:84%}
+.prod .lbl{position:absolute;left:8px;top:8px;background:var(--acc2);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.prod .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod h3{font-size:14px;font-weight:600;line-height:1.3}.prod .ds{font-size:12px;color:var(--muted)}
+.prod .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.prod .price{font-weight:700;font-size:15px}.prod .price small{font-weight:500;color:var(--muted);font-size:11px;display:block}
+.add{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:20px;display:grid;place-items:center}
+.note{font-size:12px;color:var(--muted);margin-top:16px;font-style:italic}
+/* steps */
+.steps{display:grid;gap:12px}.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.step .n{flex:none;width:38px;height:38px;border-radius:12px;background:var(--bg2);font-family:Fraunces,serif;font-weight:700;display:grid;place-items:center;color:var(--acc)}
+.step h3{font-size:16px}.step p{font-size:14px;color:var(--muted)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}.faq summary{font-weight:600;cursor:pointer}.faq p{color:var(--muted);font-size:14px;margin-top:8px}
+.cta{text-align:center;padding:80px 22px;background:var(--ink);color:#fff}.cta h2{font-family:Fraunces,serif;font-size:34px;line-height:1.1;margin-bottom:12px}.cta p{color:rgba(255,255,255,.75);margin-bottom:24px}
+footer{padding:28px 22px 100px;text-align:center;font-size:12px;color:var(--muted)}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(30,26,22,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}.ov.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--bg);border-radius:26px 26px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding:10px 22px 26px}
+.sheet.open{transform:none}.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 14px}
+.x{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.det-im{background:var(--bg2);border-radius:20px;aspect-ratio:1.3;display:grid;place-items:center;margin-bottom:16px}.det-im svg{width:70%}
+.sheet h3{font-family:Fraunces,serif;font-size:26px;line-height:1.15}.sheet .ds{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.opt{margin-bottom:14px}.opt label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.o{padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px}.o.on{border-color:var(--acc);background:#eef3ec;color:#2f4a2b;font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qty{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px}.qty button{width:32px;height:32px;border-radius:50%;background:var(--bg2);font-size:18px}
+.big-p{font-family:Fraunces,serif;font-size:28px;font-weight:700}
+.full{width:100%;margin-top:16px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ci .t{width:62px;height:62px;flex:none;border-radius:14px;background:var(--bg2);display:grid;place-items:center}.ci .t svg{width:85%}
+.ci .i{flex:1;font-size:14px}.ci .i small{color:var(--muted);display:block}.ci .rm{color:#b24c3a;font-size:12px}
+.tot{display:flex;justify-content:space-between;padding:14px 0;font-size:17px;font-weight:700}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;margin-bottom:10px;color:var(--ink)}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:90;white-space:nowrap;opacity:0;transition:.25s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.float-wa{position:fixed;right:18px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mini{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media(min-width:900px){
+ .hero{grid-template-columns:1.05fr 1fr;padding:70px 8vw 40px}.hero h1{font-size:64px}.perks{padding:0 8vw 10px}section{padding:90px 8vw}
+ .promo{margin:30px 8vw 0;grid-template-columns:1.1fr 1fr;align-items:center;padding:40px}.grid{grid-template-columns:repeat(4,1fr);gap:16px}
+ .steps{grid-template-columns:repeat(4,1fr)}.sheet{left:50%;right:auto;width:520px;margin-left:-260px}
+}
+</style></head>
+<body>
+<svg style="display:none"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.2 16 5.2s11 4.6 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></symbol></svg>
+<div class="demo">Demo de propuesta para Boske Muebles · hecha por Pixel Studio Bolivia</div>
+<nav>
+  <a class="logo" href="#"><svg viewBox="0 0 40 40"><path d="M6 34V17L20 5l14 12v17" fill="none" stroke="#5f7a5a" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 34v-9h16v9" fill="none" stroke="#c9824f" stroke-width="3.2"/></svg><div>Boske<small>Muebles</small></div></a>
+  <button class="cart-btn" onclick="openCart()">🛒 Pedido <i id="cc">0</i></button>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Camas Montessori · Santa Cruz</div>
+    <h1>Una cama que se siente <em>como su casita</em></h1>
+    <p>Camas Montessori y muebles infantiles en madera. Elige el modelo, la medida y el color, arma tu pedido aquí mismo y lo confirmamos contigo por WhatsApp.</p>
+    <div class="btns"><a class="btn btn-main" href="#catalogo">Ver catálogo</a><a class="btn btn-ghost" href="#promo">Promo del mes</a></div>
+  </div>
+  <div class="hero-art"><div class="tag t1">🌳 Madera</div><div class="tag t2">📏 1 y 2 plazas</div><div id="heroBed"></div></div>
+</header>
+<div class="perks"><div class="perk"><span>🛏️</span><b>A ras del piso</b>Autonomía</div><div class="perk"><span>🎨</span><b>Elige color</b>Natural o pintada</div><div class="perk"><span>🚚</span><b>Entrega</b>En Santa Cruz</div></div>
+
+<div class="promo" id="promo">
+  <div>
+    <span class="badge">Promo del mes</span>
+    <h2 id="pName">Cama casita con barandas</h2>
+    <p style="opacity:.85">1 plaza, madera con acabado natural. Incluye barandas de seguridad.</p>
+    <div class="pr"><b id="pPrice">Bs 1.650</b><s id="pOld">Bs 1.950</s></div>
+    <div class="count" id="cd"></div>
+    <div class="btns" style="margin-top:18px"><button class="btn" style="background:#fff;color:var(--ink)" onclick="openProd('casita-barandas')">Quiero esta cama</button></div>
+  </div>
+  <div class="art" id="promoBed"></div>
+</div>
+
+<section id="catalogo">
+  <div class="sec-h"><div class="eyebrow">Catálogo</div><h2>Elige tu modelo</h2><p>Toca un producto para ver medidas, colores y agregarlo a tu pedido.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Productos y precios de ejemplo para la demo: se reemplazan por los modelos, fotos y precios reales de Boske.</p>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="sec-h"><div class="eyebrow">Cómo comprar</div><h2>Tu pedido en 4 pasos</h2></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Elige tu cama</h3><p>Modelo, medida y color desde el catálogo.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Arma tu pedido</h3><p>Agrega todo lo que quieras al carrito.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Envía tus datos</h3><p>Nombre, zona y si es entrega o recojo.</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>Confirmamos por WhatsApp</h3><p>Te llega el detalle listo y coordinamos pago y entrega.</p></div></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="sec-h"><div class="eyebrow">Preguntas</div><h2>Lo que más nos preguntan</h2></div>
+  <details><summary>¿Desde qué edad se usa una cama Montessori?</summary><p>Muchas familias la usan desde que el bebé deja la cuna. Al estar a ras del piso, el niño puede subir y bajar solo. Las barandas suman seguridad.</p></details>
+  <details><summary>¿Hacen medidas o colores personalizados?</summary><p>Sí, escríbenos con la medida de tu colchón o el color que buscas y te cotizamos.</p></details>
+  <details><summary>¿Incluye el colchón?</summary><p>Los precios son solo de la estructura. Pregúntanos por el colchón si lo necesitas.</p></details>
+  <details><summary>¿Cómo pago y cuándo me llega?</summary><p>Al recibir tu pedido te confirmamos el tiempo de fabricación, el pago (QR o transferencia) y la fecha de entrega.</p></details>
+</section>
+
+<section class="cta" id="reservar">
+  <div class="eyebrow" style="color:var(--wood)">¿Dudas?</div><h2>Te ayudamos a elegir la cama ideal</h2><p>Cuéntanos la edad de tu peque y el espacio que tienes.</p>
+  <a class="btn btn-wa" href="#" onclick="wa('Hola Boske, quiero información sobre las camas Montessori');return false"><svg class="wa-ic"><use href="#wa"/></svg>Escribir por WhatsApp</a>
+</section>
+<footer>© Boske Muebles · Página demo creada por Pixel Studio Bolivia</footer>
+<a class="float-wa" href="#" onclick="wa('Hola Boske, quiero información sobre las camas Montessori');return false" aria-label="WhatsApp"><svg style="width:30px;height:30px;color:#fff"><use href="#wa"/></svg></a>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// En la página real va el WhatsApp de Boske. En la demo, el pedido llega a Pixel Studio.
+const WA='59176113430';
+const COL={natural:['Natural','#d9b48a','#b98d5f'],blanco:['Blanco','#f4f1ea','#cfc8bb'],gris:['Gris','#b9b8b3','#8f8e88'],verde:['Verde salvia','#a9b8a0','#7f9475'],rosa:['Rosa','#e8c3bd','#c99a93']};
+// tipos de dibujo: casa, barandas, chimenea, tipi, doble, nido, litera, patas, estante, mesa, ropero, torre, velador
+const P=[
+ {id:'casita',cat:'camas',n:'Cama casita clásica',d:'Estructura tipo casa a ras del piso.',p:1350,t:'casa',sz:['1 plaza','1½ plaza'],c:['natural','blanco','gris']},
+ {id:'casita-barandas',cat:'camas',n:'Cama casita con barandas',d:'Barandas laterales para dormir seguro.',p:1650,old:1950,t:'barandas',sz:['1 plaza','1½ plaza'],c:['natural','blanco','verde'],lbl:'Promo'},
+ {id:'casita-chimenea',cat:'camas',n:'Cama casita con chimenea',d:'El detalle que más les encanta.',p:1800,t:'chimenea',sz:['1 plaza','1½ plaza'],c:['natural','blanco','rosa'],lbl:'Favorita'},
+ {id:'tipi',cat:'camas',n:'Cama tipi',d:'Techo en triángulo, ideal para colgar luces.',p:1450,t:'tipi',sz:['1 plaza'],c:['natural','blanco']},
+ {id:'casita-doble',cat:'camas',n:'Cama casita 2 plazas',d:'Para hermanos o para compartir la siesta.',p:2300,t:'doble',sz:['2 plazas'],c:['natural','blanco','gris']},
+ {id:'nido',cat:'camas',n:'Cama casita con cajón nido',d:'Cama extra que sale de abajo.',p:2600,t:'nido',sz:['1 plaza'],c:['natural','blanco']},
+ {id:'litera',cat:'camas',n:'Litera casita',d:'Dos camas en el espacio de una.',p:3400,t:'litera',sz:['1 plaza'],c:['natural','blanco','gris'],lbl:'Nuevo'},
+ {id:'patas',cat:'camas',n:'Cama casita con patas',d:'Un poco más alta, para niños más grandes.',p:1550,t:'patas',sz:['1 plaza','1½ plaza'],c:['natural','blanco','verde']},
+ {id:'estante',cat:'cuarto',n:'Estante Montessori bajo',d:'Juguetes y libros a su altura.',p:650,t:'estante',sz:['80 cm','120 cm'],c:['natural','blanco']},
+ {id:'mesa',cat:'cuarto',n:'Mesa con 2 sillitas',d:'Para pintar, jugar y comer.',p:780,t:'mesa',sz:['Estándar'],c:['natural','blanco','verde']},
+ {id:'ropero',cat:'cuarto',n:'Ropero casita infantil',d:'Colgador bajo para que elija su ropa.',p:1200,t:'ropero',sz:['Estándar'],c:['natural','blanco','rosa']},
+ {id:'torre',cat:'cuarto',n:'Torre de aprendizaje',d:'Para ayudar en la cocina con seguridad.',p:590,t:'torre',sz:['Estándar'],c:['natural','blanco']},
+ {id:'velador',cat:'cuarto',n:'Velador casita',d:'Mesita de noche con repisa.',p:420,t:'velador',sz:['Estándar'],c:['natural','blanco','gris']},
+ {id:'baranda',cat:'accesorios',n:'Kit de barandas extra',d:'Para camas casita que no las tienen.',p:350,t:'barandas',mini:1,sz:['1 plaza','1½ plaza'],c:['natural','blanco']},
+ {id:'banderines',cat:'accesorios',n:'Banderines y luces',d:'Para decorar el techo de la casita.',p:120,t:'deco',sz:['Único'],c:['natural','rosa','verde']}
+];
+const CATS=[['todo','Todo'],['camas','Camas Montessori'],['cuarto','Muebles de cuarto'],['accesorios','Accesorios']];
+const bs=n=>'Bs '+n.toLocaleString('es-BO').replace(/,/g,'.');
+
+function draw(t,ck='natural'){
+ const [,f,s]=COL[ck];const st=`stroke="${s}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+ const mat='<rect x="40" y="132" width="120" height="16" rx="7" fill="#fff" stroke="#e5ddd0" stroke-width="2"/><rect x="48" y="122" width="32" height="12" rx="6" fill="#f3ede3"/>';
+ const floor='<ellipse cx="100" cy="166" rx="86" ry="6" fill="rgba(0,0,0,.07)"/>';
+ const house=(x=0,y=0,w=1,h=1)=>`<g transform="translate(${x} ${y})"><path d="M34 160V80L100 ${30*h+0}L166 80V160" fill="none" ${st}/><path d="M30 160H170" ${st}/><path d="M28 84L100 ${26*h}L172 84" fill="none" stroke="${f}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+ let g='';
+ switch(t){
+  case 'casa':g=house()+mat+'<rect x="34" y="146" width="132" height="12" rx="3" fill="'+f+'"/>';break;
+  case 'barandas':g=house()+mat+`<rect x="34" y="146" width="132" height="12" rx="3" fill="${f}"/><path d="M34 120H90M34 132H90M50 120v26M66 120v26M82 120v26" ${st}/>`;break;
+  case 'chimenea':g=`<rect x="128" y="34" width="16" height="34" fill="${f}" stroke="${s}" stroke-width="4"/>`+house()+mat+`<rect x="34" y="146" width="132" height="12" rx="3" fill="${f}"/><circle cx="100" cy="66" r="8" fill="none" ${st}/>`;break;
+  case 'tipi':g=`<path d="M36 160L100 22L164 160" fill="none" ${st}/><path d="M86 52L100 22L114 52" fill="none" stroke="${f}" stroke-width="9"/><path d="M30 160H170" ${st}/>`+mat+`<rect x="34" y="146" width="132" height="12" rx="3" fill="${f}"/>`;break;
+  case 'doble':g=`<g transform="translate(-6 0) scale(1.06 1)">${house()}</g><rect x="28" y="132" width="144" height="16" rx="7" fill="#fff" stroke="#e5ddd0" stroke-width="2"/><rect x="38" y="122" width="30" height="12" rx="6" fill="#f3ede3"/><rect x="132" y="122" width="30" height="12" rx="6" fill="#f3ede3"/><rect x="28" y="146" width="144" height="12" rx="3" fill="${f}"/>`;break;
+  case 'nido':g=house(0,-14)+'<g transform="translate(0 -14)">'+mat+`<rect x="34" y="146" width="132" height="10" rx="3" fill="${f}"/></g><rect x="44" y="146" width="112" height="16" rx="3" fill="${f}" stroke="${s}" stroke-width="3"/><circle cx="100" cy="154" r="3" fill="${s}"/>`;break;
+  case 'litera':g=`<path d="M40 166V60L100 14L160 60V166" fill="none" ${st}/><path d="M36 64L100 12L164 64" fill="none" stroke="${f}" stroke-width="9" stroke-linecap="round"/><rect x="46" y="84" width="108" height="12" rx="6" fill="#fff" stroke="#e5ddd0" stroke-width="2"/><rect x="40" y="96" width="120" height="8" fill="${f}"/><rect x="46" y="144" width="108" height="12" rx="6" fill="#fff" stroke="#e5ddd0" stroke-width="2"/><rect x="40" y="156" width="120" height="8" fill="${f}"/><path d="M140 104v52M154 104v52M140 118h14M140 132h14M140 146h14" stroke="${s}" stroke-width="3"/><path d="M46 74H96M60 74v10M78 74v10" ${st}/>`;break;
+  case 'patas':g=house(0,-16)+'<g transform="translate(0 -16)">'+mat+`<rect x="34" y="146" width="132" height="10" rx="3" fill="${f}"/></g><path d="M40 140v24M160 140v24" ${st}/>`;break;
+  case 'estante':g=`<rect x="36" y="80" width="128" height="80" rx="6" fill="${f}" stroke="${s}" stroke-width="4"/><path d="M36 120H164M100 80v80" stroke="${s}" stroke-width="4"/><rect x="48" y="92" width="10" height="24" fill="#8fa98a"/><rect x="60" y="96" width="10" height="20" fill="#c9824f"/><rect x="72" y="90" width="8" height="26" fill="#e8c3bd"/><circle cx="130" cy="104" r="12" fill="#e7c76a"/><rect x="112" y="132" width="40" height="24" rx="4" fill="#a9b8a0"/><rect x="50" y="134" width="34" height="22" rx="10" fill="#e8c3bd"/>`;break;
+  case 'mesa':g=`<rect x="58" y="92" width="84" height="10" rx="4" fill="${f}" stroke="${s}" stroke-width="3"/><path d="M66 102v58M134 102v58" ${st}/><path d="M24 160v-28h26v28M24 132v-30" ${st}/><rect x="22" y="128" width="30" height="7" fill="${f}"/><path d="M176 160v-28h-26v28M176 132v-30" ${st}/><rect x="148" y="128" width="30" height="7" fill="${f}"/><circle cx="90" cy="86" r="6" fill="#c9824f"/><rect x="100" y="82" width="20" height="10" fill="#8fa98a"/>`;break;
+  case 'ropero':g=`<path d="M46 160V62L100 26L154 62V160" fill="${f}" ${st}/><path d="M46 112H154" stroke="${s}" stroke-width="4"/><path d="M56 70H144" stroke="${s}" stroke-width="3"/><path d="M66 70v4l-8 10h16l-8-10M96 70v4l-8 10h16l-8-10" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="58" y="120" width="40" height="32" rx="3" fill="none" stroke="${s}" stroke-width="3"/><rect x="102" y="120" width="40" height="32" rx="3" fill="none" stroke="${s}" stroke-width="3"/><circle cx="92" cy="136" r="2.5" fill="${s}"/><circle cx="108" cy="136" r="2.5" fill="${s}"/>`;break;
+  case 'torre':g=`<path d="M64 162L70 30M136 162L130 30" ${st}/><path d="M70 40H130M69 60H131" ${st}/><rect x="66" y="104" width="68" height="8" fill="${f}" stroke="${s}" stroke-width="3"/><rect x="64" y="138" width="72" height="8" fill="${f}" stroke="${s}" stroke-width="3"/>`;break;
+  case 'velador':g=`<path d="M60 160V84L100 54L140 84V160" fill="${f}" ${st}/><path d="M60 118H140" stroke="${s}" stroke-width="4"/><circle cx="100" cy="94" r="9" fill="#e7c76a"/><rect x="72" y="126" width="56" height="26" rx="3" fill="none" stroke="${s}" stroke-width="3"/><circle cx="100" cy="139" r="3" fill="${s}"/>`;break;
+  case 'deco':g=`<path d="M20 50Q100 110 180 50" fill="none" stroke="${s}" stroke-width="2"/>`+[0,1,2,3,4,5,6].map(i=>{const x=30+i*23,y=56+Math.sin(i/6*Math.PI)*28;const c=['#e8c3bd','#a9b8a0','#e7c76a','#c9824f'][i%4];return `<path d="M${x-8} ${y}L${x+8} ${y}L${x} ${y+20}Z" fill="${c}"/>`}).join('')+`<path d="M20 118Q100 160 180 118" fill="none" stroke="${s}" stroke-width="2"/>`+[0,1,2,3,4,5,6,7].map(i=>{const x=28+i*20,y=124+Math.sin(i/7*Math.PI)*20;return `<circle cx="${x}" cy="${y}" r="5" fill="#f5d77a"/><circle cx="${x}" cy="${y}" r="10" fill="rgba(245,215,122,.25)"/>`}).join('');break;
+ }
+ return `<svg viewBox="0 0 200 176" xmlns="http://www.w3.org/2000/svg">${floor}${g}</svg>`;
+}
+document.getElementById('heroBed').innerHTML=draw('chimenea','natural');
+document.getElementById('promoBed').innerHTML=draw('barandas','blanco');
+
+// cuenta regresiva de la promo (fin de mes)
+function cd(){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);let s=Math.max(0,(end-now)/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;
+ document.getElementById('cd').innerHTML=`<div><b>${d}</b>días</div><div><b>${h}</b>horas</div><div><b>${m}</b>min</div><div style="background:none;align-self:center;text-align:left">para que<br>termine</div>`}
+cd();setInterval(cd,30000);
+
+let cat='todo';
+function filters(){document.getElementById('filters').innerHTML=CATS.map(([k,l])=>`<button class="chip ${k===cat?'on':''}" onclick="cat='${k}';filters();grid()">${l}</button>`).join('')}
+function grid(){document.getElementById('grid').innerHTML=P.filter(p=>cat==='todo'||p.cat===cat).map(p=>`
+ <button class="prod" onclick="openProd('${p.id}')"><div class="im">${p.lbl?`<span class="lbl">${p.lbl}</span>`:''}${draw(p.t,p.c[0])}</div>
+ <div class="bd"><h3>${p.n}</h3><div class="ds">${p.d}</div><div class="ft"><div class="price">${p.old?`<small><s>${bs(p.old)}</s></small>`:''}${bs(p.p)}</div><span class="add">+</span></div></div></button>`).join('')}
+filters();grid();
+
+const sheet=document.getElementById('sheet'),ov=document.getElementById('ov');
+function open(h){sheet.innerHTML='<div class="grab"></div><button class="x" onclick="closeAll()">×</button>'+h;sheet.scrollTop=0;sheet.classList.add('open');ov.classList.add('open')}
+function closeAll(){sheet.classList.remove('open');ov.classList.remove('open')}
+let sel={};
+function openProd(id){const p=P.find(x=>x.id===id);sel={id,sz:p.sz[0],c:p.c[0],q:1};renderProd()}
+function renderProd(){const p=P.find(x=>x.id===sel.id);open(`
+ <div class="det-im" id="dim">${draw(p.t,sel.c)}</div>
+ <h3>${p.n}</h3><p class="ds">${p.d} Hecha en madera, lista para usar con tu colchón.</p>
+ <div class="opt"><label>Medida</label><div class="opts">${p.sz.map(z=>`<button class="o ${z===sel.sz?'on':''}" onclick="sel.sz='${z}';renderProd()">${z}</button>`).join('')}</div></div>
+ <div class="opt"><label>Color</label><div class="opts">${p.c.map(k=>`<button class="o ${k===sel.c?'on':''}" onclick="sel.c='${k}';renderProd()"><span class="sw" style="background:${COL[k][1]}"></span>${COL[k][0]}</button>`).join('')}</div></div>
+ <div class="row" style="margin-top:6px"><div class="qty"><button onclick="sel.q=Math.max(1,sel.q-1);renderProd()">−</button><b>${sel.q}</b><button onclick="sel.q++;renderProd()">+</button></div><div class="big-p">${bs(p.p*sel.q)}</div></div>
+ <button class="btn btn-main full" onclick="addCart()">Agregar al pedido</button>`)}
+let cart=JSON.parse(localStorage.getItem('boske-cart')||'[]');
+function save(){localStorage.setItem('boske-cart',JSON.stringify(cart));document.getElementById('cc').textContent=cart.reduce((a,b)=>a+b.q,0)}
+function addCart(){const ex=cart.find(i=>i.id===sel.id&&i.sz===sel.sz&&i.c===sel.c);ex?ex.q+=sel.q:cart.push({...sel});save();closeAll();toast('Agregado a tu pedido ✓')}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+const total=()=>cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).p*i.q,0);
+function openCart(){if(!cart.length){open('<h3>Tu pedido</h3><div class="empty">🛏️<br>Todavía no agregaste nada.<br><br><button class="btn btn-main" onclick="closeAll();location.hash=\'catalogo\'">Ver catálogo</button></div>');return}
+ open(`<h3>Tu pedido</h3>${cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="ci"><div class="t">${draw(p.t,i.c)}</div><div class="i"><b>${p.n}</b><small>${i.sz} · ${COL[i.c][0]} · x${i.q}</small><button class="rm" onclick="cart.splice(${k},1);save();openCart()">Quitar</button></div><b>${bs(p.p*i.q)}</b></div>`}).join('')}
+ <div class="tot"><span>Total</span><span>${bs(total())}</span></div>
+ <input id="fn" placeholder="Tu nombre" autocomplete="name">
+ <input id="fz" placeholder="Barrio o zona (ej. Equipetrol, Plan 3000)">
+ <select id="fe"><option>Entrega a domicilio</option><option>Recojo en taller</option></select>
+ <select id="fp"><option>Pago con QR</option><option>Transferencia</option><option>Efectivo</option></select>
+ <textarea id="fo" rows="2" placeholder="Comentarios (medida del colchón, color especial…)"></textarea>
+ <button class="btn btn-wa full" onclick="send()"><svg class="wa-ic"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
+ <p class="mini">Demo: el pedido llega a Pixel Studio. En tu página llegará a tu WhatsApp.</p>`)}
+function send(){const v=id=>document.getElementById(id).value.trim();if(!v('fn')){document.getElementById('fn').focus();toast('Escribe tu nombre');return}
+ const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `• ${i.q}x ${p.n} (${i.sz}, ${COL[i.c][0]}) — ${bs(p.p*i.q)}`});
+ const msg=`Hola Boske 👋 quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(total())}\n\nNombre: ${v('fn')}\nZona: ${v('fz')||'-'}\n${v('fe')} · ${v('fp')}${v('fo')?'\nComentarios: '+v('fo'):''}`;
+ wa(msg)}
+function wa(t){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')}
+save();
+</script>
+</body></html>
