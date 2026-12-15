@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELEVÉ · Moda femenina en Bolivia</title>
+<meta name="claude:search" content="Demo de tienda online para una marca boliviana de moda femenina, en blanco y negro con estilo editorial de gran cadena de moda. Se filtran vestidos, conjuntos y blusas, se cambia la vista de la cuadrícula y se arma una selección de prendas para pedir por WhatsApp. Parecida a una web de catálogo de ropa tipo lookbook.">
 <meta name="description" content="Prendas elegantes y exclusivas, confeccionadas con telas de calidad premium. Celebramos tu feminidad.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -22,7 +23,7 @@ header.top>*{pointer-events:auto}
 .logo{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(54px,9.5vw,150px);line-height:.8;letter-spacing:.02em;transition:font-size .5s cubic-bezier(.2,.7,.2,1)}
 body.scrolled .logo{font-size:40px}
 .right{display:flex;gap:26px;align-items:center;margin-top:6px}
-.search{border-bottom:1px solid #fff;padding:2px 0;width:170px;text-align:left}
+.search{border-bottom:1px solid currentColor;padding:2px 0;width:170px;text-align:left;cursor:text;outline:0}.search::placeholder{color:inherit;opacity:1;text-transform:uppercase;font-size:11px}
 .right button{text-transform:uppercase;font-size:11px}
 
 .hero{height:100vh;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
@@ -124,7 +125,7 @@ body.m-open .menu,body.d-open .drawer{transform:none}body.m-open .veil,body.d-op
   <a href="#" class="logo" aria-label="ELEVÉ inicio">ELEVÉ</a>
  </div>
  <div class="right">
-  <button class="search" id="searchBtn">Buscar</button>
+  <form id="sform"><input class="search" id="searchBtn" type="search" placeholder="Buscar" aria-label="Buscar prendas"></form>
   <button id="openBag">Selección (<span id="count">0</span>)</button>
  </div>
 </header>
@@ -224,7 +225,7 @@ const P = [
 ];
 const fmt=v=>v>=10000?(v/1000).toFixed(1)+" mil":v.toLocaleString("en-US");
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),grid=$("#grid");
-let sel=JSON.parse(localStorage.getItem("eleve-sel2")||"[]");
+let sel=[];try{sel=JSON.parse(localStorage.getItem("eleve-sel2")||"[]")}catch(e){}
 grid.innerHTML=P.map((p,k)=>p.solo?"":`<article class="card" data-c="${p.c}" data-nw="${p.nw||0}" data-k="${k}">
  <div class="ph"><img src="img/${p.i}.jpg" alt="${p.n} ${p.d}" loading="lazy">${p.nw?'<span class="new">Nuevo</span>':""}<button class="plus" data-k="${k}" aria-label="Agregar ${p.n}">+</button></div>
  <div class="meta"><div>${p.n}<small>${p.d}</small></div><span>Consultar</span></div></article>`).join("");
@@ -233,7 +234,7 @@ function render(){
  $("#count").textContent=$("#count2").textContent=sel.length;
  $$(".card").forEach(c=>{const on=sel.includes(+c.dataset.k);c.classList.toggle("on",on);c.querySelector(".plus").textContent=on?"✓":"+"});
  $("#items").innerHTML=sel.length?sel.map(k=>`<div class="it"><img src="img/${P[k].i}.jpg" alt=""><div><b>${P[k].n}</b><span>${P[k].d}</span></div><button data-r="${k}">Quitar</button></div>`).join(""):'<p class="empty">Tu selección está vacía.<br>Toca + en las prendas que te gusten.</p>';
- localStorage.setItem("eleve-sel2",JSON.stringify(sel));
+ try{localStorage.setItem("eleve-sel2",JSON.stringify(sel))}catch(e){}bagLink();
 }
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
 function toggle(k){const i=sel.indexOf(k);if(i>-1){sel.splice(i,1);toast("Quitado de tu selección")}else{sel.push(k);toast("Agregado a tu selección")}render()}
@@ -244,13 +245,13 @@ $("#openBag").onclick=()=>document.body.classList.add("d-open");
 $("#openMenu").onclick=()=>document.body.classList.add("m-open");
 $("#closeBag").onclick=$("#closeMenu").onclick=$("#veil").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-$("#sendBag").onclick=e=>{e.preventDefault();const m=sel.length?"Hola ELEVÉ 🌸 me interesan estas prendas:\n"+sel.map(k=>"• "+P[k].n+" ("+P[k].d+")").join("\n")+"\n¿Tienen mi talla y cuál es el precio?":"Hola ELEVÉ 🌸 quiero ver el catálogo";window.open(waLink(m),"_blank")};
-$$(".js-wa").forEach(a=>a.onclick=e=>{e.preventDefault();window.open(waLink(a.dataset.msg),"_blank")});
+function bagLink(){const m=sel.length?"Hola ELEVÉ 🌸 me interesan estas prendas:\n"+sel.map(k=>"• "+P[k].n+" ("+P[k].d+")").join("\n")+"\n¿Tienen mi talla y cuál es el precio?":"Hola ELEVÉ 🌸 quiero ver el catálogo";const a=$("#sendBag");a.href=waLink(m);a.target="_blank";a.rel="noopener"}
+$$(".js-wa").forEach(a=>{a.href=waLink(a.dataset.msg);a.target="_blank";a.rel="noopener"});
 function filter(f){$$(".tabs nav button").forEach(x=>x.classList.toggle("on",x.dataset.f===f));$$(".card").forEach(c=>c.classList.toggle("hide",!(f==="todo"||(f==="nuevo"?c.dataset.nw==="1":c.dataset.c===f))))}
 $$(".tabs nav button").forEach(b=>b.onclick=()=>filter(b.dataset.f));
 $$("[data-go]").forEach(a=>a.addEventListener("click",()=>{filter(a.dataset.go);close()}));
 $$(".view button").forEach(b=>b.onclick=()=>{$$(".view button").forEach(x=>x.classList.toggle("on",x===b));const c=b.dataset.c;grid.style.setProperty("--cols",c);grid.style.setProperty("--colsm",c==="2"?1:2);grid.classList.toggle("c6",c==="6")});
-$("#searchBtn").onclick=()=>{const q=prompt("¿Qué prenda buscas? (ej. vestido, marfil, set)");if(!q)return;const t=q.toLowerCase().trim();let n=0;$$(".card").forEach(c=>{const p=P[+c.dataset.k],ok=(p.n+" "+p.d+" "+p.c).toLowerCase().includes(t);c.classList.toggle("hide",!ok);n+=ok});$$(".tabs nav button").forEach(x=>x.classList.remove("on"));$("#coleccion").scrollIntoView();toast(n+" resultado"+(n===1?"":"s")+" para “"+q+"”")};
+$("#sform").onsubmit=e=>{e.preventDefault();const q=$("#searchBtn").value;if(!q.trim()){filter("todo");return}const t=q.toLowerCase().trim();let n=0;$$(".card").forEach(c=>{const p=P[+c.dataset.k],ok=(p.n+" "+p.d+" "+p.c).toLowerCase().includes(t);c.classList.toggle("hide",!ok);n+=ok});$$(".tabs nav button").forEach(x=>x.classList.remove("on"));$("#coleccion").scrollIntoView();toast(n+" resultado"+(n===1?"":"s")+" para “"+q+"”")};
 $$(".arrows button").forEach(b=>b.onclick=()=>$("#track").scrollBy({left:+b.dataset.d*$("#track").clientWidth*.8,behavior:"smooth"}));
 $("#news").onsubmit=e=>{e.preventDefault();e.target.reset();toast("¡Listo! Te avisaremos de las novedades")};
 addEventListener("scroll",()=>document.body.classList.toggle("scrolled",scrollY>60),{passive:true});
