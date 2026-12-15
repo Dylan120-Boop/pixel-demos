@@ -11,7 +11,7 @@ html{color-scheme:light}:root{--bg:#faf6ef;--bg2:#f1e9dc;--card:#fff;--ink:#2f2a
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .ser{font-family:Fraunces,Georgia,serif}
-.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:var(--bg);font-size:11px;text-align:center;padding:6px 10px}
+.demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:var(--bg);font-size:11px;line-height:15px;text-align:center;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav{position:sticky;top:27px;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body{padding-top:27px}
 .logo{font-family:Fraunces,serif;font-weight:700;font-size:22px;display:flex;align-items:center;gap:9px}.logo svg{width:24px;height:31px;color:var(--ink)}
@@ -100,19 +100,61 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
  .promo{margin:30px 8vw 0;grid-template-columns:1.1fr 1fr;align-items:center;padding:40px}.grid{grid-template-columns:repeat(4,1fr);gap:16px}
  .steps{grid-template-columns:repeat(4,1fr)}.sheet{left:50%;right:auto;width:520px;margin-left:-260px}
 }
+
+.pnl{font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:999px}
+.avisobar{background:var(--acc2);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 12px}.avisobar:empty{display:none}
+body.in-adm #store,body.in-adm .float-wa{display:none}
+#adm{min-height:100vh;background:#f4f1ec}
+.login{min-height:calc(100vh - 27px);display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 0%,#fff,var(--bg2))}
+.lcard{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 20px 50px rgba(47,42,36,.08)}
+.lcard h2{font-family:Fraunces,serif;font-size:28px;margin:14px 0 4px}.lcard>p{color:var(--muted);margin-bottom:18px}
+#adm label{display:block;text-align:left;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}#adm label input,#adm label select,#adm label textarea{margin-top:6px;color:var(--ink);font-weight:400}
+.atop{position:sticky;top:27px;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.ab{display:flex;gap:6px}.btn.sm{padding:9px 14px;font-size:13px}
+.awrap{display:grid;grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+aside button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 0;border-radius:12px;position:relative;min-height:48px}aside button span{font-size:19px;line-height:1.1}
+aside button.on{color:var(--acc);background:#eef3ec}aside i{position:absolute;top:2px;right:18%;background:var(--acc2);color:#fff;font-style:normal;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
+main{padding:20px 16px 110px;max-width:860px;width:100%}
+main h1{font-family:Fraunces,serif;font-size:30px;line-height:1.1}.sub{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.kp div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}.kp span{font-size:12px;color:var(--muted);display:block}.kp b{font-family:Fraunces,serif;font-size:26px;line-height:1.2}.kp b small{font-size:14px;color:var(--muted)}.kp b.sm{font-family:Inter;font-size:14px;display:block;margin-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}.card h3{font-size:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px}.ch small,.ord2 small{display:block;color:var(--muted);font-size:12px}
+.lnk{color:var(--acc);font-weight:600;font-size:14px;padding:6px 0}
+.or{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.or small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.or>div{min-width:0}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quick>*{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 8px;font-size:13px;font-weight:600;text-align:center;min-height:48px}
+.st.nw{background:#fdeee0;color:#a3561f}
+.its{list-style:none;margin:10px 0 6px;font-size:14px;display:grid;gap:4px}.its small{color:var(--muted)}
+.oa{display:flex;gap:10px;align-items:center;margin-top:10px}.oa select{margin:0;flex:1}
+.search{margin-bottom:12px}
+.pl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pl:last-child{border:0}
+.pt{width:52px;height:52px;border-radius:12px;background:var(--bg2);position:relative;overflow:hidden;display:grid;place-items:center}.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pt svg{width:92%}
+.pi{text-align:left;font-size:14px;min-width:0}.pi small{display:block;color:var(--muted);font-size:12px}
+.sw2{position:relative;width:48px;height:28px;flex:none}.sw2 input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.sw2 span{position:absolute;inset:0;background:#d8d2c8;border-radius:14px;transition:.2s}.sw2 span:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sw2 input:checked+span{background:var(--acc)}.sw2 input:checked+span:after{transform:translateX(20px)}.sw2 input:focus-visible+span{outline:2px solid var(--acc2);outline-offset:2px}
+.form label{margin-bottom:10px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ph2{background:var(--bg2);border-radius:16px;aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph2 svg{width:60%}
+.up{display:block;text-align:center!important;border:1px dashed var(--acc);color:var(--acc)!important;border-radius:12px;padding:12px;margin-bottom:14px!important;cursor:pointer}.up input{display:none}
+.o.ck{display:inline-flex!important;align-items:center;gap:4px;color:var(--ink)!important;font-weight:500!important;margin:0!important}.o.ck input{width:auto;margin:0 4px 0 0!important}
+.row2{display:flex!important;align-items:center;gap:8px;margin:14px 0 0!important;color:var(--ink)!important}.row2 input{width:auto;margin:0!important}
+.del{color:#b24c3a;border:1px solid #e9c9c2;margin-top:10px}
+.prev{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;background:var(--acc);color:#fff;border-radius:16px;padding:10px;margin:4px 0 6px}.pv-im{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:rgba(255,255,255,.15);display:grid;place-items:center}.pv-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pv-im svg{width:90%}.prev .big{font-family:Fraunces,serif;font-size:22px}.prev s{opacity:.7}.prev>div:last-child b:first-of-type{display:block;margin:4px 0 2px}
+@media(min-width:900px){.awrap{grid-template-columns:220px minmax(0,1fr)}aside{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:20px 12px}aside button{flex-direction:row;gap:10px;font-size:15px;padding:10px 14px;justify-content:flex-start}aside i{position:static;margin-left:auto}main{padding:28px 24px 60px}.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 <svg style="display:none"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.2 16 5.2s11 4.6 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></symbol></svg>
 <div class="demo">Demo de propuesta para Boske Muebles · hecha por Pixel Studio Bolivia</div>
+<div id="store">
+<div class="avisobar" id="aviso"></div>
 <nav>
-  <a class="logo" href="#"><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M24 14V96Q24 124 54 124H150Q178 124 178 154V248" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M22 172L18 248" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><div>Boske<small>Muebles</small></div></a>
-  <button class="cart-btn" onclick="openCart()">🛒 Pedido <i id="cc">0</i></button>
+  <a class="logo" href="#" id="lg"><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M24 14V96Q24 124 54 124H150Q178 124 178 154V248" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M22 172L18 248" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><div>Boske<small>Muebles</small></div></a>
+  <div style="display:flex;gap:8px;align-items:center"><a class="pnl" href="#panel">Panel</a><button class="cart-btn" id="cartBtn">🛒 Pedido <i id="cc">0</i></button></div>
 </nav>
 
 <header class="hero">
   <div>
     <div class="eyebrow">Camas Montessori · Santa Cruz</div>
-    <h1>Una cama que se siente <em>como su casita</em></h1>
+    <h1 id="heroT"></h1>
     <p>Camas Montessori y muebles infantiles en madera. Elige el modelo, la medida y el color, arma tu pedido aquí mismo y lo confirmamos contigo por WhatsApp.</p>
     <div class="btns"><a class="btn btn-main" href="#catalogo">Ver catálogo</a><a class="btn btn-ghost" href="#promo">Promo del mes</a></div>
   </div>
@@ -127,7 +169,7 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
     <p style="opacity:.85" id="pDesc"></p>
     <div class="pr"><b id="pPrice"></b><s id="pOld"></s></div>
     <div class="count" id="cd"></div>
-    <div class="btns" style="margin-top:18px"><button class="btn" style="background:#fff;color:var(--ink)" onclick="openProd(promoId)">Quiero esta cama</button></div>
+    <div class="btns" style="margin-top:18px"><button class="btn" style="background:#fff;color:var(--ink)" id="promoBtn">Quiero esta cama</button></div>
   </div>
   <div class="art" id="promoBed"></div>
 </div>
@@ -142,7 +184,7 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
 <section style="padding-top:0">
   <div class="sec-h"><div class="eyebrow">Hechas por Boske</div><h2>Camas en casa de nuestros clientes</h2><p>Madera natural, blanca o con respaldo tapizado. Cada una se hace a pedido.</p></div>
   <div class="gal" id="gal"></div>
-  <div class="gnav"><button aria-label="Anterior" onclick="gs(-1)">←</button><button aria-label="Siguiente" onclick="gs(1)">→</button></div>
+  <div class="gnav"><button aria-label="Anterior" id="gPrev">←</button><button aria-label="Siguiente" id="gNext">→</button></div>
 </section>
 
 <section style="background:var(--bg2)">
@@ -156,7 +198,7 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
 </section>
 
 <section>
-  <div class="panel-cta"><div class="eyebrow" style="margin:0">Solo para Boske</div><h2 class="ser" style="font-size:28px;line-height:1.1">Tu panel: cambia precios, fotos y promos tú misma</h2><p style="color:var(--muted)">Desde el celular marcas un producto como agotado, cambias un precio o eliges la cama en promoción, y la página se actualiza al instante. También ves los pedidos que llegaron.</p><button class="btn btn-main" onclick="openPanel()">Probar el panel de ejemplo</button><p class="mini" style="text-align:left;margin:0">Pruébalo: cambia un precio o la promo y mira cómo cambia la página.</p></div>
+  <div class="panel-cta"><div class="eyebrow" style="margin:0">Solo para Boske</div><h2 class="ser" style="font-size:28px;line-height:1.1">Tu panel: cambia precios, fotos y promos tú misma</h2><p style="color:var(--muted)">Desde el celular marcas un producto como agotado, cambias un precio o eliges la cama en promoción, y la página se actualiza al instante. También ves los pedidos que llegaron.</p><a class="btn btn-main" href="#panel">Entrar al panel de ejemplo</a><p class="mini" style="text-align:left;margin:0">Pruébalo: cambia un precio, sube una foto o elige otra promo, y vuelve a la tienda para verlo.</p></div>
 </section>
 
 <section class="faq">
@@ -171,42 +213,26 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
   <div class="eyebrow" style="color:var(--wood)">¿Dudas?</div><h2>Te ayudamos a elegir la cama ideal</h2><p>Cuéntanos la edad de tu peque y el espacio que tienes.</p>
   <a class="btn btn-wa" href="https://wa.me/59176113430?text=Hola%20Boske%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20camas%20Montessori" target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg>Escribir por WhatsApp</a>
 </section>
-<footer>© Boske Muebles · Página demo creada por Pixel Studio Bolivia</footer>
+<footer>© Boske Muebles · <a href="#panel" style="text-decoration:underline">Acceso al panel</a><br>Página demo creada por Pixel Studio Bolivia</footer>
 <a class="float-wa" href="https://wa.me/59176113430?text=Hola%20Boske%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20camas%20Montessori" target="_blank" rel="noopener" aria-label="WhatsApp"><svg style="width:30px;height:30px;color:#fff"><use href="#wa"/></svg></a>
 
-<div class="ov" id="ov" onclick="closeAll()"></div>
+</div>
+<div id="adm" hidden></div>
+<div class="ov" id="ov"></div>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
 
 <script>
-// En la página real va el WhatsApp de Boske. En la demo, el pedido llega a Pixel Studio.
-const WA='59176113430';
+{
 const COL={natural:['Natural','#d9b48a','#b98d5f'],blanco:['Blanco','#f4f1ea','#cfc8bb'],gris:['Gris','#b9b8b3','#8f8e88'],verde:['Verde salvia','#a9b8a0','#7f9475'],rosa:['Rosa','#e8c3bd','#c99a93']};
-// tipos de dibujo: casa, barandas, chimenea, tipi, doble, nido, litera, patas, estante, mesa, ropero, torre, velador
-const P=[
- {id:'blanca',cat:'camas',n:'Cama Montessori blanca con respaldo',d:'Barandas con onda, puerta lateral y respaldo tapizado.',p:2450,old:2800,img:'img/cama-blanca-respaldo.jpg',sz:['1 plaza','1½ plaza'],c:['blanco'],lbl:'Promo'},
- {id:'roble',cat:'camas',n:'Cama Montessori con barandas',d:'Madera maciza, a ras del piso, con entrada lateral.',p:1650,img:'img/cama-roble.jpg',sz:['1 plaza','1½ plaza'],c:['natural'],lbl:'Favorita'},
- {id:'cajones',cat:'camas',n:'Cama Montessori con cajones',d:'Dos cajones abajo para guardar ropa y juguetes.',p:2100,img:'img/cama-cajones.jpg',sz:['1 plaza','1½ plaza'],c:['natural','blanco']},
- {id:'grande',cat:'camas',n:'Cama Montessori 2 plazas',d:'Amplia, con barandas y entrada lateral, para crecer.',p:2300,img:'img/cama-pino-grande.jpg',sz:['2 plazas'],c:['natural','blanco']},
- {id:'casita-chimenea',cat:'camas',n:'Cama casita con chimenea',d:'Estructura tipo casa, el detalle que más les gusta.',p:1800,t:'chimenea',sz:['1 plaza','1½ plaza'],c:['natural','blanco','rosa']},
- {id:'tipi',cat:'camas',n:'Cama tipi',d:'Techo en triángulo, ideal para colgar luces.',p:1450,t:'tipi',sz:['1 plaza'],c:['natural','blanco']},
- {id:'litera',cat:'camas',n:'Litera casita',d:'Dos camas en el espacio de una.',p:3400,t:'litera',sz:['1 plaza'],c:['natural','blanco','gris'],lbl:'Nuevo'},
- {id:'estante',cat:'cuarto',n:'Estante Montessori bajo',d:'Juguetes y libros a su altura.',p:650,t:'estante',sz:['80 cm','120 cm'],c:['natural','blanco']},
- {id:'mesa',cat:'cuarto',n:'Mesa con 2 sillitas',d:'Para pintar, jugar y comer.',p:780,t:'mesa',sz:['Estándar'],c:['natural','blanco','verde']},
- {id:'ropero',cat:'cuarto',n:'Ropero casita infantil',d:'Colgador bajo para que elija su ropa.',p:1200,t:'ropero',sz:['Estándar'],c:['natural','blanco','rosa']},
- {id:'torre',cat:'cuarto',n:'Torre de aprendizaje',d:'Para ayudar en la cocina con seguridad.',p:590,t:'torre',sz:['Estándar'],c:['natural','blanco']},
- {id:'velador',cat:'cuarto',n:'Velador casita',d:'Mesita de noche con repisa.',p:420,t:'velador',sz:['Estándar'],c:['natural','blanco','gris']},
- {id:'baranda',cat:'accesorios',n:'Kit de barandas extra',d:'Para sumar barandas a una cama que no las tiene.',p:350,t:'barandas',sz:['1 plaza','1½ plaza'],c:['natural','blanco']},
- {id:'banderines',cat:'accesorios',n:'Banderines y luces',d:'Para decorar la cama o el cuarto.',p:120,t:'deco',sz:['Único'],c:['natural','rosa','verde']}
-];
-P.forEach(p=>p.on=true);
-let promoId='blanca';
-const pic=(p,c)=>p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:draw(p.t,c||p.c[0]);
-const GAL=[['cama-blanca-respaldo','Blanca con respaldo tapizado'],['cama-roble','Con barandas, madera natural'],['cama-cajones','Con cajones'],['cama-pino-grande','2 plazas, antes del colchón'],['cuarto-hermanos','Cuarto para hermanos']];
-
-const CATS=[['todo','Todo'],['camas','Camas Montessori'],['cuarto','Muebles de cuarto'],['accesorios','Accesorios']];
-const bs=n=>'Bs '+n.toLocaleString('es-BO').replace(/,/g,'.');
-
+const CATS=[['camas','Camas Montessori'],['cuarto','Muebles de cuarto'],['accesorios','Accesorios']];
+const STS=['Nuevo','Confirmado','En fabricación','Entregado'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bs=n=>'Bs '+Math.round(+n||0).toLocaleString('es-BO').replace(/,/g,'.');
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ago=h=>Date.now()-h*3600e3;
 function draw(t,ck='natural'){
  const [,f,s]=COL[ck];const st=`stroke="${s}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
  const mat='<rect x="40" y="132" width="120" height="16" rx="7" fill="#fff" stroke="#e5ddd0" stroke-width="2"/><rect x="48" y="122" width="32" height="12" rx="6" fill="#f3ede3"/>';
@@ -231,62 +257,185 @@ function draw(t,ck='natural'){
  }
  return `<svg viewBox="0 0 200 176" xmlns="http://www.w3.org/2000/svg">${floor}${g}</svg>`;
 }
-document.getElementById('gal').innerHTML=GAL.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-function gs(d){const g=document.getElementById('gal');g.scrollBy({left:d*g.clientWidth*.75,behavior:'smooth'})}
-function promo(){const p=P.find(x=>x.id===promoId);document.getElementById('pName').textContent=p.n;document.getElementById('pDesc').textContent=p.d;document.getElementById('pPrice').textContent=bs(p.p);document.getElementById('pOld').textContent=p.old?bs(p.old):'';document.getElementById('promoBed').innerHTML=pic(p,p.c[0])}
 
-// cuenta regresiva de la promo (fin de mes)
-function cd(){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);let s=Math.max(0,(end-now)/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;
- document.getElementById('cd').innerHTML=`<div><b>${d}</b>días</div><div><b>${h}</b>horas</div><div><b>${m}</b>min</div><div style="background:none;align-self:center;text-align:left">para que<br>termine</div>`}
-cd();setInterval(cd,30000);
+const DEF=()=>({
+ wa:'59176113430',hero:'Una cama que se siente como su casita',aviso:'Entregas en todo Santa Cruz',
+ promo:{id:'blanca',end:plusDays(16)},
+ products:[
+ {id:'blanca',cat:'camas',n:'Cama Montessori blanca con respaldo',d:'Barandas con onda, puerta lateral y respaldo tapizado.',p:2450,old:2800,img:'img/cama-blanca-respaldo.jpg',sz:'1 plaza, 1½ plaza',c:['blanco'],on:true},
+ {id:'roble',cat:'camas',n:'Cama Montessori con barandas',d:'Madera maciza, a ras del piso, con entrada lateral.',p:1650,img:'img/cama-roble.jpg',sz:'1 plaza, 1½ plaza',c:['natural'],lbl:'Favorita',on:true},
+ {id:'cajones',cat:'camas',n:'Cama Montessori con cajones',d:'Dos cajones abajo para guardar ropa y juguetes.',p:2100,img:'img/cama-cajones.jpg',sz:'1 plaza, 1½ plaza',c:['natural','blanco'],on:true},
+ {id:'grande',cat:'camas',n:'Cama Montessori 2 plazas',d:'Amplia, con barandas y entrada lateral, para crecer.',p:2300,img:'img/cama-pino-grande.jpg',sz:'2 plazas',c:['natural','blanco'],on:true},
+ {id:'chimenea',cat:'camas',n:'Cama casita con chimenea',d:'Estructura tipo casa, el detalle que más les gusta.',p:1800,t:'chimenea',sz:'1 plaza, 1½ plaza',c:['natural','blanco','rosa'],on:true},
+ {id:'tipi',cat:'camas',n:'Cama tipi',d:'Techo en triángulo, ideal para colgar luces.',p:1450,t:'tipi',sz:'1 plaza',c:['natural','blanco'],on:true},
+ {id:'litera',cat:'camas',n:'Litera casita',d:'Dos camas en el espacio de una.',p:3400,t:'litera',sz:'1 plaza',c:['natural','blanco','gris'],lbl:'Nuevo',on:true},
+ {id:'estante',cat:'cuarto',n:'Estante Montessori bajo',d:'Juguetes y libros a su altura.',p:650,t:'estante',sz:'80 cm, 120 cm',c:['natural','blanco'],on:true},
+ {id:'mesa',cat:'cuarto',n:'Mesa con 2 sillitas',d:'Para pintar, jugar y comer.',p:780,t:'mesa',sz:'Estándar',c:['natural','blanco','verde'],on:true},
+ {id:'ropero',cat:'cuarto',n:'Ropero casita infantil',d:'Colgador bajo para que elija su ropa.',p:1200,t:'ropero',sz:'Estándar',c:['natural','blanco','rosa'],on:true},
+ {id:'torre',cat:'cuarto',n:'Torre de aprendizaje',d:'Para ayudar en la cocina con seguridad.',p:590,t:'torre',sz:'Estándar',c:['natural','blanco'],on:false},
+ {id:'velador',cat:'cuarto',n:'Velador casita',d:'Mesita de noche con repisa.',p:420,t:'velador',sz:'Estándar',c:['natural','blanco','gris'],on:true},
+ {id:'baranda',cat:'accesorios',n:'Kit de barandas extra',d:'Para sumar barandas a una cama que no las tiene.',p:350,t:'barandas',sz:'1 plaza, 1½ plaza',c:['natural','blanco'],on:true},
+ {id:'banderines',cat:'accesorios',n:'Banderines y luces',d:'Para decorar la cama o el cuarto.',p:120,t:'deco',sz:'Único',c:['natural','rosa','verde'],on:true}],
+ orders:[
+ {id:1041,name:'María G.',zona:'Equipetrol',ent:'Entrega a domicilio',pago:'Pago con QR',items:[{n:'Cama Montessori con barandas',sz:'1 plaza',c:'Natural',q:1,p:1650}],st:'Nuevo',at:ago(2)},
+ {id:1040,name:'Carla R.',zona:'Urubó',ent:'Entrega a domicilio',pago:'Transferencia',items:[{n:'Cama Montessori blanca con respaldo',sz:'1½ plaza',c:'Blanco',q:1,p:2450}],st:'En fabricación',at:ago(28)},
+ {id:1039,name:'Luis P.',zona:'Plan 3000',ent:'Recojo en taller',pago:'Efectivo',items:[{n:'Estante Montessori bajo',sz:'80 cm',c:'Natural',q:1,p:650},{n:'Mesa con 2 sillitas',sz:'Estándar',c:'Blanco',q:1,p:780}],st:'Entregado',at:ago(96)}]
+});
+const KEY='boske-demo-v2';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.products)S=DEF();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar en este navegador')}}
+const P=id=>S.products.find(x=>x.id===id);
+const sizes=p=>String(p.sz||'Único').split(',').map(x=>x.trim()).filter(Boolean);
+const pic=(p,c)=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:draw(p.t||'casa',c||p.c[0]||'natural');
 
+/* ---------- TIENDA ---------- */
 let cat='todo';
-function filters(){document.getElementById('filters').innerHTML=CATS.map(([k,l])=>`<button class="chip ${k===cat?'on':''}" onclick="cat='${k}';filters();grid()">${l}</button>`).join('')}
-function grid(){document.getElementById('grid').innerHTML=P.filter(p=>cat==='todo'||p.cat===cat).map(p=>`
- <button class="prod ${p.on?'':'off'}" onclick="${p.on?`openProd('${p.id}')`:`toast('Agotado por ahora')`}"><div class="im">${pic(p)}${p.id===promoId?'<span class="lbl">Promo</span>':p.lbl&&p.lbl!=='Promo'?`<span class="lbl">${p.lbl}</span>`:''}</div>
- <div class="bd"><h3>${p.n}</h3><div class="ds">${p.d}</div><div class="ft"><div class="price">${p.old?`<small><s>${bs(p.old)}</s></small>`:''}${bs(p.p)}</div><span class="add">+</span></div></div></button>`).join('')}
-filters();grid();promo();
+function renderStore(){
+ $('heroT').textContent=S.hero;$('aviso').textContent=S.aviso;
+ const pr=P(S.promo.id);
+ $('promo').style.display=pr&&pr.on?'':'none';
+ if(pr){$('pName').textContent=pr.n;$('pDesc').textContent=pr.d;$('pPrice').textContent=bs(pr.p);$('pOld').textContent=pr.old?bs(pr.old):'';$('promoBed').innerHTML=pic(pr)}
+ $('filters').innerHTML=[['todo','Todo'],...CATS].map(([k,l])=>`<button class="chip ${k===cat?'on':''}" data-cat="${k}">${l}</button>`).join('');
+ $('grid').innerHTML=S.products.filter(p=>cat==='todo'||p.cat===cat).map(p=>{const tag=p.id===S.promo.id?'Promo':p.lbl;return `
+ <button class="prod ${p.on?'':'off'}" data-prod="${esc(p.id)}"><div class="im">${pic(p)}${tag?`<span class="lbl">${esc(tag)}</span>`:''}</div>
+ <div class="bd"><h3>${esc(p.n)}</h3><div class="ds">${esc(p.d)}</div><div class="ft"><div class="price">${p.old?`<small><s>${bs(p.old)}</s></small>`:''}${bs(p.p)}</div><span class="add">+</span></div></div></button>`}).join('');
+ $('cc').textContent=cart.reduce((a,b)=>a+b.q,0);
+}
+function countdown(){const end=new Date(S.promo.end+'T23:59:59');let s=Math.max(0,(end-new Date())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;
+ $('cd').innerHTML=`<div><b>${d}</b>días</div><div><b>${h}</b>horas</div><div><b>${m}</b>min</div><div style="background:none;align-self:center;text-align:left">para que<br>termine</div>`}
+const GAL=[['cama-blanca-respaldo','Blanca con respaldo tapizado'],['cama-roble','Con barandas, madera natural'],['cama-cajones','Con cajones'],['cama-pino-grande','2 plazas, antes del colchón'],['cuarto-hermanos','Cuarto para hermanos']];
+$('gal').innerHTML=GAL.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 
-const sheet=document.getElementById('sheet'),ov=document.getElementById('ov');
-function open(h){sheet.innerHTML='<div class="grab"></div><button class="x" onclick="closeAll()">×</button>'+h;sheet.scrollTop=0;sheet.classList.add('open');ov.classList.add('open')}
-var closeAll=function(){sheet.classList.remove('open');ov.classList.remove('open')};
+const sheet=$('sheet'),ov=$('ov');
+function open(h){sheet.innerHTML='<div class="grab"></div><button class="x" data-close>×</button>'+h;sheet.scrollTop=0;sheet.classList.add('open');ov.classList.add('open')}
+function closeAll(){sheet.classList.remove('open');ov.classList.remove('open')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1900)}
 let sel={};
-function openProd(id){const p=P.find(x=>x.id===id);sel={id,sz:p.sz[0],c:p.c[0],q:1};renderProd()}
-function renderProd(){const p=P.find(x=>x.id===sel.id);open(`
- <div class="det-im" id="dim">${pic(p,sel.c)}</div>
- <h3>${p.n}</h3><p class="ds">${p.d} Hecha a pedido en madera; el colchón va aparte.</p>
- <div class="opt"><label>Medida</label><div class="opts">${p.sz.map(z=>`<button class="o ${z===sel.sz?'on':''}" onclick="sel.sz='${z}';renderProd()">${z}</button>`).join('')}</div></div>
- <div class="opt"><label>Color</label><div class="opts">${p.c.map(k=>`<button class="o ${k===sel.c?'on':''}" onclick="sel.c='${k}';renderProd()"><span class="sw" style="background:${COL[k][1]}"></span>${COL[k][0]}</button>`).join('')}</div></div>
- <div class="row" style="margin-top:6px"><div class="qty"><button onclick="sel.q=Math.max(1,sel.q-1);renderProd()">−</button><b>${sel.q}</b><button onclick="sel.q++;renderProd()">+</button></div><div class="big-p">${bs(p.p*sel.q)}</div></div>
- <button class="btn btn-main full" onclick="addCart()">Agregar al pedido</button>`)}
-let cart=[];try{cart=JSON.parse(localStorage.getItem('boske-cart')||'[]').filter(i=>P.some(p=>p.id===i.id))}catch(e){}
-function save(){try{localStorage.setItem('boske-cart',JSON.stringify(cart))}catch(e){}document.getElementById('cc').textContent=cart.reduce((a,b)=>a+b.q,0)}
-function addCart(){const ex=cart.find(i=>i.id===sel.id&&i.sz===sel.sz&&i.c===sel.c);ex?ex.q+=sel.q:cart.push({...sel});save();closeAll();toast('Agregado a tu pedido ✓')}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
-const total=()=>cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).p*i.q,0);
-function openCart(){if(!cart.length){open('<h3>Tu pedido</h3><div class="empty">🛏️<br>Todavía no agregaste nada.<br><br><button class="btn btn-main" onclick="closeAll();location.hash=\'catalogo\'">Ver catálogo</button></div>');return}
- open(`<h3>Tu pedido</h3>${cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="ci"><div class="t">${pic(p,i.c)}</div><div class="i"><b>${p.n}</b><small>${i.sz} · ${COL[i.c][0]} · x${i.q}</small><button class="rm" onclick="cart.splice(${k},1);save();openCart()">Quitar</button></div><b>${bs(p.p*i.q)}</b></div>`}).join('')}
+function openProd(id){const p=P(id);if(!p)return;if(!p.on){toast('Agotado por ahora');return}sel={id,sz:sizes(p)[0],c:p.c[0]||'natural',q:1};renderProd()}
+function renderProd(){const p=P(sel.id);open(`
+ <div class="det-im">${pic(p,sel.c)}</div>
+ <h3>${esc(p.n)}</h3><p class="ds">${esc(p.d)} Hecha a pedido en madera; el colchón va aparte.</p>
+ <div class="opt"><label>Medida</label><div class="opts">${sizes(p).map(z=>`<button class="o ${z===sel.sz?'on':''}" data-sz="${esc(z)}">${esc(z)}</button>`).join('')}</div></div>
+ <div class="opt"><label>Color</label><div class="opts">${p.c.map(k=>`<button class="o ${k===sel.c?'on':''}" data-col="${k}"><span class="sw" style="background:${COL[k][1]}"></span>${COL[k][0]}</button>`).join('')}</div></div>
+ <div class="row" style="margin-top:6px"><div class="qty"><button data-q="-1">−</button><b>${sel.q}</b><button data-q="1">+</button></div><div class="big-p">${bs(p.p*sel.q)}</div></div>
+ <button class="btn btn-main full" data-addcart>Agregar al pedido</button>`)}
+let cart=[];try{cart=JSON.parse(localStorage.getItem('boske-cart2')||'[]').filter(i=>P(i.id))}catch(e){}
+function saveCart(){try{localStorage.setItem('boske-cart2',JSON.stringify(cart))}catch(e){}$('cc').textContent=cart.reduce((a,b)=>a+b.q,0)}
+const total=()=>cart.reduce((a,i)=>a+(P(i.id)?.p||0)*i.q,0);
+function openCart(){cart=cart.filter(i=>P(i.id));if(!cart.length){open('<h3>Tu pedido</h3><div class="empty">🛏️<br>Todavía no agregaste nada.<br><br><a class="btn btn-main" href="#catalogo" data-close>Ver catálogo</a></div>');return}
+ open(`<h3>Tu pedido</h3>${cart.map((i,k)=>{const p=P(i.id);return `<div class="ci"><div class="t">${pic(p,i.c)}</div><div class="i"><b>${esc(p.n)}</b><small>${esc(i.sz)} · ${COL[i.c][0]} · x${i.q}</small><button class="rm" data-rm="${k}">Quitar</button></div><b>${bs(p.p*i.q)}</b></div>`}).join('')}
  <div class="tot"><span>Total</span><span>${bs(total())}</span></div>
- <input id="fn" placeholder="Tu nombre" autocomplete="name">
- <input id="fz" placeholder="Barrio o zona (ej. Equipetrol, Plan 3000)">
+ <input id="fn" placeholder="Tu nombre" autocomplete="name"><input id="fz" placeholder="Barrio o zona (ej. Equipetrol, Plan 3000)">
  <select id="fe"><option>Entrega a domicilio</option><option>Recojo en taller</option></select>
  <select id="fp"><option>Pago con QR</option><option>Transferencia</option><option>Efectivo</option></select>
  <textarea id="fo" rows="2" placeholder="Comentarios (medida del colchón, color especial…)"></textarea>
- <button class="btn btn-wa full" onclick="send()"><svg class="wa-ic"><use href="#wa"/></svg>Enviar pedido por WhatsApp</button>
- <p class="mini">Demo: el pedido llega a Pixel Studio. En tu página llegará a tu WhatsApp.</p>`)}
-function send(){const v=id=>document.getElementById(id).value.trim();if(!v('fn')){document.getElementById('fn').focus();toast('Escribe tu nombre');return}
- const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `• ${i.q}x ${p.n} (${i.sz}, ${COL[i.c][0]}) — ${bs(p.p*i.q)}`});
- const msg=`Hola Boske 👋 quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(total())}\n\nNombre: ${v('fn')}\nZona: ${v('fz')||'-'}\n${v('fe')} · ${v('fp')}${v('fo')?'\nComentarios: '+v('fo'):''}`;
- wa(msg)}
-let ptab='ped';
-const ORD=[['María G.','Cama Montessori con barandas · 1 plaza',1650,'Nuevo','hoy 10:42'],['Carla R.','Cama Montessori blanca con respaldo',2450,'En fabricación','ayer'],['Luis P.','Estante Montessori bajo + Mesa con sillitas',1430,'Entregado','lun 8']];
-function openPanel(){const t=(k,l)=>`<button class="${ptab===k?'on':''}" onclick="ptab='${k}';openPanel()">${l}</button>`;
- let h=`<h3>Panel de Boske</h3><p class="ds">Datos de ejemplo. Los cambios se ven en la página al cerrar.</p><div class="tabs">${t('ped','Pedidos')}${t('prod','Productos')}</div>`;
- if(ptab==='ped')h+=`<div class="kpis"><div><b>3</b>pedidos</div><div><b>${bs(ORD.reduce((a,o)=>a+o[2],0))}</b>vendido</div><div><b>${P.filter(p=>p.on).length}</b>a la venta</div></div>`+ORD.map(o=>`<div class="ord"><div class="h"><span>${o[0]}</span><span class="st ${o[3]==='Entregado'?'ok':''}">${o[3]}</span></div>${o[1]}<br><small>${bs(o[2])} · ${o[4]}</small></div>`).join('');
- else h+=P.map(p=>`<div class="pr-row"><div class="t">${pic(p)}</div><div><b>${p.n}</b><div class="ctl"><button class="${p.on?'on':''}" onclick="P.find(x=>x.id==='${p.id}').on=${!p.on};openPanel()">${p.on?'Disponible':'Agotado'}</button><button class="${promoId===p.id?'on':''}" onclick="promoId='${p.id}';openPanel()">${promoId===p.id?'★ En promo':'Poner en promo'}</button></div></div><input type="number" inputmode="numeric" value="${p.p}" aria-label="Precio de ${p.n}" onchange="P.find(x=>x.id==='${p.id}').p=Math.max(0,+this.value||0)"></div>`).join('')+'<button class="btn btn-ghost full" onclick="toast(\'En tu panel real aquí subes fotos y productos nuevos\')">+ Agregar producto</button>';
- h+='<button class="btn btn-main full" onclick="closeAll()">Ver la página</button>';open(h)}
-const _close=closeAll;closeAll=function(){_close();grid();promo();try{save()}catch(e){}};
-function wa(t){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
-save();
+ <a class="btn btn-wa full" id="sendBtn" href="#" target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>
+ <p class="mini">Tu pedido también queda guardado en el panel de Boske.</p>`)}
+function waUrl(t){return 'https://wa.me/'+String(S.wa).replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
+function send(e){const v=id=>$(id).value.trim();if(!v('fn')){e.preventDefault();$('fn').focus();toast('Escribe tu nombre');return}
+ const items=cart.map(i=>{const p=P(i.id);return {n:p.n,sz:i.sz,c:COL[i.c][0],q:i.q,p:p.p}});
+ const id=Math.max(1000,...S.orders.map(o=>o.id))+1;
+ S.orders.unshift({id,name:v('fn'),zona:v('fz')||'-',ent:v('fe'),pago:v('fp'),obs:v('fo'),items,st:'Nuevo',at:Date.now()});persist();
+ const msg=`Hola Boske 👋 quiero hacer este pedido (#${id}):\n\n${items.map(i=>`• ${i.q}x ${i.n} (${i.sz}, ${i.c}) — ${bs(i.p*i.q)}`).join('\n')}\n\nTotal: ${bs(total())}\n\nNombre: ${v('fn')}\nZona: ${v('fz')||'-'}\n${v('fe')} · ${v('fp')}${v('fo')?'\nComentarios: '+v('fo'):''}`;
+ $('sendBtn').href=waUrl(msg);cart=[];saveCart();setTimeout(()=>{closeAll();toast('Pedido enviado y guardado en el panel ✓')},300)}
+
+/* ---------- PANEL ---------- */
+let tab='inicio',logged=false,edit=null,ofil='Todos',q='';
+function show(){const adm=location.hash==='#panel';document.body.classList.toggle('in-adm',adm);$('adm').hidden=!adm;if(adm){renderAdm();scrollTo(0,0)}else renderStore()}
+const NAV=[['inicio','Inicio','⌂'],['pedidos','Pedidos','🧾'],['productos','Productos','🛏'],['promo','Promo','🏷'],['ajustes','Ajustes','⚙']];
+function renderAdm(){
+ if(!logged){$('adm').innerHTML=`<div class="login"><div class="lcard"><div class="logo" style="justify-content:center">${$('lg').innerHTML}</div><h2>Panel de Boske</h2><p>Entra para administrar tu tienda.</p>
+ <label>Usuario<input id="lu" value="boske" autocomplete="username"></label><label>Contraseña<input id="lp" type="password" value="demo1234" autocomplete="current-password"></label>
+ <button class="btn btn-main full" data-login>Entrar</button><p class="mini">Demo: los datos ya están puestos, solo toca Entrar.</p><a class="mini" href="#" style="display:block;text-decoration:underline">← Volver a la tienda</a></div></div>`;return}
+ const nuevos=S.orders.filter(o=>o.st==='Nuevo').length;
+ let body='';
+ if(tab==='inicio'){const mes=S.orders.filter(o=>o.st!=='Nuevo').reduce((a,o)=>a+o.items.reduce((b,i)=>b+i.p*i.q,0),0);const pr=P(S.promo.id);
+  body=`<h1>Hola, Boske 👋</h1><p class="sub">Así va tu tienda hoy.</p>
+  <div class="kp"><div><span>Pedidos nuevos</span><b>${nuevos}</b></div><div><span>Ventas confirmadas</span><b>${bs(mes)}</b></div><div><span>Productos a la venta</span><b>${S.products.filter(p=>p.on).length}<small>/${S.products.length}</small></b></div><div><span>Promo activa</span><b class="sm">${pr?esc(pr.n):'—'}</b></div></div>
+  <div class="card"><div class="ch"><h3>Últimos pedidos</h3><button class="lnk" data-tab="pedidos">Ver todos</button></div>${S.orders.slice(0,3).map(orow).join('')||'<p class="sub">Aún no hay pedidos.</p>'}</div>
+  <div class="quick"><button data-new>＋ Nuevo producto</button><button data-tab="promo">🏷 Cambiar promo</button><a href="#">👁 Ver mi tienda</a></div>`}
+ if(tab==='pedidos'){const list=S.orders.filter(o=>ofil==='Todos'||o.st===ofil);
+  body=`<h1>Pedidos</h1><p class="sub">Los pedidos que llegan desde tu página. Cambia el estado a medida que avanzas.</p>
+  <div class="filters">${['Todos',...STS].map(s=>`<button class="chip ${s===ofil?'on':''}" data-ofil="${s}">${s}${s==='Nuevo'&&nuevos?` (${nuevos})`:''}</button>`).join('')}</div>
+  ${list.map(o=>`<div class="card ord2"><div class="ch"><div><b>#${o.id} · ${esc(o.name)}</b><small>${new Date(o.at).toLocaleString('es-BO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(o.zona)}</small></div><b>${bs(o.items.reduce((a,i)=>a+i.p*i.q,0))}</b></div>
+  <ul class="its">${o.items.map(i=>`<li>${i.q}x ${esc(i.n)} <small>${esc(i.sz)} · ${esc(i.c)}</small></li>`).join('')}</ul>
+  <small>${esc(o.ent)} · ${esc(o.pago)}${o.obs?' · '+esc(o.obs):''}</small>
+  <div class="oa"><select data-st="${o.id}" aria-label="Estado del pedido">${STS.map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select><span class="st ${o.st==='Entregado'?'ok':o.st==='Nuevo'?'nw':''}">${o.st}</span></div></div>`).join('')||'<div class="card"><p class="sub">No hay pedidos con este estado.</p></div>'}`}
+ if(tab==='productos'){const list=S.products.filter(p=>!q||p.n.toLowerCase().includes(q.toLowerCase()));
+  body=`<div class="ch"><h1>Productos</h1><button class="btn btn-main" data-new>＋ Nuevo</button></div><p class="sub">Toca un producto para editarlo. El interruptor lo muestra u oculta como agotado.</p>
+  <input id="qs" class="search" placeholder="Buscar producto…" value="${esc(q)}">
+  <div class="card">${list.map(p=>`<div class="pl"><button class="pt" data-edit="${esc(p.id)}">${pic(p)}</button><button class="pi" data-edit="${esc(p.id)}"><b>${esc(p.n)}</b><small>${bs(p.p)}${p.old?` · antes ${bs(p.old)}`:''}${p.id===S.promo.id?' · ★ Promo':''}</small></button>
+  <label class="sw2" title="Disponible"><input type="checkbox" data-on="${esc(p.id)}" ${p.on?'checked':''}><span></span></label></div>`).join('')}</div>`}
+ if(tab==='edit'){const p=edit;
+  body=`<button class="lnk" data-tab="productos">← Productos</button><h1>${P(p.id)?'Editar producto':'Nuevo producto'}</h1>
+  <div class="card form"><div class="ph2" id="ph2">${pic(p)}</div><label class="up">📷 Cambiar foto<input type="file" accept="image/*" id="fimg"></label>
+  <label>Nombre<input id="en" value="${esc(p.n)}"></label><label>Descripción<textarea id="ed" rows="2">${esc(p.d)}</textarea></label>
+  <div class="two"><label>Precio (Bs)<input id="ep" type="number" inputmode="numeric" value="${p.p}"></label><label>Precio antes (opcional)<input id="eo" type="number" inputmode="numeric" value="${p.old||''}"></label></div>
+  <div class="two"><label>Categoría<select id="ec">${CATS.map(([k,l])=>`<option value="${k}" ${k===p.cat?'selected':''}>${l}</option>`).join('')}</select></label><label>Etiqueta<input id="el" value="${esc(p.lbl||'')}" placeholder="Nuevo, Favorita…"></label></div>
+  <label>Medidas (separadas por coma)<input id="es" value="${esc(p.sz)}"></label>
+  <label>Colores</label><div class="opts">${Object.entries(COL).map(([k,v])=>`<label class="o ck"><input type="checkbox" value="${k}" class="eck" ${p.c.includes(k)?'checked':''}><span class="sw" style="background:${v[1]}"></span>${v[0]}</label>`).join('')}</div>
+  <label class="row2"><input type="checkbox" id="eon" ${p.on?'checked':''}> Disponible para la venta</label>
+  <button class="btn btn-main full" data-save>Guardar cambios</button>${P(p.id)?'<button class="btn full del" data-del>Eliminar producto</button>':''}</div>`}
+ if(tab==='promo'){const pr=P(S.promo.id)||S.products[0];
+  body=`<h1>Promo del mes</h1><p class="sub">Elige la cama que quieres destacar arriba de tu página, con su precio de oferta y hasta cuándo dura.</p>
+  <div class="card form"><label>Producto en promo<select id="pp">${S.products.map(p=>`<option value="${esc(p.id)}" ${p.id===pr.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label>
+  <div class="two"><label>Precio de oferta (Bs)<input id="pn" type="number" inputmode="numeric" value="${pr.p}"></label><label>Precio antes (Bs)<input id="po" type="number" inputmode="numeric" value="${pr.old||''}"></label></div>
+  <label>Termina el<input id="pe" type="date" min="${today()}" value="${esc(S.promo.end)}"></label>
+  <div class="prev"><div class="pv-im">${pic(pr)}</div><div><span class="st nw">Vista previa</span><b>${esc(pr.n)}</b><div><b class="big">${bs(pr.p)}</b> ${pr.old?`<s>${bs(pr.old)}</s>`:''}</div></div></div>
+  <button class="btn btn-main full" data-promo>Publicar promo</button></div>`}
+ if(tab==='ajustes'){body=`<h1>Ajustes</h1><p class="sub">Datos de tu tienda.</p>
+  <div class="card form"><label>WhatsApp donde llegan los pedidos<input id="aw" inputmode="tel" value="${esc(S.wa)}"></label>
+  <label>Título de la portada<input id="ah" value="${esc(S.hero)}"></label><label>Aviso de la franja superior<input id="aa" value="${esc(S.aviso)}"></label>
+  <button class="btn btn-main full" data-ajustes>Guardar</button></div>
+  <div class="card"><h3>Demo</h3><p class="sub">Vuelve a dejar productos, pedidos y promo como al principio.</p><button class="btn full del" data-reset>Restablecer datos de ejemplo</button></div>`}
+ $('adm').innerHTML=`<div class="atop"><div class="logo">${$('lg').innerHTML}</div><div class="ab"><a href="#" class="btn btn-ghost sm">Ver tienda</a><button class="btn btn-ghost sm" data-logout>Salir</button></div></div>
+ <div class="awrap"><aside>${NAV.map(([k,l,i])=>`<button class="${tab===k||(tab==='edit'&&k==='productos')?'on':''}" data-tab="${k}"><span>${i}</span>${l}${k==='pedidos'&&nuevos?`<i>${nuevos}</i>`:''}</button>`).join('')}</aside><main>${body}</main></div>`;
+}
+const orow=o=>`<div class="or"><div><b>#${o.id} · ${esc(o.name)}</b><small>${esc(o.items.map(i=>i.n).join(', '))}</small></div><span class="st ${o.st==='Entregado'?'ok':o.st==='Nuevo'?'nw':''}">${o.st}</span></div>`;
+function go(t){tab=t;renderAdm();scrollTo(0,0)}
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(700,im.width),h=im.height*w/im.width,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);cb(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)}
+
+/* ---------- EVENTOS ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-prod]');if(!t)return;const d=t.dataset;
+ if('close' in d){closeAll();return}
+ if(d.cat){cat=d.cat;renderStore();return}
+ if(d.prod){openProd(d.prod);return}
+ if(d.sz){sel.sz=d.sz;renderProd();return}
+ if(d.col){sel.c=d.col;renderProd();return}
+ if(d.q){sel.q=Math.max(1,sel.q+ +d.q);renderProd();return}
+ if('addcart' in d){const ex=cart.find(i=>i.id===sel.id&&i.sz===sel.sz&&i.c===sel.c);ex?ex.q+=sel.q:cart.push({...sel});saveCart();closeAll();toast('Agregado a tu pedido ✓');return}
+ if(d.rm){cart.splice(+d.rm,1);saveCart();openCart();return}
+ if(t.id==='sendBtn'){send(e);return}
+ if(t.id==='cartBtn'){openCart();return}
+ if(t.id==='promoBtn'){openProd(S.promo.id);return}
+ if(t.id==='gPrev'||t.id==='gNext'){const g=$('gal');g.scrollBy({left:(t.id==='gNext'?1:-1)*g.clientWidth*.75,behavior:'smooth'});return}
+ if('login' in d){logged=true;tab='inicio';renderAdm();return}
+ if('logout' in d){logged=false;location.hash='';return}
+ if(d.tab){go(d.tab);return}
+ if(d.ofil){ofil=d.ofil;renderAdm();return}
+ if(d.edit){edit=JSON.parse(JSON.stringify(P(d.edit)));go('edit');return}
+ if('new' in d){edit={id:'p'+Date.now(),cat:'camas',n:'',d:'',p:0,t:'casa',sz:'1 plaza',c:['natural'],on:true};go('edit');return}
+ if('save' in d){const v=id=>$(id).value.trim();if(!v('en')){$('en').focus();toast('Ponle un nombre');return}
+  Object.assign(edit,{n:v('en'),d:v('ed'),p:Math.max(0,+v('ep')||0),old:+v('eo')||0,cat:v('ec'),lbl:v('el'),sz:v('es')||'Único',on:$('eon').checked,c:[...document.querySelectorAll('.eck:checked')].map(x=>x.value)});
+  if(!edit.c.length)edit.c=['natural'];
+  const i=S.products.findIndex(p=>p.id===edit.id);i<0?S.products.unshift(edit):S.products[i]=edit;persist();toast('Guardado. Ya se ve en tu página ✓');go('productos');return}
+ if('del' in d){S.products=S.products.filter(p=>p.id!==edit.id);if(S.promo.id===edit.id)S.promo.id=S.products[0]?.id;persist();toast('Producto eliminado');go('productos');return}
+ if('promo' in d){const p=P($('pp').value);p.p=Math.max(0,+$('pn').value||0);p.old=+$('po').value||0;S.promo={id:p.id,end:$('pe').value||plusDays(15)};p.on=true;persist();toast('Promo publicada ✓');renderAdm();return}
+ if('ajustes' in d){S.wa=$('aw').value.replace(/\D/g,'')||S.wa;S.hero=$('ah').value.trim()||S.hero;S.aviso=$('aa').value.trim();persist();toast('Ajustes guardados ✓');renderAdm();return}
+ if('reset' in d){S=DEF();persist();toast('Datos de ejemplo restablecidos');renderAdm();return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.st){const o=S.orders.find(o=>o.id===+t.dataset.st);o.st=t.value;persist();toast('Pedido #'+o.id+': '+t.value);renderAdm()}
+ if(t.dataset.on){const p=P(t.dataset.on);p.on=t.checked;persist();toast(p.on?'Visible en tu página':'Marcado como agotado')}
+ if(t.id==='pp'){const p=P(t.value);S.promo.id=p.id;renderAdm()}
+ if(t.id==='fimg'&&t.files[0])shrink(t.files[0],u=>{edit.img=u;$('ph2').innerHTML=pic(edit)});
+});
+document.addEventListener('input',e=>{if(e.target.id==='qs'){q=e.target.value;const pos=e.target.selectionStart;renderAdm();const n=$('qs');n.focus();n.setSelectionRange(pos,pos)}});
+ov.addEventListener('click',closeAll);
+addEventListener('hashchange',show);
+show();countdown();setInterval(countdown,30000);
+}
 </script>
+
 </body></html>
