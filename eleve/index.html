@@ -3,195 +3,202 @@
 <title>ELEVÉ · Moda femenina en Bolivia</title>
 <meta name="description" content="Prendas elegantes y exclusivas, confeccionadas con telas de calidad premium. Celebramos tu feminidad.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--white:#fff;--paper:#faf8f6;--ink:#111;--soft:#6f6a66;--line:#e7e2dd;--bow:#7a1f2b}
+:root{--ink:#000;--soft:#707070;--line:#e5e5e5;--paper:#f6f5f3;--bow:#7a1f2b}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--white);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{background:#fff;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:12px;font-weight:300;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.ser{font-family:'Bodoni Moda',Didot,Georgia,serif}
-.cap{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:400}
-.demo{background:var(--ink);color:#fff;font-size:11px;text-align:center;padding:7px 12px;letter-spacing:.06em}
-.ann{border-bottom:1px solid var(--line);text-align:center;padding:9px 12px;color:var(--soft)}
-nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 28px}
-nav .links{display:flex;gap:28px}nav .links a{position:relative}nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:right .35s}nav .links a:hover:after{right:0}
-.logo{display:flex;align-items:flex-start;gap:2px;font-family:'Bodoni Moda',serif;font-size:30px;letter-spacing:.14em;line-height:1}
-.logo svg{width:18px;margin-left:-6px;margin-top:-6px}
-.bag{justify-self:end;display:flex;align-items:center;gap:8px}.bag b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:500;letter-spacing:0}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100vh - 110px);border-bottom:1px solid var(--line)}
-.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:70px 8vw 70px 7vw}
-.hero h1{font-weight:400;font-size:clamp(46px,6vw,86px);line-height:1.02;letter-spacing:-.01em;margin:22px 0 26px}.hero h1 em{font-style:italic}
-.hero p{max-width:430px;color:var(--soft);font-size:17px;margin-bottom:38px}
-.cta{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:17px 30px;transition:background .3s,gap .3s}.cta:hover{gap:22px;background:#2b2b2b}
-.cta.line{background:none;color:var(--ink);border:1px solid var(--ink)}.cta.line:hover{background:var(--ink);color:#fff}
-.hero .row{display:flex;gap:14px;flex-wrap:wrap}
-.hero-img{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;background:var(--paper)}
-.hero-img figure{overflow:hidden;position:relative}.hero-img figure:first-child{grid-row:span 2}
-.hero-img img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.hero-img figure:hover img{transform:scale(1.04)}
-.tick{overflow:hidden;border-bottom:1px solid var(--line);padding:16px 0;white-space:nowrap}
-.tick div{display:inline-block;animation:mq 38s linear infinite}.tick span{margin:0 34px}.tick i{font-style:normal;color:var(--bow)}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:110px 7vw}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
-.head h2{font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1.05;margin-top:14px}.head h2 em{font-style:italic}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button{padding:9px 18px;border:1px solid var(--line);font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:.25s}
-.filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
-.card{transition:opacity .4s}.card.hide{display:none}
+button,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+.up{text-transform:uppercase}
+.demo{background:#000;color:#fff;font-size:10px;text-align:center;padding:6px 10px;letter-spacing:.08em;position:relative;z-index:45}
+
+header.top{position:fixed;top:26px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 24px;pointer-events:none;color:#fff;transition:top .3s,background .3s,color .3s,padding .3s;text-shadow:0 1px 14px rgba(0,0,0,.18)}
+body.scrolled header.top{top:0;background:#fff;color:#000;text-shadow:none;padding-bottom:10px}
+body.scrolled .burger i{background:#000}body.scrolled .search{border-color:#000}
+header.top>*{pointer-events:auto}
+.left{display:flex;gap:26px;align-items:flex-start}
+.burger{width:26px;height:16px;position:relative;margin-top:10px}.burger i{position:absolute;left:0;right:0;height:1px;background:#fff}.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:7px}.burger i:nth-child(3){top:14px;right:8px}
+.logo{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(54px,9.5vw,150px);line-height:.8;letter-spacing:.02em;transition:font-size .5s cubic-bezier(.2,.7,.2,1)}
+body.scrolled .logo{font-size:40px}
+.right{display:flex;gap:26px;align-items:center;margin-top:6px}
+.search{border-bottom:1px solid #fff;padding:2px 0;width:170px;text-align:left}
+.right button{text-transform:uppercase;font-size:11px}
+
+.hero{height:100vh;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.panel{position:relative;overflow:hidden;display:block}
+.panel img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1);transform:scale(1.06)}
+body.ready .panel img{transform:scale(1)}.panel:hover img{transform:scale(1.04)!important}
+.panel span{position:absolute;left:20px;bottom:24px;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.panel span b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(26px,2.6vw,40px);letter-spacing:0;text-transform:none;margin-bottom:4px}
+.claim{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:#fff;font-size:10px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.claim i{width:1px;height:34px;background:#fff;animation:dr 1.8s ease-in-out infinite;transform-origin:top}@keyframes dr{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+.tabs{position:sticky;top:0;z-index:30;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:76px 24px 14px;border-bottom:1px solid var(--line)}
+.tabs nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs nav::-webkit-scrollbar{display:none}
+.tabs nav button{padding:8px 16px;border:1px solid var(--ink);border-radius:999px;font-size:11px;text-transform:uppercase;white-space:nowrap;transition:.2s}
+.tabs nav button.on,.tabs nav button:hover{background:var(--ink);color:#fff}
+.view{display:flex;gap:12px;align-items:center;color:var(--soft);font-size:11px;text-transform:uppercase;white-space:nowrap}
+.view button{display:flex;gap:2px;padding:4px;opacity:.3}.view button.on{opacity:1}.view button i{width:5px;height:11px;background:#000}
+
+.grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:28px 2px;padding:2px 0 70px}
+.card.hide{display:none}
 .ph{position:relative;aspect-ratio:584/660;overflow:hidden;background:var(--paper)}
-.ph img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.card:hover .ph img{transform:scale(1.05)}
-.tag{position:absolute;top:12px;left:12px;background:#fff;padding:4px 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-.fav{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .25s}.fav:hover{transform:scale(1.1)}
-.fav svg{width:16px;fill:none;stroke:var(--ink);stroke-width:1.4}.fav.on svg{fill:var(--ink)}
-.add{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;text-align:center;padding:13px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;transform:translateY(101%);transition:transform .4s}.card:hover .add{transform:none}
-.card h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:19px;margin-top:14px}
-.card small{color:var(--soft);font-size:13px;display:flex;justify-content:space-between}
-.esencia{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
-.esencia blockquote{font-family:'Bodoni Moda',serif;font-size:clamp(28px,3.2vw,44px);line-height:1.25;font-weight:400}.esencia blockquote em{font-style:italic}
-.esencia p{color:var(--soft);margin-top:24px;max-width:470px}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin-top:40px}
-.pillars div{padding:22px 16px 0 0}.pillars b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:20px;margin-bottom:6px}.pillars span{font-size:14px;color:var(--soft)}
-.esencia figure{aspect-ratio:4/5;overflow:hidden;position:relative}
-.esencia figure:after{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.75);pointer-events:none}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-bottom:1px solid var(--line)}
-.nums div{padding:56px 10px;border-right:1px solid var(--line)}.nums div:last-child{border:0}
-.nums b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(36px,4.5vw,60px);line-height:1}
-.nums span{color:var(--soft);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-.look{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 8px 8px}
-.look a{aspect-ratio:3/4;overflow:hidden;position:relative}.look a:after{content:"Ver en TikTok";position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.45);color:#fff;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:0;transition:opacity .35s}.look a:hover:after{opacity:1}
-.visit{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.visit figure{min-height:460px;position:relative;overflow:hidden}.visit figure img{position:absolute;inset:0}
-.visit>div{padding:90px 7vw;display:flex;flex-direction:column;justify-content:center}
-.visit h2{font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.05;margin:14px 0 20px}.visit h2 em{font-style:italic}
-.visit p{color:var(--soft);margin-bottom:30px;max-width:420px}
-footer{background:var(--ink);color:#fff;padding:70px 7vw 40px}
-footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid #333}
-footer .logo{font-size:42px}footer p{color:#aaa;max-width:340px;margin-top:16px;font-size:14px}
-footer ul{list-style:none;display:grid;gap:10px;font-size:14px;color:#ccc}footer ul a:hover{color:#fff}
-footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-size:12px;color:#888}
-/* bolsa */
-.veil{position:fixed;inset:0;background:rgba(17,17,17,.35);opacity:0;pointer-events:none;transition:opacity .35s;z-index:50}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
-body.open .veil{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
-.drawer header{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
-.drawer header h4{font-family:'Bodoni Moda',serif;font-weight:400;font-size:24px}
-.items{flex:1;overflow:auto;padding:10px 26px}
-.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.it img{height:76px}.it b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:16px;display:block}.it span{font-size:12px;color:var(--soft)}
-.it button{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:underline}
-.empty{color:var(--soft);padding:40px 0;text-align:center}
-.drawer .go{margin:20px 26px 26px;justify-content:center}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 22px;font-size:13px;opacity:0;transition:.35s;z-index:70;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.plus{position:absolute;right:8px;bottom:8px;width:30px;height:30px;background:#fff;display:grid;place-items:center;font-size:18px;font-weight:300;line-height:1;transition:transform .2s}.plus:hover{transform:scale(1.1)}
+.card.on .plus{background:#000;color:#fff;font-size:13px}
+.new{position:absolute;left:8px;top:8px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;background:#fff;padding:3px 7px}
+.meta{padding:10px 12px 0;display:flex;justify-content:space-between;gap:10px;font-size:11px;text-transform:uppercase}
+.meta small{display:block;color:var(--soft);font-size:11px;text-transform:none;margin-top:3px}
+.grid.c6 .meta small,.grid.c6 .meta>span{display:none}
+
+.edit{display:grid;grid-template-columns:1fr 1fr;min-height:92vh;border-top:1px solid var(--line)}
+.edit figure{overflow:hidden}
+.copy{display:flex;flex-direction:column;justify-content:center;padding:60px 8vw}
+.copy h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5.5vw,84px);line-height:.95;margin:16px 0 24px}.copy h2 em{font-style:italic}
+.copy p{font-size:14px;line-height:1.7;color:#333;max-width:420px;margin-bottom:34px}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-flex;align-self:flex-start;border:1px solid #000;padding:14px 34px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;transition:.25s}.btn:hover,.btn.dark{background:#000;color:#fff}.btn.dark:hover{background:#fff;color:#000}
+
+.rail{padding:80px 0 70px;border-top:1px solid var(--line)}
+.rail .hd{display:flex;justify-content:space-between;align-items:end;padding:0 24px 22px}
+.rail h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1;margin-top:10px}
+.arrows{display:flex;gap:6px}.arrows button{width:38px;height:38px;border:1px solid #000;font-size:15px}.arrows button:hover{background:#000;color:#fff}
+.track{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 24px;scroll-padding:0 24px}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(210px,22vw,320px);scroll-snap-align:start}
+.slide .ph{aspect-ratio:3/4}
+.views{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:4px 8px;letter-spacing:.06em}
+.slide p{padding:10px 2px 0;font-size:11px;text-transform:uppercase}
+
+.vals{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vals div{padding:46px 24px;border-right:1px solid var(--line)}.vals div:last-child{border:0}
+.vals b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:24px;margin-bottom:8px}.vals span{color:var(--soft);font-size:13px;line-height:1.6}
+
+.store{display:grid;grid-template-columns:1.2fr 1fr}
+.store figure{min-height:560px;position:relative;overflow:hidden}.store figure img{position:absolute;inset:0}
+
+footer{padding:90px 24px 30px;text-align:center}
+.news{max-width:520px;margin:0 auto 70px}
+.news h4{font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:18px}
+.news form{display:flex;border-bottom:1px solid #000}.news input{flex:1;padding:12px 0;text-align:left;cursor:text;outline:0}.news form button{font-size:11px;text-transform:uppercase}
+.flinks{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;font-size:11px;text-transform:uppercase;margin-bottom:60px}.flinks a:hover{text-decoration:underline}
+.biglogo{font-family:'Bodoni Moda',serif;font-size:clamp(80px,22vw,340px);line-height:.8;letter-spacing:.02em}
+.legal{display:flex;justify-content:space-between;color:var(--soft);font-size:10px;text-transform:uppercase;margin-top:30px;flex-wrap:wrap;gap:10px}
+
+.veil{position:fixed;inset:0;background:rgba(255,255,255,.6);opacity:0;pointer-events:none;transition:opacity .35s;z-index:50}
+.menu,.drawer{position:fixed;top:0;bottom:0;width:min(440px,100%);background:#fff;z-index:60;transition:transform .5s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.menu{left:0;transform:translateX(-100%);border-right:1px solid var(--line);padding:26px}
+.drawer{right:0;transform:translateX(100%);border-left:1px solid var(--line)}
+body.m-open .menu,body.d-open .drawer{transform:none}body.m-open .veil,body.d-open .veil{opacity:1;pointer-events:auto}
+.x{font-size:20px;font-weight:300;line-height:1}.menu .x{align-self:flex-start}
+.menu ul{list-style:none;margin-top:60px}.menu li a{display:block;font-family:'Bodoni Moda',serif;font-size:34px;padding:6px 0;transition:padding .3s}.menu li a:hover{padding-left:12px;font-style:italic}
+.menu .sm{margin-top:auto;display:grid;gap:12px;font-size:11px;text-transform:uppercase}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase}
+.items{flex:1;overflow:auto;padding:0 24px}
+.it{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{height:80px}.it b{font-weight:400;font-size:11px;text-transform:uppercase;display:block}.it span{font-size:11px;color:var(--soft)}
+.it button{font-size:10px;text-transform:uppercase;text-decoration:underline;color:var(--soft)}
+.empty{color:var(--soft);padding:50px 0;text-align:center;line-height:1.8}
+.go{margin:22px 24px 24px;background:#000;color:#fff;text-align:center;padding:16px;font-size:11px;text-transform:uppercase;letter-spacing:.14em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#000;color:#fff;padding:12px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:0;transition:.35s;z-index:70;pointer-events:none;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+
 @media (max-width:900px){
- nav{grid-template-columns:auto 1fr auto;padding:14px 18px}nav .links{display:none}.logo{font-size:24px}
- .hero{grid-template-columns:1fr;min-height:0}.hero-txt{padding:56px 24px 44px}.hero-img{height:118vw}
- section{padding:80px 20px}.grid{grid-template-columns:1fr 1fr;gap:28px 10px}.card h3{font-size:16px}
- .add{transform:none;padding:10px;font-size:10px;letter-spacing:.16em}.card small span:last-child{display:none}
- .esencia{grid-template-columns:1fr}.esencia figure{order:-1}.pillars{grid-template-columns:1fr}.pillars div{padding:16px 0;border-bottom:1px solid var(--line)}
- .nums div{padding:36px 6px}.nums span{font-size:10px;letter-spacing:.12em}
- .look{grid-template-columns:repeat(3,1fr)}.look a:nth-child(n+4){display:none}
- .visit{grid-template-columns:1fr}.visit>div{padding:64px 20px}.visit figure{min-height:360px}
+ header.top{padding:14px 16px}.left{gap:16px}.search{display:none}
+ .logo{font-size:52px}body.scrolled .logo{font-size:30px}
+ .hero{grid-template-columns:1fr;height:auto}.panel{height:88vh}.panel:nth-child(n+2){height:70vh}.claim{display:none}
+ .tabs{padding:60px 12px 12px;flex-direction:column;align-items:stretch;gap:10px}.tabs nav{margin:0 -12px;padding:0 12px}
+ .meta>span{display:none}.view{justify-content:flex-end}.view .v6{display:none}
+ .grid{grid-template-columns:repeat(var(--colsm,2),1fr)}
+ .edit,.store{grid-template-columns:1fr}.edit{min-height:0}.edit figure{height:110vw}.copy{padding:56px 20px}.store figure{min-height:340px}
+ .vals{grid-template-columns:1fr}.vals div{border-right:0;border-bottom:1px solid var(--line);padding:30px 20px}
+ .rail .hd{padding:0 16px 18px}.track{padding:0 16px}.slide{flex-basis:62vw}.arrows{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="demo">Demo de propuesta para ELEVÉ · hecha por Pixel Studio Bolivia</div>
-<div class="ann cap">Nueva colección · Prendas exclusivas con telas premium</div>
 
-<nav>
- <div class="links cap"><a href="#coleccion">Colección</a><a href="#esencia">Nosotras</a><a href="#tienda">Tienda</a></div>
- <a href="#" class="logo" aria-label="ELEVÉ inicio">ELEVÉ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-3-4-8-5-8-2s5 3 8 2zm0 0c3-4 8-5 8-2s-5 3-8 2zm0 0-3 9m3-9 3 9" fill="none" stroke="#7a1f2b" stroke-width="1.6" stroke-linecap="round"/></svg></a>
- <button class="bag cap" id="openBag" aria-label="Abrir mi selección">Mi selección <b id="count">0</b></button>
-</nav>
-
-<header class="hero">
- <div class="hero-txt">
-  <span class="cap rv">Moda femenina · Bolivia</span>
-  <h1 class="ser rv">Celebramos tu <em>feminidad</em></h1>
-  <p class="rv">Prendas elegantes y exclusivas, confeccionadas con telas de calidad premium. Hechas con amor para vos.</p>
-  <div class="row rv"><a href="#coleccion" class="cta cap">Ver colección <span>→</span></a><a href="#" class="cta line cap js-wa" data-msg="Hola ELEVÉ, quiero recibir el catálogo 🌸">Pedir catálogo</a></div>
+<header class="top">
+ <div class="left">
+  <button class="burger" id="openMenu" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+  <a href="#" class="logo" aria-label="ELEVÉ inicio">ELEVÉ</a>
  </div>
- <div class="hero-img">
-  <figure><img src="img/falda-marfil.jpg" alt="Conjunto marfil con falda midi y chaqueta"></figure>
-  <figure><img src="img/vestido-vino.jpg" alt="Vestido midi vino de tirantes"></figure>
-  <figure><img src="img/chaleco-negro.jpg" alt="Chaleco negro con botones dorados"></figure>
+ <div class="right">
+  <button class="search" id="searchBtn">Buscar</button>
+  <button id="openBag">Selección (<span id="count">0</span>)</button>
  </div>
 </header>
 
-<div class="tick ser" aria-hidden="true"><div>
- <span>Elegancia</span><i>✦</i><span>Telas premium</span><i>✦</i><span>Confección propia</span><i>✦</i><span>Prendas exclusivas</span><i>✦</i><span>Con amor para vos</span><i>✦</i>
- <span>Elegancia</span><i>✦</i><span>Telas premium</span><i>✦</i><span>Confección propia</span><i>✦</i><span>Prendas exclusivas</span><i>✦</i><span>Con amor para vos</span><i>✦</i>
-</div></div>
+<section class="hero">
+ <a class="panel" href="#coleccion" data-go="vestidos"><img src="img/vestido-vino.jpg" alt="Vestido midi vino"><span><b>Vestidos</b>Ver colección</span></a>
+ <a class="panel" href="#coleccion" data-go="conjuntos"><img src="img/falda-marfil.jpg" alt="Conjunto marfil"><span><b>Conjuntos</b>Ver colección</span></a>
+ <a class="panel" href="#coleccion" data-go="tops"><img src="img/chaleco-negro.jpg" alt="Chaleco negro"><span><b>Blusas y tops</b>Ver colección</span></a>
+ </section>
 
-<section id="coleccion">
- <div class="head">
-  <div><span class="cap" style="color:var(--soft)">Colección</span><h2 class="ser">Piezas para <em>cada momento</em></h2></div>
-  <div class="filters" role="tablist">
-   <button class="on" data-f="todo">Todo</button><button data-f="vestidos">Vestidos</button><button data-f="conjuntos">Conjuntos</button><button data-f="tops">Blusas y tops</button>
-  </div>
+<div class="tabs" id="coleccion">
+ <nav aria-label="Categorías">
+  <button class="on" data-f="todo">Ver todo</button><button data-f="nuevo">Nuevo</button><button data-f="vestidos">Vestidos</button><button data-f="conjuntos">Conjuntos</button><button data-f="tops">Blusas y tops</button>
+ </nav>
+ <div class="view">Vista
+  <button class="v2" data-c="2" aria-label="Vista grande"><i></i><i></i></button>
+  <button class="v4 on" data-c="4" aria-label="Vista media"><i></i><i></i><i></i><i></i></button>
+  <button class="v6" data-c="6" aria-label="Vista compacta"><i></i><i></i><i></i><i></i><i></i><i></i></button>
  </div>
- <div class="grid" id="grid"></div>
+</div>
+<div class="grid" id="grid"></div>
+
+<section class="edit">
+ <figure><img src="img/vestido-crema.jpg" alt="Vestido largo crema" loading="lazy"></figure>
+ <div class="copy rv">
+  <span class="kick">Nuestra esencia</span>
+  <h2>Celebramos tu <em>feminidad</em></h2>
+  <p>Prendas elegantes y exclusivas, confeccionadas con telas de calidad premium. Cortes que estilizan y detalles sutiles, hechos con amor para vos.</p>
+  <a href="#" class="btn dark js-wa" data-msg="Hola ELEVÉ 🌸 quiero recibir el catálogo">Pedir catálogo</a>
+ </div>
 </section>
 
-<section class="esencia" id="esencia">
- <div class="rv">
-  <span class="cap" style="color:var(--soft)">Nuestra esencia</span>
-  <blockquote style="margin-top:18px">“Vestir bien es una forma de <em>quererse</em>. Cada prenda la pensamos para que te sientas única.”</blockquote>
-  <p>En ELEVÉ diseñamos y confeccionamos prendas femeninas con telas de calidad premium. Cortes que estilizan, detalles sutiles y una elegancia que se nota sin hacer ruido.</p>
-  <div class="pillars">
-   <div><b>Exclusivas</b><span>Pocas unidades por modelo.</span></div>
-   <div><b>Telas premium</b><span>Caída, textura y comodidad.</span></div>
-   <div><b>Confección</b><span>Hecho con dedicación en Bolivia.</span></div>
-  </div>
- </div>
- <figure class="rv"><img src="img/vestido-crema.jpg" alt="Vestido largo color crema"></figure>
+<section class="rail">
+ <div class="hd"><div><span class="kick" style="color:var(--soft)">@elevebolivia</span><h3>Lo más visto en TikTok</h3></div>
+  <div class="arrows"><button data-d="-1" aria-label="Anterior">←</button><button data-d="1" aria-label="Siguiente">→</button></div></div>
+ <div class="track" id="track"></div>
 </section>
 
-<div class="nums">
- <div class="rv"><b data-n="21.8">21.8</b><span>mil seguidoras</span></div>
- <div class="rv"><b data-n="87.1">87.1</b><span>mil me gusta</span></div>
- <div class="rv"><b data-n="100">100</b><span>% con amor</span></div>
+<div class="vals">
+ <div class="rv"><b>Exclusivas</b><span>Pocas unidades por modelo, para que tu prenda sea solo tuya.</span></div>
+ <div class="rv"><b>Telas premium</b><span>Caída, textura y comodidad que se sienten al primer uso.</span></div>
+ <div class="rv"><b>Confección propia</b><span>Cada pieza hecha con dedicación en Bolivia.</span></div>
 </div>
 
-<section style="padding-bottom:40px;text-align:center">
- <span class="cap" style="color:var(--soft)">@elevebolivia</span>
- <h2 class="ser" style="font-weight:400;font-size:clamp(32px,4vw,50px);margin-top:12px">Así se lleva <em>ELEVÉ</em></h2>
-</section>
-<div class="look">
- <a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener"><img src="img/set-rosa.jpg" alt="Set rosa" loading="lazy"></a>
- <a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener"><img src="img/vestido-rojo.jpg" alt="Vestido rojo" loading="lazy"></a>
- <a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener"><img src="img/set-blanco.jpg" alt="Blusa blanca y pantalón crema" loading="lazy"></a>
- <a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener"><img src="img/set-chocolate.jpg" alt="Set chocolate" loading="lazy"></a>
- <a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener"><img src="img/vestido-azul.jpg" alt="Vestido azul" loading="lazy"></a>
-</div>
-
-<div class="visit" id="tienda">
+<section class="store" id="tienda">
  <figure><img src="img/tienda.jpg" alt="Fachada de la tienda ELEVÉ"></figure>
- <div class="rv">
-  <span class="cap" style="color:var(--soft)">Visítanos</span>
-  <h2 class="ser">Te esperamos en <em>nuestra tienda</em></h2>
-  <p>Vení a probarte tus prendas favoritas y recibí asesoría personalizada. Escríbenos y te enviamos la ubicación y el horario.</p>
-  <div class="row" style="display:flex;gap:12px;flex-wrap:wrap"><a href="#" class="cta cap js-wa" data-msg="Hola ELEVÉ, ¿me pasan la ubicación de la tienda?">Cómo llegar →</a><a href="https://elevebolivia.kyte.site/es" target="_blank" rel="noopener" class="cta line cap">Catálogo completo</a></div>
+ <div class="copy rv">
+  <span class="kick">Tienda</span>
+  <h2>Vení a <em>probártelo</em></h2>
+  <p>Te esperamos en nuestra tienda con asesoría personalizada. Escríbenos y te enviamos la ubicación y el horario.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="#" class="btn dark js-wa" data-msg="Hola ELEVÉ, ¿me pasan la ubicación de la tienda?">Cómo llegar</a><a href="https://elevebolivia.kyte.site/es" target="_blank" rel="noopener" class="btn">Catálogo Kyte</a></div>
  </div>
-</div>
+</section>
 
 <footer>
- <div class="top">
-  <div><div class="logo">ELEVÉ</div><p>Celebramos tu feminidad con prendas elegantes y exclusivas, confeccionadas con telas de calidad premium.</p></div>
-  <ul class="cap" style="font-size:11px"><li><a href="#coleccion">Colección</a></li><li><a href="#esencia">Nosotras</a></li><li><a href="#tienda">Tienda</a></li></ul>
-  <ul class="cap" style="font-size:11px"><li><a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://elevebolivia.kyte.site/es" target="_blank" rel="noopener">Catálogo Kyte</a></li><li><a href="#" class="js-wa" data-msg="Hola ELEVÉ 🌸">WhatsApp</a></li></ul>
- </div>
- <div class="bot"><span>© 2026 ELEVÉ Bolivia</span><span>Sitio por Pixel Studio Bolivia</span></div>
+ <div class="news"><h4>Recibí las novedades primero</h4>
+  <form id="news"><input type="tel" placeholder="Tu número de WhatsApp" aria-label="Tu número de WhatsApp" required><button>Suscribirme</button></form></div>
+ <div class="flinks"><a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener">TikTok</a><a href="https://elevebolivia.kyte.site/es" target="_blank" rel="noopener">Catálogo</a><a href="#" class="js-wa" data-msg="Hola ELEVÉ 🌸">WhatsApp</a><a href="#tienda">Tienda</a></div>
+ <div class="biglogo">ELEVÉ</div>
+ <div class="legal"><span>© 2026 ELEVÉ Bolivia</span><span>Sitio por Pixel Studio Bolivia</span></div>
 </footer>
 
 <div class="veil" id="veil"></div>
+<aside class="menu" aria-label="Menú">
+ <button class="x" id="closeMenu" aria-label="Cerrar">✕</button>
+ <ul>
+  <li><a href="#coleccion" data-go="nuevo">Nuevo</a></li><li><a href="#coleccion" data-go="vestidos">Vestidos</a></li><li><a href="#coleccion" data-go="conjuntos">Conjuntos</a></li><li><a href="#coleccion" data-go="tops">Blusas y tops</a></li><li><a href="#tienda">Tienda</a></li>
+ </ul>
+ <div class="sm"><a href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener">TikTok</a><a href="#" class="js-wa" data-msg="Hola ELEVÉ 🌸">WhatsApp</a></div>
+</aside>
 <aside class="drawer" aria-label="Mi selección">
- <header><h4>Mi selección</h4><button class="cap" id="closeBag">Cerrar ✕</button></header>
+ <header><span>Mi selección (<span id="count2">0</span>)</span><button class="x" id="closeBag" aria-label="Cerrar">✕</button></header>
  <div class="items" id="items"></div>
- <a href="#" class="cta cap go" id="sendBag">Pedir por WhatsApp →</a>
+ <a href="#" class="go" id="sendBag">Pedir por WhatsApp</a>
 </aside>
 <div class="toast" id="toast"></div>
 
@@ -199,45 +206,57 @@ body.open .veil{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
 // Número de WhatsApp de ELEVÉ (formato 591XXXXXXXX). Vacío = WhatsApp deja elegir el contacto.
 const WA = "";
 const waLink = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+// v = reproducciones del video en TikTok
 const P = [
- {n:"Vestido Aurora",c:"vestidos",i:"vestido-vino",d:"Midi de tirantes · Vino",t:"Nuevo"},
- {n:"Conjunto Marfil",c:"conjuntos",i:"falda-marfil",d:"Falda midi + chaqueta"},
- {n:"Chaleco Ébano",c:"tops",i:"chaleco-negro",d:"Botones dorados · Negro",t:"Favorito"},
- {n:"Vestido Grace",c:"vestidos",i:"vestido-asimetrico",d:"Un hombro · Borgoña"},
- {n:"Conjunto Navy",c:"conjuntos",i:"conjunto-azul",d:"Blusa peplum + pantalón"},
- {n:"Blusa Perla",c:"tops",i:"blusa-marfil",d:"Cuello alto · Marfil"},
- {n:"Vestido Scarlet",c:"vestidos",i:"vestido-rojo",d:"Escote en V · Rojo"},
- {n:"Set Rosé",c:"conjuntos",i:"set-rosa",d:"Top con volado + pantalón",t:"Nuevo"},
- {n:"Vestido Cielo",c:"vestidos",i:"vestido-azul",d:"Largo con peplum · Azul"},
- {n:"Set Cacao",c:"conjuntos",i:"set-chocolate",d:"Top de tirantes + pantalón"},
- {n:"Vestido Vino Lazo",c:"vestidos",i:"vestido-borgona",d:"Tirantes con lazo · Vino"},
- {n:"Set Blanco Nube",c:"conjuntos",i:"set-blanco",d:"Blusa + pantalón crema"}
+ {n:"Vestido midi tirantes",c:"vestidos",i:"vestido-vino",d:"Vino",nw:1,v:5670},
+ {n:"Conjunto falda y chaqueta",c:"conjuntos",i:"falda-marfil",d:"Marfil",v:5526},
+ {n:"Chaleco botones dorados",c:"tops",i:"chaleco-negro",d:"Negro",v:3519},
+ {n:"Vestido un hombro",c:"vestidos",i:"vestido-asimetrico",d:"Borgoña",nw:1,v:4066},
+ {n:"Conjunto peplum",c:"conjuntos",i:"conjunto-azul",d:"Azul marino",v:4831},
+ {n:"Blusa cuello alto",c:"tops",i:"blusa-marfil",d:"Marfil",v:4843},
+ {n:"Vestido escote en V",c:"vestidos",i:"vestido-rojo",d:"Rojo",v:6862},
+ {n:"Set top volado",c:"conjuntos",i:"set-rosa",d:"Rosa",nw:1,v:6625},
+ {n:"Vestido largo peplum",c:"vestidos",i:"vestido-azul",d:"Azul",v:5258},
+ {n:"Set tirantes",c:"conjuntos",i:"set-chocolate",d:"Chocolate",v:17100},
+ {n:"Vestido lazo hombros",c:"vestidos",i:"vestido-borgona",d:"Vino",v:4472},
+ {n:"Set blusa y pantalón",c:"conjuntos",i:"set-blanco",d:"Blanco y crema",v:4386},
+ {n:"Vestido largo tirantes",c:"vestidos",i:"vestido-crema",d:"Crema",nw:1,v:7070,solo:1}
 ];
-const $=s=>document.querySelector(s), grid=$("#grid");
-let sel=JSON.parse(localStorage.getItem("eleve-sel")||"[]");
-const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-grid.innerHTML=P.map((p,k)=>`<article class="card rv" data-c="${p.c}">
- <div class="ph"><img src="img/${p.i}.jpg" alt="${p.n}, ${p.d}" loading="lazy">${p.t?`<span class="tag">${p.t}</span>`:""}
- <button class="fav" data-k="${k}" aria-label="Guardar ${p.n}">${heart}</button>
- <button class="add" data-k="${k}">Lo quiero</button></div>
- <h3>${p.n}</h3><small><span>${p.d}</span><span>Consultar</span></small></article>`).join("");
+const fmt=v=>v>=10000?(v/1000).toFixed(1)+" mil":v.toLocaleString("en-US");
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),grid=$("#grid");
+let sel=JSON.parse(localStorage.getItem("eleve-sel2")||"[]");
+grid.innerHTML=P.map((p,k)=>p.solo?"":`<article class="card" data-c="${p.c}" data-nw="${p.nw||0}" data-k="${k}">
+ <div class="ph"><img src="img/${p.i}.jpg" alt="${p.n} ${p.d}" loading="lazy">${p.nw?'<span class="new">Nuevo</span>':""}<button class="plus" data-k="${k}" aria-label="Agregar ${p.n}">+</button></div>
+ <div class="meta"><div>${p.n}<small>${p.d}</small></div><span>Consultar</span></div></article>`).join("");
+$("#track").innerHTML=[...P.keys()].sort((a,b)=>P[b].v-P[a].v).slice(0,9).map(k=>`<a class="slide" href="https://www.tiktok.com/@elevebolivia" target="_blank" rel="noopener"><div class="ph"><img src="img/${P[k].i}.jpg" alt="${P[k].n}" loading="lazy"><span class="views">▶ ${fmt(P[k].v)}</span></div><p>${P[k].n}</p></a>`).join("");
 function render(){
- $("#count").textContent=sel.length;
- document.querySelectorAll(".fav").forEach(b=>b.classList.toggle("on",sel.includes(+b.dataset.k)));
- $("#items").innerHTML=sel.length?sel.map(k=>`<div class="it"><img src="img/${P[k].i}.jpg" alt=""><div><b>${P[k].n}</b><span>${P[k].d}</span></div><button data-r="${k}">Quitar</button></div>`).join(""):'<p class="empty">Aún no guardaste prendas.<br>Toca ♡ en las que te gusten.</p>';
- localStorage.setItem("eleve-sel",JSON.stringify(sel));
+ $("#count").textContent=$("#count2").textContent=sel.length;
+ $$(".card").forEach(c=>{const on=sel.includes(+c.dataset.k);c.classList.toggle("on",on);c.querySelector(".plus").textContent=on?"✓":"+"});
+ $("#items").innerHTML=sel.length?sel.map(k=>`<div class="it"><img src="img/${P[k].i}.jpg" alt=""><div><b>${P[k].n}</b><span>${P[k].d}</span></div><button data-r="${k}">Quitar</button></div>`).join(""):'<p class="empty">Tu selección está vacía.<br>Toca + en las prendas que te gusten.</p>';
+ localStorage.setItem("eleve-sel2",JSON.stringify(sel));
 }
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
-function toggle(k,force){const i=sel.indexOf(k);if(i>-1&&!force){sel.splice(i,1);toast("Quitado de tu selección")}else if(i<0){sel.push(k);toast(P[k].n+" se agregó a tu selección")}render()}
-grid.addEventListener("click",e=>{const f=e.target.closest(".fav"),a=e.target.closest(".add");if(f)toggle(+f.dataset.k);if(a){toggle(+a.dataset.k,true);document.body.classList.add("open")}});
+function toggle(k){const i=sel.indexOf(k);if(i>-1){sel.splice(i,1);toast("Quitado de tu selección")}else{sel.push(k);toast("Agregado a tu selección")}render()}
+const close=()=>document.body.classList.remove("m-open","d-open");
+grid.addEventListener("click",e=>{const b=e.target.closest(".plus");if(b)toggle(+b.dataset.k)});
 $("#items").addEventListener("click",e=>{const r=e.target.closest("[data-r]");if(r)toggle(+r.dataset.r)});
-$("#openBag").onclick=()=>document.body.classList.add("open");
-$("#closeBag").onclick=$("#veil").onclick=()=>document.body.classList.remove("open");
+$("#openBag").onclick=()=>document.body.classList.add("d-open");
+$("#openMenu").onclick=()=>document.body.classList.add("m-open");
+$("#closeBag").onclick=$("#closeMenu").onclick=$("#veil").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 $("#sendBag").onclick=e=>{e.preventDefault();const m=sel.length?"Hola ELEVÉ 🌸 me interesan estas prendas:\n"+sel.map(k=>"• "+P[k].n+" ("+P[k].d+")").join("\n")+"\n¿Tienen mi talla y cuál es el precio?":"Hola ELEVÉ 🌸 quiero ver el catálogo";window.open(waLink(m),"_blank")};
-document.querySelectorAll(".js-wa").forEach(a=>a.onclick=e=>{e.preventDefault();window.open(waLink(a.dataset.msg),"_blank")});
-document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",f!=="todo"&&c.dataset.c!==f))});
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add("in");io.unobserve(t);const b=t.querySelector("[data-n]");if(b){const n=+b.dataset.n,dec=n%1?1:0,s=performance.now();const st=now=>{const p=Math.min((now-s)/1400,1),v=n*(1-Math.pow(1-p,3));b.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}}),{threshold:.15});
-document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+$$(".js-wa").forEach(a=>a.onclick=e=>{e.preventDefault();window.open(waLink(a.dataset.msg),"_blank")});
+function filter(f){$$(".tabs nav button").forEach(x=>x.classList.toggle("on",x.dataset.f===f));$$(".card").forEach(c=>c.classList.toggle("hide",!(f==="todo"||(f==="nuevo"?c.dataset.nw==="1":c.dataset.c===f))))}
+$$(".tabs nav button").forEach(b=>b.onclick=()=>filter(b.dataset.f));
+$$("[data-go]").forEach(a=>a.addEventListener("click",()=>{filter(a.dataset.go);close()}));
+$$(".view button").forEach(b=>b.onclick=()=>{$$(".view button").forEach(x=>x.classList.toggle("on",x===b));const c=b.dataset.c;grid.style.setProperty("--cols",c);grid.style.setProperty("--colsm",c==="2"?1:2);grid.classList.toggle("c6",c==="6")});
+$("#searchBtn").onclick=()=>{const q=prompt("¿Qué prenda buscas? (ej. vestido, marfil, set)");if(!q)return;const t=q.toLowerCase().trim();let n=0;$$(".card").forEach(c=>{const p=P[+c.dataset.k],ok=(p.n+" "+p.d+" "+p.c).toLowerCase().includes(t);c.classList.toggle("hide",!ok);n+=ok});$$(".tabs nav button").forEach(x=>x.classList.remove("on"));$("#coleccion").scrollIntoView();toast(n+" resultado"+(n===1?"":"s")+" para “"+q+"”")};
+$$(".arrows button").forEach(b=>b.onclick=()=>$("#track").scrollBy({left:+b.dataset.d*$("#track").clientWidth*.8,behavior:"smooth"}));
+$("#news").onsubmit=e=>{e.preventDefault();e.target.reset();toast("¡Listo! Te avisaremos de las novedades")};
+addEventListener("scroll",()=>document.body.classList.toggle("scrolled",scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.15});
+$$(".rv").forEach(e=>io.observe(e));
+requestAnimationFrame(()=>document.body.classList.add("ready"));
 render();
 </script>
 </body></html>
