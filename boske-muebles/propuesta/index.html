@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta web para Boske Muebles</title>
+<meta name="claude:search" content="Cotización de una página web para una tienda de camas Montessori. Compara dos planes, catálogo con pedido por WhatsApp y catálogo con panel para administrar productos, y recomienda el plan con panel. Diseño limpio en blanco y negro con verde, con la foto de una cama en la portada.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111312);--bg2:light-dark(#f2f4f1,#1b1f1c);--ink:light-dark(#141614,#eef1ee);--mut:light-dark(#5d645e,#a4ada6);--acc:light-dark(#3f6b45,#8fc497);--line:light-dark(#dfe3df,#2c322d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;line-height:1.08;margin:0}a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:grid;gap:28px;padding:28px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.pb{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}.pb i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:16px}
+h1{font-size:clamp(34px,6vw,52px)}h1 span{display:block;color:var(--mut);font-size:.5em;font-weight:600;margin-bottom:10px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-radius:24px;display:block}
+.rec{background:var(--acc);color:light-dark(#fff,#0c120d);border-radius:22px;padding:22px;display:grid;gap:6px;margin-top:20px}
+.rec b{font-family:'Inter Tight';font-size:40px;line-height:1}.rec small{opacity:.85;font-size:14px}
+section{padding:44px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin-bottom:18px}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.need div{background:var(--bg2);border-radius:16px;padding:16px}.need b{display:block;margin-bottom:2px}.need span{color:var(--mut);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.plan.best{border:2px solid var(--acc);position:relative}.plan .tag{position:absolute;top:-13px;left:20px;background:var(--acc);color:light-dark(#fff,#0c120d);font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px}
+.plan h3{font-size:22px}.price{font-family:'Inter Tight';font-size:42px;font-weight:800;line-height:1}.price small{font-family:Inter;font-size:14px;color:var(--mut);font-weight:500;display:block;margin-top:6px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}li{padding-left:28px;position:relative;font-size:15px}li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}li.no{color:var(--mut)}li.no:before{content:"–";color:var(--mut)}
+.why{display:grid;gap:14px}.why>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}.why i{font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-weight:800;color:var(--acc);font-family:'Inter Tight'}.why p{margin:2px 0 0;color:var(--mut)}
+.steps{display:grid;gap:0}.st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}.st:before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}.st:last-child:before{display:none}
+.st b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}.st p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.cta{background:var(--ink);color:var(--bg);border-radius:26px;padding:32px 24px;text-align:center;margin:44px 0}
+.cta h2{margin-bottom:10px}.cta p{opacity:.8;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;margin:4px}
+.wa{background:#25d366;color:#06210e}.gh{border:1px solid currentColor}
+.fine{font-size:13px;color:var(--mut)}
+@media(min-width:860px){header{grid-template-columns:1fr 1fr;align-items:center;padding:40px 0 56px}.why{grid-template-columns:1fr 1fr 1fr}}
+</style></head><body><div class="w">
+<header>
+ <div>
+  <div class="top"><div class="pb"><i>PB</i>Pixel Studio Bolivia</div><span>15 dic 2026</span></div>
+  <h1 style="margin-top:28px"><span>Propuesta para Boske Muebles</span>Tu tienda de camas Montessori, abierta las 24 horas</h1>
+  <p style="color:var(--mut);margin:14px 0 0">Una página donde te encuentran en Google, ven tus camas con precio y te hacen el pedido directo a tu WhatsApp. Y un panel para que tú cambies promos y precios cuando quieras.</p>
+  <div class="rec"><small>Te recomendamos</small><b>1.500 Bs</b><small>Página con catálogo + panel de administración · pago único</small></div>
+ </div>
+ <div class="hero"><img src="img/cama-blanca-respaldo.jpg" alt="Cama Montessori blanca de Boske con respaldo tapizado"></div>
+</header>
+
+<section><h2>Lo que nos pediste</h2>
+<div class="need">
+ <div><b>Que te encuentren</b><span>Buscas visibilidad, en Google y al compartir tu link.</span></div>
+ <div><b>Productos con precio</b><span>Unos 15 modelos, sobre todo camas Montessori.</span></div>
+ <div><b>Pedido en la página</b><span>Que el cliente arme su pedido y te llegue por WhatsApp.</span></div>
+ <div><b>Promos de una cama</b><span>Destacar un modelo en oferta cuando tú quieras.</span></div>
+</div></section>
+
+<section><h2>Dos opciones</h2>
+<div class="plans">
+ <div class="plan"><h3>Catálogo</h3><div class="price">700 Bs<small>Pago único</small></div>
+  <ul><li>Página completa con tu logo, colores y fotos</li><li>Catálogo de hasta 15 productos con precio, medidas y colores</li><li>Carrito: el pedido te llega armado a tu WhatsApp</li><li>Bloque de promoción para una cama</li><li>Galería de camas entregadas y preguntas frecuentes</li><li>Optimizada para celular y para Google</li><li class="no">Los cambios de precios, productos o promos los haces pidiéndonoslos</li></ul></div>
+ <div class="plan best"><span class="tag">Recomendado para ti</span><h3>Catálogo + panel</h3><div class="price">1.500 Bs<small>Pago único</small></div>
+  <ul><li>Todo lo del plan Catálogo</li><li><b>Tu panel desde el celular:</b> agregas camas nuevas con sus fotos, cambias precios y marcas lo agotado</li><li>Eliges la cama en promo, con precio tachado y fecha de fin</li><li>Ves los pedidos que llegan desde la página y su estado</li><li>Productos sin límite, para cuando sumes roperos, estantes y más</li><li>Te enseñamos a usar el panel</li></ul></div>
+</div>
+<p class="fine" style="margin-top:14px">El dominio propio (por ejemplo boskemuebles.com) tiene un costo anual aparte: te lo cotizamos según el nombre que elijas.</p>
+</section>
+
+<section><h2>Por qué te conviene el panel</h2>
+<div class="why">
+ <div><i>1</i><div><b>Tus promos cambian seguido</b><p>Hoy promocionas una cama, la próxima semana otra. Lo cambias tú en un minuto, sin esperar a nadie.</p></div></div>
+ <div><i>2</i><div><b>Vendes más que camas</b><p>Muebles de todo tipo: puedes ir sumando productos con sus fotos sin pagar cada cambio.</p></div></div>
+ <div><i>3</i><div><b>Orden en los pedidos</b><p>Cada pedido queda guardado con lo que pidió el cliente, además de llegarte por WhatsApp.</p></div></div>
+</div></section>
+
+<section><h2>Cómo trabajamos</h2>
+<div class="steps">
+ <div class="st"><b>1</b><div><strong>Nos pasas tu material</strong><p>Logo, fotos de cada modelo, precios, medidas y tu número de WhatsApp.</p></div></div>
+ <div class="st"><b>2</b><div><strong>Armamos tu página</strong><p>Te mandamos el link para que la revises en tu celular.</p></div></div>
+ <div class="st"><b>3</b><div><strong>Ajustes</strong><p>Cambiamos lo que quieras hasta que te encante.</p></div></div>
+ <div class="st"><b>4</b><div><strong>Publicamos y te enseñamos</strong><p>La página sale al aire y aprendes a usar tu panel.</p></div></div>
+</div></section>
+
+<div class="cta"><h2>¿Empezamos?</h2><p>Escríbenos y armamos la página de Boske con tus fotos.</p>
+ <a class="btn wa" href="https://wa.me/59176113430?text=Hola%20Dylan%2C%20quiero%20la%20p%C3%A1gina%20de%20Boske%20Muebles" target="_blank" rel="noopener">WhatsApp 7611 3430</a>
+</div>
+<p class="fine" style="text-align:center;padding-bottom:30px">Pixel Studio Bolivia · Páginas web para negocios en Santa Cruz</p>
+</div></body></html>

@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf6ef;--bg2:#f1e9dc;--card:#fff;--ink:#2f2a24;--muted:#7d7266;--acc:#5f7a5a;--acc2:#c9824f;--wood:#d9b48a;--line:rgba(47,42,36,.12)}
+html{color-scheme:light}:root{--bg:#faf6ef;--bg2:#f1e9dc;--card:#fff;--ink:#2f2a24;--muted:#7d7266;--acc:#5f7a5a;--acc2:#c9824f;--wood:#d9b48a;--line:rgba(47,42,36,.12)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -14,7 +14,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .demo{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:var(--bg);font-size:11px;text-align:center;padding:6px 10px}
 nav{position:sticky;top:27px;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body{padding-top:27px}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:22px;display:flex;align-items:center;gap:8px}.logo svg{width:28px;height:28px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:22px;display:flex;align-items:center;gap:9px}.logo svg{width:24px;height:31px;color:var(--ink)}
 .logo small{font-family:Inter;font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:-4px}
 .cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:9px 15px;border-radius:999px;font-weight:600;font-size:14px}
 .cart-btn i{font-style:normal;background:var(--acc2);color:#fff;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;font-size:11px;padding:0 5px}
@@ -27,7 +27,7 @@ body{padding-top:27px}
 .btn-main{background:var(--acc);color:#fff;box-shadow:0 10px 26px rgba(95,122,90,.3)}.btn-ghost{border:1px solid var(--line);background:#fff}
 .btn-wa{background:#25d366;color:#08210f}.wa-ic{width:20px;height:20px}
 .hero-art{background:radial-gradient(90% 80% at 50% 30%,#fff 0%,var(--bg2) 75%);border-radius:28px;aspect-ratio:1.15;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
-.hero-art svg{width:86%}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 .tag{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.06)}
 .t1{left:14px;top:16px}.t2{right:14px;bottom:16px}
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px 10px}
@@ -47,7 +47,18 @@ section{padding:60px 22px}.sec-h{margin-bottom:24px}.sec-h h2{font-family:Fraunc
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:transform .2s,box-shadow .2s}
 .prod:active{transform:scale(.98)}
-.prod .im{background:var(--bg2);aspect-ratio:1;display:grid;place-items:center;position:relative}.prod .im svg{width:84%}
+.prod .im{background:var(--bg2);aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}.prod .im img,.ci .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ci .t{position:relative;overflow:hidden}
+.prod.off .im:after{content:"Agotado";position:absolute;inset:0;background:rgba(250,246,239,.75);display:grid;place-items:center;font-weight:700;color:var(--muted)}.prod.off .add{background:#bbb}
+.det-im{position:relative;overflow:hidden}.det-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo .art{aspect-ratio:1;overflow:hidden;padding:0}.promo .art img{width:100%;height:100%;object-fit:cover;display:block}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.gal figure{scroll-snap-align:start;margin:0}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;display:block}.gal figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.gnav{display:flex;gap:8px;margin-top:10px}.gnav button{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.panel-cta{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:12px}
+.tabs{display:flex;gap:6px;margin:6px 0 14px}.tabs button{flex:1;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}.tabs button.on{background:var(--ink);color:#fff}
+.pr-row{display:grid;grid-template-columns:48px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.pr-row .t{width:48px;height:48px;border-radius:10px;background:var(--bg2);position:relative;overflow:hidden;display:grid;place-items:center}.pr-row .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pr-row .t svg{width:90%}
+.pr-row input{margin:0;padding:8px;font-size:16px}.pr-row .ctl{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}.pr-row .ctl button{font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#fff}.pr-row .ctl button.on{background:#eef3ec;border-color:var(--acc);color:#2f4a2b;font-weight:600}
+.ord{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;font-size:14px}.ord .h{display:flex;justify-content:space-between;font-weight:600}.ord small{color:var(--muted)}.st{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fdf0e2;color:#9a5a26}.st.ok{background:#eef3ec;color:#2f4a2b}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.kpis div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:11px;color:var(--muted)}.kpis b{display:block;font-size:18px;color:var(--ink)}.prod .im svg{width:84%}
 .prod .lbl{position:absolute;left:8px;top:8px;background:var(--acc2);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 .prod .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .prod h3{font-size:14px;font-weight:600;line-height:1.3}.prod .ds{font-size:12px;color:var(--muted)}
@@ -94,7 +105,7 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
 <svg style="display:none"><symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.8 9.9 5.2 16 5.2s11 4.6 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4z"/></symbol></svg>
 <div class="demo">Demo de propuesta para Boske Muebles · hecha por Pixel Studio Bolivia</div>
 <nav>
-  <a class="logo" href="#"><svg viewBox="0 0 40 40"><path d="M6 34V17L20 5l14 12v17" fill="none" stroke="#5f7a5a" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 34v-9h16v9" fill="none" stroke="#c9824f" stroke-width="3.2"/></svg><div>Boske<small>Muebles</small></div></a>
+  <a class="logo" href="#"><svg viewBox="0 0 200 260" aria-hidden="true"><path d="M24 14V96Q24 124 54 124H150Q178 124 178 154V248" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M22 172L18 248" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><div>Boske<small>Muebles</small></div></a>
   <button class="cart-btn" onclick="openCart()">🛒 Pedido <i id="cc">0</i></button>
 </nav>
 
@@ -105,18 +116,18 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
     <p>Camas Montessori y muebles infantiles en madera. Elige el modelo, la medida y el color, arma tu pedido aquí mismo y lo confirmamos contigo por WhatsApp.</p>
     <div class="btns"><a class="btn btn-main" href="#catalogo">Ver catálogo</a><a class="btn btn-ghost" href="#promo">Promo del mes</a></div>
   </div>
-  <div class="hero-art"><div class="tag t1">🌳 Madera</div><div class="tag t2">📏 1 y 2 plazas</div><div id="heroBed"></div></div>
+  <div class="hero-art"><img src="img/cama-roble.jpg" alt="Cama Montessori de madera con barandas en un dormitorio"><div class="tag t1">🌳 Madera maciza</div><div class="tag t2">📏 1 y 2 plazas</div></div>
 </header>
 <div class="perks"><div class="perk"><span>🛏️</span><b>A ras del piso</b>Autonomía</div><div class="perk"><span>🎨</span><b>Elige color</b>Natural o pintada</div><div class="perk"><span>🚚</span><b>Entrega</b>En Santa Cruz</div></div>
 
 <div class="promo" id="promo">
   <div>
     <span class="badge">Promo del mes</span>
-    <h2 id="pName">Cama casita con barandas</h2>
-    <p style="opacity:.85">1 plaza, madera con acabado natural. Incluye barandas de seguridad.</p>
-    <div class="pr"><b id="pPrice">Bs 1.650</b><s id="pOld">Bs 1.950</s></div>
+    <h2 id="pName"></h2>
+    <p style="opacity:.85" id="pDesc"></p>
+    <div class="pr"><b id="pPrice"></b><s id="pOld"></s></div>
     <div class="count" id="cd"></div>
-    <div class="btns" style="margin-top:18px"><button class="btn" style="background:#fff;color:var(--ink)" onclick="openProd('casita-barandas')">Quiero esta cama</button></div>
+    <div class="btns" style="margin-top:18px"><button class="btn" style="background:#fff;color:var(--ink)" onclick="openProd(promoId)">Quiero esta cama</button></div>
   </div>
   <div class="art" id="promoBed"></div>
 </div>
@@ -125,7 +136,13 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
   <div class="sec-h"><div class="eyebrow">Catálogo</div><h2>Elige tu modelo</h2><p>Toca un producto para ver medidas, colores y agregarlo a tu pedido.</p></div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Productos y precios de ejemplo para la demo: se reemplazan por los modelos, fotos y precios reales de Boske.</p>
+  <p class="note">Precios de ejemplo. Las camas con foto son de Boske; los dibujos se reemplazan por fotos de los modelos reales.</p>
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-h"><div class="eyebrow">Hechas por Boske</div><h2>Camas en casa de nuestros clientes</h2><p>Madera natural, blanca o con respaldo tapizado. Cada una se hace a pedido.</p></div>
+  <div class="gal" id="gal"></div>
+  <div class="gnav"><button aria-label="Anterior" onclick="gs(-1)">←</button><button aria-label="Siguiente" onclick="gs(1)">→</button></div>
 </section>
 
 <section style="background:var(--bg2)">
@@ -136,6 +153,10 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
     <div class="step"><div class="n">3</div><div><h3>Envía tus datos</h3><p>Nombre, zona y si es entrega o recojo.</p></div></div>
     <div class="step"><div class="n">4</div><div><h3>Confirmamos por WhatsApp</h3><p>Te llega el detalle listo y coordinamos pago y entrega.</p></div></div>
   </div>
+</section>
+
+<section>
+  <div class="panel-cta"><div class="eyebrow" style="margin:0">Solo para Boske</div><h2 class="ser" style="font-size:28px;line-height:1.1">Tu panel: cambia precios, fotos y promos tú misma</h2><p style="color:var(--muted)">Desde el celular marcas un producto como agotado, cambias un precio o eliges la cama en promoción, y la página se actualiza al instante. También ves los pedidos que llegaron.</p><button class="btn btn-main" onclick="openPanel()">Probar el panel de ejemplo</button><p class="mini" style="text-align:left;margin:0">Pruébalo: cambia un precio o la promo y mira cómo cambia la página.</p></div>
 </section>
 
 <section class="faq">
@@ -163,22 +184,26 @@ const WA='59176113430';
 const COL={natural:['Natural','#d9b48a','#b98d5f'],blanco:['Blanco','#f4f1ea','#cfc8bb'],gris:['Gris','#b9b8b3','#8f8e88'],verde:['Verde salvia','#a9b8a0','#7f9475'],rosa:['Rosa','#e8c3bd','#c99a93']};
 // tipos de dibujo: casa, barandas, chimenea, tipi, doble, nido, litera, patas, estante, mesa, ropero, torre, velador
 const P=[
- {id:'casita',cat:'camas',n:'Cama casita clásica',d:'Estructura tipo casa a ras del piso.',p:1350,t:'casa',sz:['1 plaza','1½ plaza'],c:['natural','blanco','gris']},
- {id:'casita-barandas',cat:'camas',n:'Cama casita con barandas',d:'Barandas laterales para dormir seguro.',p:1650,old:1950,t:'barandas',sz:['1 plaza','1½ plaza'],c:['natural','blanco','verde'],lbl:'Promo'},
- {id:'casita-chimenea',cat:'camas',n:'Cama casita con chimenea',d:'El detalle que más les encanta.',p:1800,t:'chimenea',sz:['1 plaza','1½ plaza'],c:['natural','blanco','rosa'],lbl:'Favorita'},
+ {id:'blanca',cat:'camas',n:'Cama Montessori blanca con respaldo',d:'Barandas con onda, puerta lateral y respaldo tapizado.',p:2450,old:2800,img:'img/cama-blanca-respaldo.jpg',sz:['1 plaza','1½ plaza'],c:['blanco'],lbl:'Promo'},
+ {id:'roble',cat:'camas',n:'Cama Montessori con barandas',d:'Madera maciza, a ras del piso, con entrada lateral.',p:1650,img:'img/cama-roble.jpg',sz:['1 plaza','1½ plaza'],c:['natural'],lbl:'Favorita'},
+ {id:'cajones',cat:'camas',n:'Cama Montessori con cajones',d:'Dos cajones abajo para guardar ropa y juguetes.',p:2100,img:'img/cama-cajones.jpg',sz:['1 plaza','1½ plaza'],c:['natural','blanco']},
+ {id:'grande',cat:'camas',n:'Cama Montessori 2 plazas',d:'Amplia, con barandas y entrada lateral, para crecer.',p:2300,img:'img/cama-pino-grande.jpg',sz:['2 plazas'],c:['natural','blanco']},
+ {id:'casita-chimenea',cat:'camas',n:'Cama casita con chimenea',d:'Estructura tipo casa, el detalle que más les gusta.',p:1800,t:'chimenea',sz:['1 plaza','1½ plaza'],c:['natural','blanco','rosa']},
  {id:'tipi',cat:'camas',n:'Cama tipi',d:'Techo en triángulo, ideal para colgar luces.',p:1450,t:'tipi',sz:['1 plaza'],c:['natural','blanco']},
- {id:'casita-doble',cat:'camas',n:'Cama casita 2 plazas',d:'Para hermanos o para compartir la siesta.',p:2300,t:'doble',sz:['2 plazas'],c:['natural','blanco','gris']},
- {id:'nido',cat:'camas',n:'Cama casita con cajón nido',d:'Cama extra que sale de abajo.',p:2600,t:'nido',sz:['1 plaza'],c:['natural','blanco']},
  {id:'litera',cat:'camas',n:'Litera casita',d:'Dos camas en el espacio de una.',p:3400,t:'litera',sz:['1 plaza'],c:['natural','blanco','gris'],lbl:'Nuevo'},
- {id:'patas',cat:'camas',n:'Cama casita con patas',d:'Un poco más alta, para niños más grandes.',p:1550,t:'patas',sz:['1 plaza','1½ plaza'],c:['natural','blanco','verde']},
  {id:'estante',cat:'cuarto',n:'Estante Montessori bajo',d:'Juguetes y libros a su altura.',p:650,t:'estante',sz:['80 cm','120 cm'],c:['natural','blanco']},
  {id:'mesa',cat:'cuarto',n:'Mesa con 2 sillitas',d:'Para pintar, jugar y comer.',p:780,t:'mesa',sz:['Estándar'],c:['natural','blanco','verde']},
  {id:'ropero',cat:'cuarto',n:'Ropero casita infantil',d:'Colgador bajo para que elija su ropa.',p:1200,t:'ropero',sz:['Estándar'],c:['natural','blanco','rosa']},
  {id:'torre',cat:'cuarto',n:'Torre de aprendizaje',d:'Para ayudar en la cocina con seguridad.',p:590,t:'torre',sz:['Estándar'],c:['natural','blanco']},
  {id:'velador',cat:'cuarto',n:'Velador casita',d:'Mesita de noche con repisa.',p:420,t:'velador',sz:['Estándar'],c:['natural','blanco','gris']},
- {id:'baranda',cat:'accesorios',n:'Kit de barandas extra',d:'Para camas casita que no las tienen.',p:350,t:'barandas',mini:1,sz:['1 plaza','1½ plaza'],c:['natural','blanco']},
- {id:'banderines',cat:'accesorios',n:'Banderines y luces',d:'Para decorar el techo de la casita.',p:120,t:'deco',sz:['Único'],c:['natural','rosa','verde']}
+ {id:'baranda',cat:'accesorios',n:'Kit de barandas extra',d:'Para sumar barandas a una cama que no las tiene.',p:350,t:'barandas',sz:['1 plaza','1½ plaza'],c:['natural','blanco']},
+ {id:'banderines',cat:'accesorios',n:'Banderines y luces',d:'Para decorar la cama o el cuarto.',p:120,t:'deco',sz:['Único'],c:['natural','rosa','verde']}
 ];
+P.forEach(p=>p.on=true);
+let promoId='blanca';
+const pic=(p,c)=>p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:draw(p.t,c||p.c[0]);
+const GAL=[['cama-blanca-respaldo','Blanca con respaldo tapizado'],['cama-roble','Con barandas, madera natural'],['cama-cajones','Con cajones'],['cama-pino-grande','2 plazas, antes del colchón'],['cuarto-hermanos','Cuarto para hermanos']];
+
 const CATS=[['todo','Todo'],['camas','Camas Montessori'],['cuarto','Muebles de cuarto'],['accesorios','Accesorios']];
 const bs=n=>'Bs '+n.toLocaleString('es-BO').replace(/,/g,'.');
 
@@ -206,8 +231,9 @@ function draw(t,ck='natural'){
  }
  return `<svg viewBox="0 0 200 176" xmlns="http://www.w3.org/2000/svg">${floor}${g}</svg>`;
 }
-document.getElementById('heroBed').innerHTML=draw('chimenea','natural');
-document.getElementById('promoBed').innerHTML=draw('barandas','blanco');
+document.getElementById('gal').innerHTML=GAL.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+function gs(d){const g=document.getElementById('gal');g.scrollBy({left:d*g.clientWidth*.75,behavior:'smooth'})}
+function promo(){const p=P.find(x=>x.id===promoId);document.getElementById('pName').textContent=p.n;document.getElementById('pDesc').textContent=p.d;document.getElementById('pPrice').textContent=bs(p.p);document.getElementById('pOld').textContent=p.old?bs(p.old):'';document.getElementById('promoBed').innerHTML=pic(p,p.c[0])}
 
 // cuenta regresiva de la promo (fin de mes)
 function cd(){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);let s=Math.max(0,(end-now)/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;
@@ -217,29 +243,29 @@ cd();setInterval(cd,30000);
 let cat='todo';
 function filters(){document.getElementById('filters').innerHTML=CATS.map(([k,l])=>`<button class="chip ${k===cat?'on':''}" onclick="cat='${k}';filters();grid()">${l}</button>`).join('')}
 function grid(){document.getElementById('grid').innerHTML=P.filter(p=>cat==='todo'||p.cat===cat).map(p=>`
- <button class="prod" onclick="openProd('${p.id}')"><div class="im">${p.lbl?`<span class="lbl">${p.lbl}</span>`:''}${draw(p.t,p.c[0])}</div>
+ <button class="prod ${p.on?'':'off'}" onclick="${p.on?`openProd('${p.id}')`:`toast('Agotado por ahora')`}"><div class="im">${pic(p)}${p.id===promoId?'<span class="lbl">Promo</span>':p.lbl&&p.lbl!=='Promo'?`<span class="lbl">${p.lbl}</span>`:''}</div>
  <div class="bd"><h3>${p.n}</h3><div class="ds">${p.d}</div><div class="ft"><div class="price">${p.old?`<small><s>${bs(p.old)}</s></small>`:''}${bs(p.p)}</div><span class="add">+</span></div></div></button>`).join('')}
-filters();grid();
+filters();grid();promo();
 
 const sheet=document.getElementById('sheet'),ov=document.getElementById('ov');
 function open(h){sheet.innerHTML='<div class="grab"></div><button class="x" onclick="closeAll()">×</button>'+h;sheet.scrollTop=0;sheet.classList.add('open');ov.classList.add('open')}
-function closeAll(){sheet.classList.remove('open');ov.classList.remove('open')}
+var closeAll=function(){sheet.classList.remove('open');ov.classList.remove('open')};
 let sel={};
 function openProd(id){const p=P.find(x=>x.id===id);sel={id,sz:p.sz[0],c:p.c[0],q:1};renderProd()}
 function renderProd(){const p=P.find(x=>x.id===sel.id);open(`
- <div class="det-im" id="dim">${draw(p.t,sel.c)}</div>
- <h3>${p.n}</h3><p class="ds">${p.d} Hecha en madera, lista para usar con tu colchón.</p>
+ <div class="det-im" id="dim">${pic(p,sel.c)}</div>
+ <h3>${p.n}</h3><p class="ds">${p.d} Hecha a pedido en madera; el colchón va aparte.</p>
  <div class="opt"><label>Medida</label><div class="opts">${p.sz.map(z=>`<button class="o ${z===sel.sz?'on':''}" onclick="sel.sz='${z}';renderProd()">${z}</button>`).join('')}</div></div>
  <div class="opt"><label>Color</label><div class="opts">${p.c.map(k=>`<button class="o ${k===sel.c?'on':''}" onclick="sel.c='${k}';renderProd()"><span class="sw" style="background:${COL[k][1]}"></span>${COL[k][0]}</button>`).join('')}</div></div>
  <div class="row" style="margin-top:6px"><div class="qty"><button onclick="sel.q=Math.max(1,sel.q-1);renderProd()">−</button><b>${sel.q}</b><button onclick="sel.q++;renderProd()">+</button></div><div class="big-p">${bs(p.p*sel.q)}</div></div>
  <button class="btn btn-main full" onclick="addCart()">Agregar al pedido</button>`)}
-let cart=JSON.parse(localStorage.getItem('boske-cart')||'[]');
-function save(){localStorage.setItem('boske-cart',JSON.stringify(cart));document.getElementById('cc').textContent=cart.reduce((a,b)=>a+b.q,0)}
+let cart=[];try{cart=JSON.parse(localStorage.getItem('boske-cart')||'[]').filter(i=>P.some(p=>p.id===i.id))}catch(e){}
+function save(){try{localStorage.setItem('boske-cart',JSON.stringify(cart))}catch(e){}document.getElementById('cc').textContent=cart.reduce((a,b)=>a+b.q,0)}
 function addCart(){const ex=cart.find(i=>i.id===sel.id&&i.sz===sel.sz&&i.c===sel.c);ex?ex.q+=sel.q:cart.push({...sel});save();closeAll();toast('Agregado a tu pedido ✓')}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 const total=()=>cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).p*i.q,0);
 function openCart(){if(!cart.length){open('<h3>Tu pedido</h3><div class="empty">🛏️<br>Todavía no agregaste nada.<br><br><button class="btn btn-main" onclick="closeAll();location.hash=\'catalogo\'">Ver catálogo</button></div>');return}
- open(`<h3>Tu pedido</h3>${cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="ci"><div class="t">${draw(p.t,i.c)}</div><div class="i"><b>${p.n}</b><small>${i.sz} · ${COL[i.c][0]} · x${i.q}</small><button class="rm" onclick="cart.splice(${k},1);save();openCart()">Quitar</button></div><b>${bs(p.p*i.q)}</b></div>`}).join('')}
+ open(`<h3>Tu pedido</h3>${cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="ci"><div class="t">${pic(p,i.c)}</div><div class="i"><b>${p.n}</b><small>${i.sz} · ${COL[i.c][0]} · x${i.q}</small><button class="rm" onclick="cart.splice(${k},1);save();openCart()">Quitar</button></div><b>${bs(p.p*i.q)}</b></div>`}).join('')}
  <div class="tot"><span>Total</span><span>${bs(total())}</span></div>
  <input id="fn" placeholder="Tu nombre" autocomplete="name">
  <input id="fz" placeholder="Barrio o zona (ej. Equipetrol, Plan 3000)">
@@ -252,6 +278,14 @@ function send(){const v=id=>document.getElementById(id).value.trim();if(!v('fn')
  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `• ${i.q}x ${p.n} (${i.sz}, ${COL[i.c][0]}) — ${bs(p.p*i.q)}`});
  const msg=`Hola Boske 👋 quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(total())}\n\nNombre: ${v('fn')}\nZona: ${v('fz')||'-'}\n${v('fe')} · ${v('fp')}${v('fo')?'\nComentarios: '+v('fo'):''}`;
  wa(msg)}
+let ptab='ped';
+const ORD=[['María G.','Cama Montessori con barandas · 1 plaza',1650,'Nuevo','hoy 10:42'],['Carla R.','Cama Montessori blanca con respaldo',2450,'En fabricación','ayer'],['Luis P.','Estante Montessori bajo + Mesa con sillitas',1430,'Entregado','lun 8']];
+function openPanel(){const t=(k,l)=>`<button class="${ptab===k?'on':''}" onclick="ptab='${k}';openPanel()">${l}</button>`;
+ let h=`<h3>Panel de Boske</h3><p class="ds">Datos de ejemplo. Los cambios se ven en la página al cerrar.</p><div class="tabs">${t('ped','Pedidos')}${t('prod','Productos')}</div>`;
+ if(ptab==='ped')h+=`<div class="kpis"><div><b>3</b>pedidos</div><div><b>${bs(ORD.reduce((a,o)=>a+o[2],0))}</b>vendido</div><div><b>${P.filter(p=>p.on).length}</b>a la venta</div></div>`+ORD.map(o=>`<div class="ord"><div class="h"><span>${o[0]}</span><span class="st ${o[3]==='Entregado'?'ok':''}">${o[3]}</span></div>${o[1]}<br><small>${bs(o[2])} · ${o[4]}</small></div>`).join('');
+ else h+=P.map(p=>`<div class="pr-row"><div class="t">${pic(p)}</div><div><b>${p.n}</b><div class="ctl"><button class="${p.on?'on':''}" onclick="P.find(x=>x.id==='${p.id}').on=${!p.on};openPanel()">${p.on?'Disponible':'Agotado'}</button><button class="${promoId===p.id?'on':''}" onclick="promoId='${p.id}';openPanel()">${promoId===p.id?'★ En promo':'Poner en promo'}</button></div></div><input type="number" inputmode="numeric" value="${p.p}" aria-label="Precio de ${p.n}" onchange="P.find(x=>x.id==='${p.id}').p=Math.max(0,+this.value||0)"></div>`).join('')+'<button class="btn btn-ghost full" onclick="toast(\'En tu panel real aquí subes fotos y productos nuevos\')">+ Agregar producto</button>';
+ h+='<button class="btn btn-main full" onclick="closeAll()">Ver la página</button>';open(h)}
+const _close=closeAll;closeAll=function(){_close();grid();promo();try{save()}catch(e){}};
 function wa(t){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 save();
 </script>
