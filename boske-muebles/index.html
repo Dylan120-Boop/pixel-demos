@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boske Muebles · Camas Montessori en Santa Cruz</title>
+<meta name="claude:search" content="Página web demo de una tienda de camas Montessori tipo casita y muebles infantiles en madera. Se elige modelo, medida y color en un catálogo, se arma un carrito y el pedido se envía por WhatsApp. Diseño cálido en crema, verde salvia y madera, con una promoción destacada.">
 <meta name="description" content="Camas Montessori tipo casita y muebles infantiles hechos en madera. Elige modelo, medida y color, y haz tu pedido en línea.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -147,10 +148,10 @@ input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px
 
 <section class="cta" id="reservar">
   <div class="eyebrow" style="color:var(--wood)">¿Dudas?</div><h2>Te ayudamos a elegir la cama ideal</h2><p>Cuéntanos la edad de tu peque y el espacio que tienes.</p>
-  <a class="btn btn-wa" href="#" onclick="wa('Hola Boske, quiero información sobre las camas Montessori');return false"><svg class="wa-ic"><use href="#wa"/></svg>Escribir por WhatsApp</a>
+  <a class="btn btn-wa" href="https://wa.me/59176113430?text=Hola%20Boske%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20camas%20Montessori" target="_blank" rel="noopener"><svg class="wa-ic"><use href="#wa"/></svg>Escribir por WhatsApp</a>
 </section>
 <footer>© Boske Muebles · Página demo creada por Pixel Studio Bolivia</footer>
-<a class="float-wa" href="#" onclick="wa('Hola Boske, quiero información sobre las camas Montessori');return false" aria-label="WhatsApp"><svg style="width:30px;height:30px;color:#fff"><use href="#wa"/></svg></a>
+<a class="float-wa" href="https://wa.me/59176113430?text=Hola%20Boske%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20camas%20Montessori" target="_blank" rel="noopener" aria-label="WhatsApp"><svg style="width:30px;height:30px;color:#fff"><use href="#wa"/></svg></a>
 
 <div class="ov" id="ov" onclick="closeAll()"></div>
 <div class="sheet" id="sheet"></div>
@@ -251,7 +252,7 @@ function send(){const v=id=>document.getElementById(id).value.trim();if(!v('fn')
  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `• ${i.q}x ${p.n} (${i.sz}, ${COL[i.c][0]}) — ${bs(p.p*i.q)}`});
  const msg=`Hola Boske 👋 quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(total())}\n\nNombre: ${v('fn')}\nZona: ${v('fz')||'-'}\n${v('fe')} · ${v('fp')}${v('fo')?'\nComentarios: '+v('fo'):''}`;
  wa(msg)}
-function wa(t){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')}
+function wa(t){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 save();
 </script>
 </body></html>
