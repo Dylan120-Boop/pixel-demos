@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Tricolor Specialty Coffee</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0e0f0d;--green:#2f5249;--cream:#f2ecdc;--gold:#c9a050;--line:#e2dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#f6f3ea;color:#1d1a14;min-height:100vh}
+.demo{background:var(--gold);color:#1a1408;font-size:11px;font-weight:600;text-align:center;padding:6px}
+header{background:var(--noir);color:var(--cream);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:20px;letter-spacing:.06em}
+header small{display:block;font-size:9px;letter-spacing:.3em;color:var(--gold)}
+.btn{border:0;border-radius:6px;padding:11px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.b-gold{background:var(--gold);color:#17130a}.b-ghost{background:transparent;border:1px solid #c8c0aa;color:inherit}.b-red{background:none;color:#a42a2a;padding:6px}
+header .btn{padding:9px 12px;font-size:12px}
+main{max-width:860px;margin:0 auto;padding:22px 16px 120px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;padding:12px;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.sw{width:34px;height:34px;border-radius:7px;flex:none}
+.card-h b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:19px;flex:1}
+.card-h span{font-size:12px;color:#7a7262}
+.body{display:none;padding:4px 16px 18px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6a28;margin:12px 0 5px}
+input,textarea{width:100%;padding:10px;border:1px solid #d8d1bd;border-radius:6px;font:inherit;font-size:14px;background:#fdfcf8}
+textarea{min-height:60px;resize:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.chk input{width:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center}
+.bar .btn{flex:1;max-width:260px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--noir);color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.login{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 22px;text-align:center}
+.login h1{font-family:'Bodoni Moda',serif;font-weight:500;font-size:26px;margin-bottom:6px}
+.login p{font-size:13px;color:#7a7262;margin-bottom:16px}
+.login .btn{width:100%;margin-top:12px}
+.hint{font-size:12px;color:#7a7262;background:#fbf6e7;border:1px dashed var(--gold);padding:10px 12px;border-radius:8px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="demo">Demo del panel de administración · Pixel Studio Bolivia · los cambios se guardan solo en este navegador</div>
+
+<div id="login" class="login">
+  <h1>Tricolor · Panel</h1>
+  <p>Acceso privado para el equipo de Tricolor.</p>
+  <input id="pw" type="password" placeholder="Contraseña (demo: tricolor)" onkeydown="if(event.key==='Enter')entrar()">
+  <button class="btn b-gold" onclick="entrar()">Entrar</button>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <div><b>TRICOLOR</b><small>PANEL DE ADMINISTRACIÓN</small></div>
+    <a class="btn b-gold" href="index.html#cafes" target="_blank" style="text-decoration:none">Ver página</a>
+  </header>
+  <main>
+    <div class="hint">Probá cambiar el nombre o las notas de un café, agregar uno nuevo o cambiar una fecha. Tocá <b>Guardar cambios</b> y abrí la página: se actualiza sola.</div>
+    <div class="tabs"><button class="on" data-t="cafes">Cafés</button><button data-t="eventos">Eventos</button><button data-t="datos">Contacto</button></div>
+    <div id="view"></div>
+  </main>
+  <div class="bar">
+    <button class="btn b-ghost" onclick="restaurar()">Restaurar original</button>
+    <button class="btn b-gold" onclick="guardar()">Guardar cambios</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="cafes.js"></script>
+<script>
+var D=tricolorData(), tab='cafes';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function entrar(){
+  if(document.getElementById('pw').value.trim().toLowerCase()!=='tricolor'){toast('Contraseña incorrecta (en la demo es: tricolor)');return}
+  sessionStorage.setItem('tri-ok','1');abrir();
+}
+function abrir(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';render()}
+if(sessionStorage.getItem('tri-ok'))abrir();
+
+function f(path,label,val,area){
+  return '<div><label>'+label+'</label>'+(area?'<textarea data-p="'+path+'">'+esc(val)+'</textarea>':'<input data-p="'+path+'" value="'+esc(val)+'">')+'</div>';
+}
+function render(){
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab)});
+  var v=document.getElementById('view'),h='';
+  if(tab==='cafes'){
+    D.cafes.forEach(function(c,i){
+      var p='cafes.'+i+'.';
+      h+='<div class="card" id="c'+i+'"><div class="card-h" onclick="this.parentNode.classList.toggle(\'open\')"><div class="sw" style="background:'+c.color+'"></div><b>'+esc(c.nombre)+'</b><span>'+(c.visible===false?'Oculto':'Visible')+' · editar ▾</span></div><div class="body">'+
+        '<div class="grid">'+f(p+'nombre','Nombre',c.nombre)+f(p+'precio','Precio (vacío = Consultar)',c.precio)+'</div>'+
+        '<div class="grid">'+f(p+'perfil_es','Perfil (ES)',c.perfil_es)+f(p+'perfil_en','Perfil (EN)',c.perfil_en)+'</div>'+
+        '<div class="grid">'+f(p+'origen','Origen',c.origen)+f(p+'altura','Altura',c.altura)+'</div>'+
+        '<div class="grid">'+f(p+'proceso_es','Proceso',c.proceso_es)+f(p+'tueste_es','Tueste',c.tueste_es)+'</div>'+
+        f(p+'aroma_es','Aroma',c.aroma_es,1)+f(p+'sabor_es','Sabor',c.sabor_es,1)+
+        '<div class="grid">'+f(p+'acidez_es','Acidez',c.acidez_es)+f(p+'cuerpo_es','Cuerpo',c.cuerpo_es)+'</div>'+
+        f(p+'final_es','Retrogusto',c.final_es)+
+        '<div class="grid"><div><label>Color de la bolsa</label><input type="color" data-p="'+p+'color" value="'+esc(c.color)+'" style="height:42px;padding:3px"></div><div></div></div>'+
+        '<div class="row"><label class="chk" style="margin:0"><input type="checkbox" data-p="'+p+'visible" '+(c.visible!==false?'checked':'')+'> Mostrar en la página</label>'+
+        '<button class="btn b-red" onclick="borrar('+i+')">Eliminar</button></div></div></div>';
+    });
+    h+='<button class="btn b-ghost" style="width:100%;padding:14px" onclick="nuevo()">+ Agregar café</button>';
+  }else if(tab==='eventos'){
+    D.eventos.forEach(function(e,i){
+      var p='eventos.'+i+'.';
+      h+='<div class="card open"><div class="card-h"><div class="sw" style="background:'+e.color+'"></div><b>'+esc(e.fecha)+'</b><span>'+esc(e.titulo_es)+'</span></div><div class="body">'+
+        '<div class="grid">'+f(p+'fecha','Fecha',e.fecha)+f(p+'titulo_es','Título',e.titulo_es)+'</div>'+f(p+'texto_es','Descripción',e.texto_es)+'</div></div>';
+    });
+  }else{
+    h+='<div class="card open"><div class="body" style="display:block">'+f('whatsapp','WhatsApp (con 591)',D.whatsapp)+f('instagram','Instagram',D.instagram)+'</div></div>';
+  }
+  v.innerHTML=h;
+}
+function leer(){
+  document.querySelectorAll('[data-p]').forEach(function(el){
+    var k=el.dataset.p.split('.'),o=D;
+    for(var i=0;i<k.length-1;i++)o=o[k[i]];
+    var last=k[k.length-1];
+    o[last]=el.type==='checkbox'?el.checked:el.value;
+    if(last==='nombre'&&o.id&&o.id.indexOf('nuevo')===0)o.id='nuevo-'+el.value.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  });
+}
+function guardar(){leer();localStorage.setItem('tricolor-data',JSON.stringify(D));render();toast('Cambios guardados ✓ — abrí la página para verlos')}
+function nuevo(){leer();D.cafes.push({id:'nuevo-'+Date.now(),color:'#5a3b2a',ink:'#f2ecdc',accent:'#e2c27f',nombre:'Nuevo café',perfil_es:'',perfil_en:'',origen:'Bolivia',altura:'',proceso_es:'',tueste_es:'',aroma_es:'',sabor_es:'',acidez_es:'',cuerpo_es:'',final_es:'',precio:'',visible:true});render();document.getElementById('c'+(D.cafes.length-1)).classList.add('open')}
+function borrar(i){if(confirm('¿Eliminar '+D.cafes[i].nombre+'?')){leer();D.cafes.splice(i,1);render()}}
+function restaurar(){if(confirm('¿Volver a los datos originales de la demo?')){localStorage.removeItem('tricolor-data');D=tricolorData();render();toast('Datos originales restaurados')}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){leer();tab=b.dataset.t;render()}});
+</script>
+</body>
+</html>
