@@ -209,7 +209,7 @@ footer a{color:#fffaf2}
   <div class="reveal in">
    <h1>La Bocana</h1>
    <div class="sub">Cafetería &amp; repostería</div>
-   <p>Tortas enteras y por porción, postres, desayunos y un buen café. Elegí lo que se te antoje y hacé tu pedido por WhatsApp con un toque.</p>
+   <p>Tortas enteras y por porción, postres, desayunos y un buen café. Elegí lo que se te antoje y hacé tu pedido por WhatsApp con un toque: recibimos pedidos las 24 horas.</p>
    <div class="cta"><a class="btn" href="#menu">Ver el menú</a><a class="btn ghost" href="#arma">Encarga tu torta</a></div>
   </div>
   <div class="stage" aria-roledescription="carrusel" aria-label="Tortas destacadas">
@@ -242,7 +242,7 @@ footer a{color:#fffaf2}
 <section class="band" id="arma">
  <div class="wrap">
   <div class="head reveal"><span class="script">para tu celebración</span><h2>Encarga tu torta</h2><svg class="flourish"><use href="#flour"/></svg>
-   <p>Tortas enteras para 20 personas. Elegí el sabor y el día, te mostramos el precio y enviás el pedido por WhatsApp.</p></div>
+   <p>Tortas y postres enteros, con un día de anticipación. Elegí el sabor y el día, te mostramos el precio y enviás el pedido por WhatsApp a cualquier hora.</p></div>
   <div class="builder">
    <form id="bf">
     <label class="f">Sabor<select id="fprod"></select></label>
@@ -258,7 +258,7 @@ footer a{color:#fffaf2}
     <ul id="sum"></ul>
     <div class="total"><span>Total</span><b id="tot"></b></div>
     <a class="btn wa" id="send" target="_blank" rel="noopener"><svg width="20" height="20" fill="currentColor"><use href="#wai"/></svg>Enviar por WhatsApp</a>
-    <small>La Bocana confirma la disponibilidad para la fecha que elijas.</small>
+    <small>Pedidos con un día de anticipación. La Bocana te confirma por WhatsApp.</small>
    </aside>
   </div>
  </div>
@@ -306,10 +306,10 @@ footer a{color:#fffaf2}
 {
 /* ===== DATOS DEL NEGOCIO: cambiá solo esto ===== */
 const NEGOCIO={
- whatsapp:"59172266138",            // POR CONFIRMAR: ¿es el número de pedidos?
+ whatsapp:"59172266138",            // confirmado por la clienta
  direccion:"Dirección por confirmar",
  maps:"",                           // pegar link de Google Maps
- horario:[["Lunes a sábado","Por confirmar"],["Domingo","Por confirmar"]],
+ horario:[["Atención en el local","8:00 a 20:00"],["Pedidos por WhatsApp","Las 24 horas"]],
  tiktok:"",facebook:""};
 
 const TORTA=(p,e)=>[{l:"Porción",p},{l:"Entera · 20 personas",p:e}];
@@ -320,35 +320,40 @@ const P=[
  {n:"Torta Budín Brasilero",c:"Tortas",img:"budin-brasilero",d:"Crema suave, budín brasilero y coco tostado.",o:TORTA(35,300)},
  {n:"Tarta de Chocolate",c:"Tortas",img:"tarta-chocolate",d:"Base de chocolate, crema y cacao espolvoreado.",o:TORTA(30,280)},
  {n:"Torta de Durazno con Pay de Limón",c:"Tortas",img:"durazno",d:"Fresca y suave, ideal para el calor.",o:TORTA(30,280)},
- {n:"Cheesecake de Frutos Rojos",c:"Postres",img:"cheesecake-frutos-rojos",d:"Cremoso, sobre base crocante y cubierto de frutos rojos.",o:[{l:"Porción",p:25}]},
- {n:"Cheesecake de Maracuyá",c:"Postres",img:"cheesecake-maracuya",d:"Uno de los preferidos de la casa.",o:[{l:"Porción",p:20}],b:"De la casa"},
- {n:"Pay de Limón",c:"Postres",img:"pay-limon",d:"Base de galleta, crema de limón y merengue.",o:[{l:"Porción",p:20}],b:"De la casa"},
+ {n:"Cheesecake de Frutos Rojos",c:"Postres",img:"cheesecake-frutos-rojos",d:"Cremoso, sobre base crocante y cubierto de frutos rojos.",o:[{l:"Porción",p:25},{l:"Entero",p:250}]},
+ {n:"Cheesecake de Maracuyá",c:"Postres",img:"cheesecake-maracuya",d:"Uno de los preferidos de la casa.",o:[{l:"Porción",p:25},{l:"Entero",p:250}],b:"De la casa"},
+ {n:"Pay de Limón",c:"Postres",img:"pay-limon",d:"Base de galleta, crema de limón y merengue.",o:[{l:"Porción",p:20},{l:"Entero",p:200}],b:"De la casa"},
  {n:"Cuchareable de Frutos Rojos",c:"Postres",img:"cuchareable",d:"Crema suave con salsa de frutos rojos.",o:[{l:"Unidad",p:20}]},
- {n:"Flan Napolitano",c:"Postres",img:"flan",d:"Clásico, con su caramelo dorado.",o:[{l:"Porción",p:null},{l:"Entero",p:200}]},
- {n:"Desayuno Hércules",c:"Desayunos",img:"hercules",d:"Waffles con huevo revuelto, tocino, palta, miel de maple, mermelada y mantequilla.",o:[{l:"Plato",p:null}]},
- {n:"Desayuno Faraón",c:"Desayunos",img:"faraon",d:"Shakshuka: huevos en salsa especiada de tomate, pesto y quesos, con pan artesanal.",o:[{l:"Plato",p:null}]},
- {n:"Panqueques “Bocana”",c:"Desayunos",d:"La receta de la casa.",o:[{l:"Plato",p:null}]},
- {n:"Croissant de Jamón y Queso",c:"Salados",img:"croissant-jyq",d:"Croissant dorado, relleno de jamón y queso.",o:[{l:"Unidad",p:null}]},
- {n:"Croissant de Carne",c:"Salados",d:"Con carne, queso, tomate y lechuga.",o:[{l:"Unidad",p:null}]},
- {n:"Empanada de Pollo",c:"Salados",d:"Recién horneada.",o:[{l:"Unidad",p:null}]},
- {n:"Sonso de Yuca",c:"Salados",d:"Tradicional, con queso.",o:[{l:"Unidad",p:null}]},
- {n:"Huminta al Horno",c:"Salados",d:"De choclo, al horno.",o:[{l:"Unidad",p:null}]},
- {n:"Huminta a la Olla",c:"Salados",d:"De choclo, en chala.",o:[{l:"Unidad",p:null}]},
- {n:"Croissant de Frutilla y Dulce de Leche",c:"Dulces",img:"croissant-dulce",d:"Relleno de frutilla, crema y dulce de leche.",o:[{l:"Unidad",p:null}]},
- {n:"Donas Rellenas",c:"Dulces",img:"donas",d:"Con crema pastelera y baño de chocolate.",o:[{l:"Unidad",p:null}]},
- {n:"Pavlova Tradicional",c:"Dulces",d:"Merengue crocante por fuera y suave por dentro.",o:[{l:"Unidad",p:null}]},
- {n:"Pavlova con Frutos Rojos",c:"Dulces",d:"Merengue, crema y frutos rojos.",o:[{l:"Unidad",p:null}]}];
+ {n:"Flan Napolitano",c:"Postres",img:"flan",d:"Clásico, con su caramelo dorado.",o:[{l:"Porción",p:20},{l:"Entero",p:180}]},
+ {n:"Desayuno Hércules",c:"Desayunos",img:"hercules",d:"Waffles con huevo revuelto, tocino, palta, miel de maple, mermelada y mantequilla.",o:[{l:"Plato",p:50}]},
+ {n:"Desayuno Faraón",c:"Desayunos",img:"faraon",d:"Shakshuka: huevos en salsa especiada de tomate, pesto y quesos, con pan artesanal.",o:[{l:"Plato",p:30}]},
+ {n:"Panqueques “Bocana”",c:"Desayunos",d:"La receta de la casa.",o:[{l:"Plato",p:25}]},
+ {n:"Croissant de Jamón y Queso",c:"Salados",img:"croissant-jyq",d:"Croissant dorado, relleno de jamón y queso.",o:[{l:"Unidad",p:25}]},
+ {n:"Croissant de Carne",c:"Salados",d:"Con carne, queso, tomate y lechuga.",o:[{l:"Unidad",p:30}]},
+ {n:"Croissant de Pollo",c:"Salados",d:"Croissant relleno de pollo.",o:[{l:"Unidad",p:35}]},
+ {n:"Croissant de Charque",c:"Salados",d:"Croissant relleno de charque.",o:[{l:"Unidad",p:35}]},
+ {n:"Empanada de Hojaldre",c:"Salados",d:"De masa de hojaldre, recién horneada.",o:[{l:"Unidad",p:15}]},
+ {n:"Media Luna de Jamón y Queso",c:"Salados",d:"Media luna rellena de jamón y queso.",o:[{l:"Unidad",p:15}]},
+ {n:"Empanada de Pollo",c:"Salados",d:"Recién horneada.",o:[{l:"Unidad",p:12}]},
+ {n:"Sonso de Yuca",c:"Salados",d:"Tradicional, con queso.",o:[{l:"Unidad",p:10}]},
+ {n:"Huminta al Horno",c:"Salados",d:"De choclo, al horno.",o:[{l:"Unidad",p:13}]},
+ {n:"Huminta a la Olla",c:"Salados",d:"De choclo, en chala.",o:[{l:"Unidad",p:13}]},
+ {n:"Croissant de Frutilla y Dulce de Leche",c:"Dulces",img:"croissant-dulce",d:"Relleno de frutilla, crema y dulce de leche.",o:[{l:"Unidad",p:30}]},
+ {n:"Media Luna con Crema Pastelera",c:"Dulces",d:"Media luna rellena de crema pastelera.",o:[{l:"Unidad",p:15}]},
+ {n:"Donas Rellenas",c:"Dulces",img:"donas",d:"Con crema pastelera y baño de chocolate.",o:[{l:"Unidad",p:10}]},
+ {n:"Pavlova Tradicional",c:"Dulces",d:"Merengue crocante por fuera y suave por dentro.",o:[{l:"Unidad",p:25}]},
+ {n:"Pavlova con Frutos Rojos",c:"Dulces",d:"Merengue, crema y frutos rojos.",o:[{l:"Unidad",p:25}]}];
 const BEB=[
  {t:"Calientes",i:[["Americano",15],["Capuchino",22],["Latte",22],["Mocachino",25],["Chocolate caliente",15],["Capuchino caramelo",27],["Capuchino avellana",27]]},
  {t:"Frías",i:[["Latte frío",25],["Vainilla latte",27],["Frappuccino",25],["Caramelo latte",30],["Matcha en las rocas",28],["Cinnamon roll ice latte",30],["Latte de dulce de leche",30]]},
  {t:"Jugos naturales",jugos:["Frutilla","Maracuyá","Guayaba","Mango","Achachairú"]},
- {t:"Otras bebidas",i:[["Santa Piña Colada",20],["Frutilla Estrella",30],["Coca-Cola",null],["Agua",null],["Agua con gas",null]]}];
-const WHEEL=[["matilda","Torta Matilda","Porción Bs. 35 · Entera Bs. 300"],["cheesecake-frutos-rojos-2","Cheesecake de Frutos Rojos","Porción Bs. 25"],
- ["bariloche","Torta Bariloche","Porción Bs. 35 · Entera Bs. 300"],["pay-limon","Pay de Limón","Porción Bs. 20"],
- ["brigadeiro","Torta de Brigadeiro","Porción Bs. 35 · Entera Bs. 300"],["croissant-dulce","Croissant de Frutilla","en vitrina"],
- ["budin-brasilero","Torta Budín Brasilero","Porción Bs. 35 · Entera Bs. 300"],["flan","Flan Napolitano","Entero Bs. 200"],["donas","Donas Rellenas","en vitrina"]];
-const NOTES={Tortas:"Todas las tortas se venden por porción o enteras para 20 personas. Para tortas enteras, pedí con anticipación.",
- Postres:"Postres de vitrina, por porción.",Desayunos:"Precios a consultar por WhatsApp.",Salados:"Precios a consultar por WhatsApp.",Dulces:"Precios a consultar por WhatsApp."};
+ {t:"Otras bebidas",i:[["Santa Piña Colada",20],["Frutilla Estrella",30],["Coca-Cola pequeña",5],["Agua sin gas",8]]}];
+const WHEEL=[["matilda","Torta Matilda","Porción Bs. 35 · Entera Bs. 300"],["cheesecake-frutos-rojos-2","Cheesecake de Frutos Rojos","Porción Bs. 25 · Entero Bs. 250"],
+ ["bariloche","Torta Bariloche","Porción Bs. 35 · Entera Bs. 300"],["pay-limon","Pay de Limón","Porción Bs. 20 · Entero Bs. 200"],
+ ["brigadeiro","Torta de Brigadeiro","Porción Bs. 35 · Entera Bs. 300"],["croissant-dulce","Croissant de Frutilla","Bs. 30"],
+ ["budin-brasilero","Torta Budín Brasilero","Porción Bs. 35 · Entera Bs. 300"],["flan","Flan Napolitano","Porción Bs. 20 · Entero Bs. 180"],["donas","Donas Rellenas","Bs. 10"]];
+const NOTES={Tortas:"Todas las tortas se venden por porción o enteras para 20 personas. Las tortas enteras se piden con un día de anticipación.",
+ Postres:"Por porción o enteros. Los postres enteros se piden con un día de anticipación.",Desayunos:"Recibimos pedidos por WhatsApp las 24 horas.",Salados:"Recibimos pedidos por WhatsApp las 24 horas.",Dulces:"Recibimos pedidos por WhatsApp las 24 horas."};
 /* ============================================== */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -462,19 +467,19 @@ $("ctog").onclick=e=>{const o=$("cart").classList.toggle("open");e.target.setAtt
 let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1400)}
 
 /* ---- encarga tu torta ---- */
-const ORD=P.map((x,i)=>[x,i]).filter(([x])=>x.c==="Tortas");
-$("fprod").innerHTML=ORD.map(([x,i])=>`<option value="${i}">${esc(x.n)} · ${bs(x.o[1].p)}</option>`).join("");
+const ORD=P.map((x,i)=>[x,i]).filter(([x])=>x.o[1]&&x.o[1].p!=null);
+$("fprod").innerHTML=["Tortas","Postres"].map(c=>`<optgroup label="${c}">${ORD.filter(([x])=>x.c===c).map(([x,i])=>`<option value="${i}">${esc(x.n)} · ${bs(x.o[1].p)}</option>`).join("")}</optgroup>`).join("");
 $("focc").innerHTML=["Cumpleaños","Día de la Madre","Aniversario","Graduación","Reunión","Otra"].map((o,j)=>`<label><input type="radio" name="occ" value="${o}"${j?"":" checked"}><span>${o}</span></label>`).join("");
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const d2=new Date();d2.setDate(d2.getDate()+2);$("fdate").value=ymd(d2);$("fdate").min=ymd(new Date());
+const d2=new Date();d2.setDate(d2.getDate()+1);$("fdate").value=ymd(d2);$("fdate").min=ymd(d2);
 function renderSum(){
  const x=P[+$("fprod").value],occ=document.querySelector("input[name=occ]:checked").value;
  const [y,mo,da]=($("fdate").value||"").split("-"),date=da?`${da}/${mo}/${y}`:"Por definir";
- const rows=[["Torta",x.n],["Tamaño","Entera · 20 personas"],["Ocasión",occ],["Mensaje",$("fmsg").value.trim()||"Sin mensaje"],["Entrega",date]];
+ const rows=[["Producto",x.n],["Tamaño",x.o[1].l],["Ocasión",occ],["Mensaje",$("fmsg").value.trim()||"Sin mensaje"],["Entrega",date]];
  const nm=$("fname").value.trim();
  $("sum").innerHTML=rows.map(([a,b])=>`<li><span>${a}</span><b>${esc(b)}</b></li>`).join("");
  $("tot").textContent=bs(x.o[1].p);
- $("send").href=wa(HI+(nm?`Soy ${nm}. `:"")+`Quiero encargar una torta:\n`+rows.map(([a,b])=>`• ${a}: ${b}`).join("\n")+`\n• Total: ${bs(x.o[1].p)}\n¿Me confirman disponibilidad? Gracias.`)}
+ $("send").href=wa(HI+(nm?`Soy ${nm}. `:"")+`Quiero hacer un encargo:\n`+rows.map(([a,b])=>`• ${a}: ${b}`).join("\n")+`\n• Total: ${bs(x.o[1].p)}\n¿Me confirman disponibilidad? Gracias.`)}
 $("bf").addEventListener("input",renderSum);$("bf").addEventListener("change",renderSum);$("bf").addEventListener("submit",e=>e.preventDefault());
 
 /* ---- datos ---- */
