@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARICO · Streetwear en Sucre</title>
+<meta name="claude:search" content="Demo de tienda online para una marca de ropa streetwear: catálogo de poleras, abrigos, hoodies y jeans con filtros, ficha con tallas, carrito que arma el pedido por WhatsApp y un panel del dueño para cambiar precios, marcar agotados y subir prendas. Diseño oscuro en negro, blanco y morado, pensado para celular. Similar a un e-commerce o catálogo de moda.">
 <meta name="description" content="ARICO Style: streetwear y prendas Bershka originales en Sucre, Bolivia. Elegí tu talla y pedí por WhatsApp.">
 <style>
   :root{
@@ -333,7 +334,7 @@
       <div class="lab">Entrega</div>
       <div class="opt" id="dl"><button class="on" data-v="Recojo en tienda">Recojo en tienda</button><button data-v="Envío a domicilio">Envío</button></div>
       <input class="c-in" id="cnm" placeholder="Tu nombre">
-      <button class="btn btn-wa" style="width:100%" id="send">Enviar pedido por WhatsApp</button>
+      <a class="btn btn-wa" style="width:100%" id="send" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
     </div>
   </div>
 </div>
@@ -407,16 +408,16 @@ function drawCart(){
   $('cf').style.display='block';
   let tot=0;
   $('cl').innerHTML = cart.map((c,ix)=>{const it=items.find(i=>i.id===c.id); tot+=it.p*c.q; return `<div class="c-it"><img src="${it.img}" alt=""><div><b style="font-size:14px">${esc(it.n)}</b><small>Talla ${c.s} · ${bs(it.p)}</small></div><div class="qty"><button onclick="cq(${ix},-1)">−</button>${c.q}<button onclick="cq(${ix},1)">+</button></div></div>`}).join('');
-  $('ct').textContent=bs(tot);
+  $('ct').textContent=bs(tot); updSend();
 }
 function cq(ix,d){cart[ix].q+=d; if(cart[ix].q<1) cart.splice(ix,1); drawCart()}
-document.querySelectorAll('#dl button').forEach(b=>b.onclick=()=>{deliv=b.dataset.v;document.querySelectorAll('#dl button').forEach(x=>x.classList.toggle('on',x===b))});
-$('send').onclick=()=>{
+document.querySelectorAll('#dl button').forEach(b=>b.onclick=()=>{deliv=b.dataset.v;document.querySelectorAll('#dl button').forEach(x=>x.classList.toggle('on',x===b));updSend()});
+function updSend(){
   let tot=0; const lines=cart.map(c=>{const it=items.find(i=>i.id===c.id); tot+=it.p*c.q; return `• ${c.q} x ${it.n} — talla ${c.s} — ${bs(it.p*c.q)}`});
   const nm=$('cnm').value.trim();
-  const t=`Hola ARICO 👋 Quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(tot)}\nEntrega: ${deliv}${nm?'\nNombre: '+nm:''}\n\n¿Me confirman disponibilidad?`;
-  window.open(wa(t),'_blank');
-};
+  $('send').href=wa(`Hola ARICO 👋 Quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(tot)}\nEntrega: ${deliv}${nm?'\nNombre: '+nm:''}\n\n¿Me confirman disponibilidad?`);
+}
+$('cnm').addEventListener('input',updSend);
 function openCart(){drawCart();show('cart')}
 function show(id){closeAll(true);$('ov').classList.add('on');$(id).classList.add('on')}
 function closeAll(keep){['pm','cart'].forEach(i=>$(i).classList.remove('on')); if(!keep)$('ov').classList.remove('on')}
@@ -434,5 +435,6 @@ $('waMain').href = wa('Hola ARICO 👋 Vi su página y quiero consultar por una 
 $('fab').href = wa('Hola ARICO 👋 Vi su página y quiero consultar por una prenda.');
 render(); drawCart();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cnm,#fN,#fP,#fC').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
