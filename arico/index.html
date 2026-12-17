@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARICO · Streetwear en Sucre</title>
+<meta name="description" content="ARICO Style: streetwear y prendas Bershka originales en Sucre, Bolivia. Elegí tu talla y pedí por WhatsApp.">
+<style>
+  :root{
+    --bg:#0b0b0b; --bg2:#141414; --card:#1a1a1a; --ink:#f4f1ec; --muted:#a9a39c;
+    --plum:#6e5363; --plum2:#8d6d80; --line:rgba(244,241,236,.12); --wa:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .disp{font-weight:900;font-style:italic;letter-spacing:-.03em;text-transform:uppercase}
+
+  .demo-bar{position:sticky;top:0;z-index:40;background:#fff;color:#000;font-size:12px;text-align:center;padding:7px 10px;font-weight:600}
+
+  nav{position:sticky;top:31px;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(11,11,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .lg{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#000;border:1px solid var(--line)}
+  .brand .lg img{transform:scale(1.12)}
+  .brand b{font-size:22px}
+  .cart-btn{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600}
+  .cart-btn .n{background:var(--ink);color:#000;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 6px}
+
+  .hero{position:relative;height:calc(100vh - 90px);min-height:600px;overflow:hidden}
+  .hero>img{position:absolute;inset:0;object-position:50% 30%;animation:zoom 14s ease-out forwards;transform:scale(1.08)}
+  @keyframes zoom{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.15) 0%,rgba(11,11,11,.25) 40%,rgba(11,11,11,.97) 88%)}
+  .hero-c{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 22px 44px;max-width:760px}
+  .pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.1);border:1px solid var(--line);padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px);margin-bottom:16px}
+  .pill i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 4px rgba(255,77,77,.25)}
+  .hero h1{font-size:64px;line-height:.9;margin-bottom:14px}
+  .hero h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .hero p{color:#ddd7cf;font-size:16px;max-width:460px;margin-bottom:22px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px}
+  .btn-w{background:var(--ink);color:#000}
+  .btn-o{border:1px solid rgba(255,255,255,.35)}
+  .btn-wa{background:var(--wa);color:#05230f}
+  .wa-ic{width:18px;height:18px}
+
+  .marquee{overflow:hidden;background:var(--plum);border-block:1px solid rgba(255,255,255,.15)}
+  .marquee div{display:flex;gap:34px;white-space:nowrap;padding:12px 0;animation:mq 22s linear infinite;width:max-content}
+  .marquee span{font-weight:900;font-style:italic;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  section{padding:64px 18px;scroll-margin-top:84px}
+  .wrap{max-width:1100px;margin:0 auto}
+  .sec-h{margin-bottom:24px}
+  .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--plum2);font-weight:700;margin-bottom:8px}
+  .sec-h h2{font-size:38px;line-height:.95}
+  .sec-h p{color:var(--muted);margin-top:10px;max-width:520px}
+
+  /* Nuevo ingreso */
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding-bottom:6px;margin:0 -18px;padding-inline:18px}
+  .rail::-webkit-scrollbar{display:none}
+  .drop{text-align:left;flex:0 0 72%;max-width:320px;scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
+  .drop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85))}
+  .drop .t{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+  .drop .t b{display:block;font-size:17px}
+  .drop .t span{color:#e9e3db;font-size:14px}
+  .tag{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--ink);color:#000}
+  .tag.low{background:#ffb020}
+  .tag.out{background:#3a3a3a;color:#bbb}
+
+  /* Catálogo */
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 18px;padding:0 18px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+  .chip.on{background:var(--ink);color:#000;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:left}
+  .card .ph{position:relative;aspect-ratio:3/4;overflow:hidden}
+  .card .ph img{transition:transform .5s}
+  .card:hover .ph img{transform:scale(1.04)}
+  .card.sold .ph img{filter:grayscale(1) brightness(.6)}
+  .card .in{padding:11px 12px 13px}
+  .card .nm{font-size:14px;font-weight:600;line-height:1.25;min-height:35px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .card .pr{font-weight:800;font-size:16px}
+  .card .add{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#000;font-size:20px;font-weight:700;display:grid;place-items:center}
+  .card.sold .add{background:#333;color:#777}
+
+  /* Outfits */
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
+  .mosaic div{border-radius:16px;overflow:hidden}
+  .mosaic .big{grid-row:span 2}
+  .mosaic .wide{grid-column:span 2}
+
+  /* Comunidad */
+  .light{background:#efebe5;color:#111}
+  .light .eyebrow{color:var(--plum)}
+  .light .sec-h p{color:#555}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+  .stat{background:#fff;border-radius:16px;padding:18px 12px;text-align:center;border:1px solid #e2dcd3}
+  .stat b{display:block;font-size:22px;white-space:nowrap;font-weight:900;font-style:italic}
+  .stat span{font-size:12px;color:#666}
+  .tk{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#111;color:#fff;border-radius:18px;padding:16px 18px}
+  .tk .who{display:flex;gap:12px;align-items:center}
+  .tk .lg{width:48px;height:48px;border-radius:50%;overflow:hidden;background:#000;border:2px solid #29e0d0}
+  .tk .lg img{transform:scale(1.12)}
+  .tk small{display:block;color:#aaa}
+  .tk a{background:#fe2c55;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+
+  /* Cómo comprar */
+  .steps{display:grid;gap:12px;margin-bottom:26px}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .step .k{flex:0 0 38px;height:38px;border-radius:50%;background:var(--plum);display:grid;place-items:center;font-weight:900;font-style:italic}
+  .step b{display:block;margin-bottom:2px}
+  .step p{color:var(--muted);font-size:14px}
+  .cta-box{background:linear-gradient(135deg,var(--plum),#2a1f26);border-radius:22px;padding:26px 20px;text-align:center}
+  .cta-box h3{font-size:30px;margin-bottom:8px}
+  .cta-box p{color:#e8dfe4;margin-bottom:18px}
+
+  /* Panel */
+  .panel{border:1px solid var(--line);border-radius:22px;background:var(--bg2);overflow:hidden}
+  .p-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}
+  .p-top .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wa);margin-right:7px}
+  .p-kpi{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .p-kpi div{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+  .p-kpi div:last-child{border-right:0}
+  .p-kpi b{display:block;font-size:22px;font-weight:900}
+  .p-kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .p-list{max-height:420px;overflow-y:auto}
+  .p-it{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .p-it img{width:48px;height:60px;border-radius:8px}
+  .p-it .nm{font-size:13px;font-weight:600;line-height:1.2}
+  .p-it input{width:78px;margin-top:5px;background:#0d0d0d;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 8px;font:inherit;font-size:13px}
+  .tg{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .sw{width:44px;height:26px;border-radius:999px;background:#2b2b2b;position:relative;transition:.2s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#888;transition:.2s}
+  .sw.on{background:var(--wa)}
+  .sw.on::after{left:21px;background:#fff}
+  .p-add{padding:16px;display:grid;gap:10px}
+  .p-add h4{font-size:14px}
+  .p-add .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .p-add input,.p-add select{width:100%;background:#0d0d0d;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 12px;font:inherit;font-size:14px}
+  .p-add label.file{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed rgba(255,255,255,.3);border-radius:10px;padding:12px;font-size:14px;color:var(--muted);cursor:pointer}
+  .p-note{font-size:12px;color:var(--muted);padding:0 16px 16px}
+
+  footer{padding:40px 18px 110px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer .brand{justify-content:center;margin-bottom:12px;color:var(--ink)}
+
+  .fab{position:fixed;right:16px;bottom:16px;z-index:35;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4)}
+  .fab svg{width:30px;height:30px}
+
+  /* Modal producto + carrito */
+  .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s}
+  .ov.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg2);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+  .sheet.on{transform:none}
+  .sheet .grab{width:44px;height:5px;border-radius:9px;background:#444;margin:10px auto}
+  .m-img{aspect-ratio:4/5;max-height:52vh;overflow:hidden}
+  .m-b{padding:18px}
+  .m-b h3{font-size:22px;line-height:1.15}
+  .m-b .pr{font-size:24px;font-weight:900;margin:6px 0 14px}
+  .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .sizes{display:flex;gap:8px;margin-bottom:16px}
+  .sizes button{width:52px;height:44px;border-radius:12px;border:1px solid var(--line);font-weight:700}
+  .sizes button.on{background:var(--ink);color:#000}
+  .m-acts{display:grid;gap:10px}
+  .m-note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+  .c-it{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .c-it img{width:60px;height:74px;border-radius:10px}
+  .c-it small{color:var(--muted);display:block}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+  .c-tot{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:16px 0}
+  .opt{display:flex;gap:8px;margin-bottom:12px}
+  .opt button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:600}
+  .opt button.on{border-color:var(--ink);background:rgba(255,255,255,.08)}
+  .c-in{width:100%;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font:inherit;margin-bottom:12px}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+  .toast{position:fixed;left:50%;bottom:90px;z-index:70;transform:translate(-50%,20px);background:var(--ink);color:#000;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media(min-width:760px){
+    .hero h1{font-size:110px}
+    .grid{grid-template-columns:repeat(4,1fr);gap:16px}
+    .drop{flex-basis:260px}
+    .mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .sec-h h2{font-size:52px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo de propuesta para ARICO · hecha por Pixel Studio Bolivia</div>
+
+<nav>
+  <a href="#" class="brand"><div class="lg"><img src="img/logo.png" alt="Logo ARICO Style"></div><b class="disp">Arico</b></a>
+  <button class="cart-btn" onclick="openCart()" aria-label="Ver carrito">Carrito <span class="n" id="cn">0</span></button>
+</nav>
+
+<header class="hero">
+  <img src="img/p11.jpg" alt="Chaqueta bomber con capucha de piel en la tienda ARICO">
+  <div class="hero-c">
+    <div class="pill"><i></i>Nuevo ingreso · Abrigos</div>
+    <h1 class="disp">Arico<br><span>Style</span></h1>
+    <p>Exclusividad y streetwear en Sucre. Prendas Bershka originales con stock limitado: elegí tu talla y pedí directo por WhatsApp.</p>
+    <div class="btns">
+      <a href="#catalogo" class="btn btn-w">Ver catálogo</a>
+      <a href="#reservar" class="btn btn-o">Cómo comprar</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section id="espacios">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow">Recién llegado</div><h2 class="disp">Nuevo ingreso</h2><p>Lo último que entró a la tienda. Pocas unidades por talla.</p></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section id="catalogo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow">Catálogo</div><h2 class="disp">Toda la tienda</h2><p>Tocá una prenda para ver tallas y agregarla al carrito.</p></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="outfits">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow">Outfits</div><h2 class="disp">Armá tu fit</h2><p>Combinaciones listas para copiar, como en nuestros videos.</p></div>
+    <div class="mosaic">
+      <div class="big"><img src="img/p15.jpg" alt="Polo tejido argyle azul y naranja"></div>
+      <div><img src="img/p07.jpg" alt="Suéter tejido negro"></div>
+      <div><img src="img/p09.jpg" alt="Chaqueta cortavientos marrón"></div>
+      <div class="wide"><img src="img/p14.jpg" alt="Hoodie guindo junto a maniquí con chaqueta verde" style="object-position:50% 40%"></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="comunidad">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow">Comunidad</div><h2 class="disp">Nos siguen en TikTok</h2><p>Nuevos ingresos, outfits y entregas a clientes todas las semanas.</p></div>
+    <div class="stats">
+      <div class="stat"><b>7.140</b><span>seguidores</span></div>
+      <div class="stat"><b>34,8 mil</b><span>me gusta</span></div>
+      <div class="stat"><b>100%</b><span>originales</span></div>
+    </div>
+    <div class="tk">
+      <div class="who"><div class="lg"><img src="img/logo.png" alt=""></div><div><b>Arico</b><small>@arico_style</small></div></div>
+      <a href="https://www.tiktok.com/@arico_style" target="_blank" rel="noopener">Seguir</a>
+    </div>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow">Comprar es fácil</div><h2 class="disp">Pedí en 3 pasos</h2></div>
+    <div class="steps">
+      <div class="step"><div class="k">1</div><div><b>Elegí tu prenda y talla</b><p>Agregá todo lo que quieras al carrito.</p></div></div>
+      <div class="step"><div class="k">2</div><div><b>Enviá tu pedido por WhatsApp</b><p>Te llega a ARICO armado, con prendas, tallas y total.</p></div></div>
+      <div class="step"><div class="k">3</div><div><b>Pagá y recibí</b><p>Coordinamos el pago por QR y la entrega o el recojo en tienda.</p></div></div>
+    </div>
+    <div class="cta-box">
+      <h3 class="disp">¿Te gustó algo?</h3>
+      <p>Apartalo antes de que se agote. Escribinos y te confirmamos tu talla al toque.</p>
+      <a class="btn btn-wa" id="waMain" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Escribir a ARICO</a>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap two">
+    <div class="sec-h"><div class="eyebrow">Panel del dueño</div><h2 class="disp">Tu tienda, desde tu celular</h2><p>Probalo: cambiá un precio o marcá una prenda como agotada y mirá cómo se actualiza el catálogo arriba. También podés subir una prenda nueva con su foto.</p></div>
+    <div class="panel">
+      <div class="p-top"><span><span class="dot"></span>Panel ARICO</span><span style="color:var(--muted)">Demo</span></div>
+      <div class="p-kpi"><div><b id="kTot">0</b><span>Prendas</span></div><div><b id="kOn">0</b><span>Disponibles</span></div><div><b id="kOut">0</b><span>Agotadas</span></div></div>
+      <div class="p-list" id="plist"></div>
+      <form class="p-add" id="padd">
+        <h4>+ Subir prenda nueva</h4>
+        <input id="fN" placeholder="Nombre (ej. Hoodie negro oversize)" required>
+        <div class="r">
+          <input id="fP" type="number" min="1" placeholder="Precio Bs" required>
+          <select id="fC"></select>
+        </div>
+        <label class="file"><input id="fF" type="file" accept="image/*" hidden><span id="fL">📷 Elegir foto</span></label>
+        <button class="btn btn-w" type="submit">Publicar en la tienda</button>
+      </form>
+      <div class="p-note">En la versión final el panel tiene usuario y contraseña, y los cambios se guardan en la nube. En esta demo se guardan solo en tu navegador. <button id="reset" style="text-decoration:underline">Restaurar demo</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><div class="lg"><img src="img/logo.png" alt=""></div><b class="disp">Arico</b></div>
+  <p>Exclusividad | Streetwear · Sucre, Bolivia</p>
+  <p style="margin-top:4px">WhatsApp 633-55-341 · TikTok @arico_style</p>
+  <p style="margin-top:4px;font-size:12px">Precios referenciales de demostración.</p>
+  <p style="margin-top:18px">Página demo creada por Pixel Studio Bolivia</p>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#05230f"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+
+<div class="sheet" id="pm" role="dialog" aria-label="Producto">
+  <div class="grab"></div>
+  <div class="m-img"><img id="mImg" alt=""></div>
+  <div class="m-b">
+    <h3 id="mN"></h3>
+    <div class="pr" id="mP"></div>
+    <div class="lab">Talla</div>
+    <div class="sizes" id="mS"></div>
+    <div class="m-acts">
+      <button class="btn btn-w" id="mAdd">Agregar al carrito</button>
+      <a class="btn btn-wa" id="mAp" target="_blank" rel="noopener">Apartar por WhatsApp</a>
+    </div>
+    <div class="m-note">Stock limitado: confirmamos tu talla antes del pago.</div>
+  </div>
+</div>
+
+<div class="sheet" id="cart" role="dialog" aria-label="Carrito">
+  <div class="grab"></div>
+  <div class="m-b">
+    <h3 class="disp" style="font-size:28px;margin-bottom:6px">Tu pedido</h3>
+    <div id="cl"></div>
+    <div id="cf">
+      <div class="c-tot"><span>Total</span><span id="ct"></span></div>
+      <div class="lab">Entrega</div>
+      <div class="opt" id="dl"><button class="on" data-v="Recojo en tienda">Recojo en tienda</button><button data-v="Envío a domicilio">Envío</button></div>
+      <input class="c-in" id="cnm" placeholder="Tu nombre">
+      <button class="btn btn-wa" style="width:100%" id="send">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = '59163355341';
+const CATS = ['Poleras','Abrigos','Hoodies y suéteres','Pantalones','Camisas'];
+const BASE = [
+  {id:'p11',n:'Chaqueta bomber con capucha de piel',c:'Abrigos',p:990,img:'img/p11.jpg',tag:'Nuevo'},
+  {id:'p10',n:'Chaqueta puffer negra con capucha',c:'Abrigos',p:890,img:'img/p10.jpg',tag:'Nuevo'},
+  {id:'p03',n:'Chaqueta polar cuello camisero crema',c:'Abrigos',p:650,img:'img/p03.jpg',tag:'Nuevo'},
+  {id:'p09',n:'Cortavientos marrón Fastpass',c:'Abrigos',p:590,img:'img/p09.jpg',tag:'Últimas'},
+  {id:'p15',n:'Polo tejido argyle «Gold»',c:'Hoodies y suéteres',p:520,img:'img/p15.jpg',tag:'Nuevo'},
+  {id:'p07',n:'Suéter tejido negro gráfico',c:'Hoodies y suéteres',p:480,img:'img/p07.jpg'},
+  {id:'p02',n:'Suéter Midnight Standard crema',c:'Hoodies y suéteres',p:450,img:'img/p02.jpg',tag:'Últimas'},
+  {id:'p14',n:'Hoodie con cierre guindo',c:'Hoodies y suéteres',p:380,img:'img/p14.jpg'},
+  {id:'p05',n:'Hoodie con cierre gris',c:'Hoodies y suéteres',p:380,img:'img/p05.jpg'},
+  {id:'p04',n:'Jean baggy celeste lavado',c:'Pantalones',p:420,img:'img/p04.jpg'},
+  {id:'p06',n:'Camisa con cierre Yardfield beige',c:'Camisas',p:350,img:'img/p06.jpg'},
+  {id:'p12',n:'Polera oversize estampado estrellas',c:'Poleras',p:340,img:'img/p12.jpg'},
+  {id:'p08',n:'Polera Spider-Man gris lavado',c:'Poleras',p:320,img:'img/p08.jpg',tag:'Últimas'},
+  {id:'p01',n:'Polera Rooted blanca',c:'Poleras',p:300,img:'img/p01.jpg'}
+];
+const KEY='arico_demo_v1';
+let items = load();
+let cart = [];
+let cur = null, size = 'M', filt = 'Todo', deliv = 'Recojo en tienda';
+
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))return s}catch(e){}return BASE.map(x=>({...x,out:false}))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast('No se pudo guardar (foto muy pesada)')}}
+const bs = n => 'Bs ' + Number(n).toLocaleString('es-BO');
+const wa = t => 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const $ = id => document.getElementById(id);
+function tagHtml(it){ if(it.out) return '<span class="tag out">Agotado</span>'; if(it.tag) return '<span class="tag'+(it.tag==='Últimas'?' low':'')+'">'+it.tag+'</span>'; return '' }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function render(){
+  $('rail').innerHTML = items.filter(i=>i.tag==='Nuevo'&&!i.out).slice(0,6).map(i=>
+    `<button class="drop" onclick="openP('${i.id}')">${tagHtml(i)}<img src="${i.img}" alt="${esc(i.n)}" loading="lazy"><div class="t"><b>${esc(i.n)}</b><span>${bs(i.p)}</span></div></button>`).join('');
+  $('chips').innerHTML = ['Todo',...CATS].map(c=>`<button class="chip${c===filt?' on':''}" onclick="setF('${c}')">${c}</button>`).join('');
+  const list = items.filter(i=>filt==='Todo'||i.c===filt);
+  $('grid').innerHTML = list.map(i=>
+    `<button class="card${i.out?' sold':''}" onclick="openP('${i.id}')"><div class="ph">${tagHtml(i)}<img src="${i.img}" alt="${esc(i.n)}" loading="lazy"></div><div class="in"><div class="nm">${esc(i.n)}</div><div class="row"><span class="pr">${bs(i.p)}</span><span class="add">${i.out?'–':'+'}</span></div></div></button>`).join('') || '<p class="empty">No hay prendas en esta categoría.</p>';
+  $('plist').innerHTML = items.map(i=>
+    `<div class="p-it"><img src="${i.img}" alt=""><div><div class="nm">${esc(i.n)}</div><input type="number" value="${i.p}" min="1" onchange="setP('${i.id}',this.value)" aria-label="Precio"></div><div class="tg"><button class="sw${i.out?'':' on'}" onclick="tgl('${i.id}')" aria-label="Disponible"></button>${i.out?'Agotado':'Disponible'}</div></div>`).join('');
+  $('kTot').textContent=items.length; $('kOn').textContent=items.filter(i=>!i.out).length; $('kOut').textContent=items.filter(i=>i.out).length;
+  const m = ['Nuevo ingreso','Exclusividad','Streetwear','Bershka originales','Sucre · Bolivia','Pedidos por WhatsApp'];
+  $('mq').innerHTML = [...m,...m,...m,...m].map(t=>`<span>${t} ✦</span>`).join('');
+}
+function setF(c){filt=c;render()}
+function setP(id,v){const it=items.find(i=>i.id===id);if(it&&v>0){it.p=+v;save();render();toast('Precio actualizado')}}
+function tgl(id){const it=items.find(i=>i.id===id);it.out=!it.out;save();render();toast(it.out?'Marcada como agotada':'Disponible otra vez')}
+
+function openP(id){
+  cur = items.find(i=>i.id===id); if(!cur) return; size='M';
+  $('mImg').src=cur.img; $('mImg').alt=cur.n; $('mN').textContent=cur.n; $('mP').textContent=bs(cur.p);
+  drawSizes();
+  $('mAdd').disabled=cur.out; $('mAdd').textContent=cur.out?'Agotado':'Agregar al carrito'; $('mAdd').style.opacity=cur.out?.4:1;
+  updAp();
+  show('pm');
+}
+function drawSizes(){ $('mS').innerHTML=['S','M','L','XL'].map(s=>`<button class="${s===size?'on':''}" onclick="size='${s}';drawSizes();updAp()">${s}</button>`).join('') }
+function updAp(){ $('mAp').href = wa(cur.out ? `Hola ARICO 👋 Vi en su página la prenda "${cur.n}" pero figura agotada. ¿Les va a volver a entrar en talla ${size}?` : `Hola ARICO 👋 Quiero apartar: ${cur.n}, talla ${size} (${bs(cur.p)}). ¿Está disponible?`) }
+$('mAdd').onclick=()=>{ if(cur.out) return; const k=cur.id+'|'+size; const f=cart.find(c=>c.k===k); f?f.q++:cart.push({k,id:cur.id,s:size,q:1}); drawCart(); closeAll(); toast('Agregado al carrito ✓') };
+
+function drawCart(){
+  $('cn').textContent = cart.reduce((a,c)=>a+c.q,0);
+  if(!cart.length){ $('cl').innerHTML='<p class="empty">Tu carrito está vacío.<br>Elegí algo del catálogo 👕</p>'; $('cf').style.display='none'; return }
+  $('cf').style.display='block';
+  let tot=0;
+  $('cl').innerHTML = cart.map((c,ix)=>{const it=items.find(i=>i.id===c.id); tot+=it.p*c.q; return `<div class="c-it"><img src="${it.img}" alt=""><div><b style="font-size:14px">${esc(it.n)}</b><small>Talla ${c.s} · ${bs(it.p)}</small></div><div class="qty"><button onclick="cq(${ix},-1)">−</button>${c.q}<button onclick="cq(${ix},1)">+</button></div></div>`}).join('');
+  $('ct').textContent=bs(tot);
+}
+function cq(ix,d){cart[ix].q+=d; if(cart[ix].q<1) cart.splice(ix,1); drawCart()}
+document.querySelectorAll('#dl button').forEach(b=>b.onclick=()=>{deliv=b.dataset.v;document.querySelectorAll('#dl button').forEach(x=>x.classList.toggle('on',x===b))});
+$('send').onclick=()=>{
+  let tot=0; const lines=cart.map(c=>{const it=items.find(i=>i.id===c.id); tot+=it.p*c.q; return `• ${c.q} x ${it.n} — talla ${c.s} — ${bs(it.p*c.q)}`});
+  const nm=$('cnm').value.trim();
+  const t=`Hola ARICO 👋 Quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${bs(tot)}\nEntrega: ${deliv}${nm?'\nNombre: '+nm:''}\n\n¿Me confirman disponibilidad?`;
+  window.open(wa(t),'_blank');
+};
+function openCart(){drawCart();show('cart')}
+function show(id){closeAll(true);$('ov').classList.add('on');$(id).classList.add('on')}
+function closeAll(keep){['pm','cart'].forEach(i=>$(i).classList.remove('on')); if(!keep)$('ov').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+let tt; function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+
+// Panel: subir prenda
+$('fC').innerHTML = CATS.map(c=>`<option>${c}</option>`).join('');
+let newImg=null;
+$('fF').onchange=e=>{const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{const im=new Image(); im.onload=()=>{const cv=document.createElement('canvas'); const w=600, h=Math.round(im.height*w/im.width); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(im,0,0,w,h); newImg=cv.toDataURL('image/jpeg',.75); $('fL').textContent='✓ '+f.name}; im.src=r.result}; r.readAsDataURL(f)};
+$('padd').onsubmit=e=>{e.preventDefault(); items.unshift({id:'n'+Date.now(),n:$('fN').value.trim(),p:+$('fP').value,c:$('fC').value,img:newImg||'img/logo.png',tag:'Nuevo',out:false}); save(); render(); e.target.reset(); newImg=null; $('fL').textContent='📷 Elegir foto'; toast('¡Publicada en la tienda!'); document.getElementById('espacios').scrollIntoView({behavior:'smooth'})};
+$('reset').onclick=()=>{localStorage.removeItem(KEY); items=load(); render(); toast('Demo restaurada')};
+
+$('waMain').href = wa('Hola ARICO 👋 Vi su página y quiero consultar por una prenda.');
+$('fab').href = wa('Hola ARICO 👋 Vi su página y quiero consultar por una prenda.');
+render(); drawCart();
+</script>
+</body>
+</html>
