@@ -307,8 +307,8 @@ footer a{color:#fffaf2}
 /* ===== DATOS DEL NEGOCIO: cambiá solo esto ===== */
 const NEGOCIO={
  whatsapp:"59168584534",            // número de la dueña (confirmado en audio)
- direccion:"Dirección por confirmar",
- maps:"",                           // pegar link de Google Maps
+ direccion:"Tocá «Cómo llegar» y Google Maps te lleva hasta la puerta.",
+ maps:"https://www.google.com/maps/search/?api=1&query=-17.034496,-64.865746", // ubicación enviada por la clienta
  horario:[["Atención en el local","8:00 a 20:00"],["Pedidos por WhatsApp","Las 24 horas"],["Delivery","Todos los días"]],
  tiktok:"",facebook:""};
 
@@ -325,8 +325,8 @@ const P=[
  {n:"Pay de Limón",c:"Postres",img:"pay-limon",d:"Base de galleta, crema de limón y merengue.",o:[{l:"Porción",p:20},{l:"Entero",p:200}],b:"De la casa"},
  {n:"Cuchareable de Frutos Rojos",c:"Postres",img:"cuchareable",d:"Crema suave con salsa de frutos rojos.",o:[{l:"Unidad",p:20}]},
  {n:"Flan Napolitano",c:"Postres",img:"flan",d:"Clásico, con su caramelo dorado.",o:[{l:"Porción",p:20},{l:"Entero",p:180}]},
- {n:"Arroz con Leche",c:"Postres",d:"Cremoso, con canela, como el de casa.",o:[{l:"Unidad",p:15}]},
- {n:"Gelatina Mosaico",c:"Postres",d:"Cubitos de gelatina de colores en crema de leche.",o:[{l:"Unidad",p:10}]},
+ {n:"Arroz con Leche",c:"Postres",img:"arroz-con-leche",d:"Cremoso, con canela, como el de casa.",o:[{l:"Unidad",p:15}]},
+ {n:"Gelatina Mosaico",c:"Postres",img:"gelatina",d:"Cubitos de gelatina de colores en crema de leche.",o:[{l:"Unidad",p:10}]},
  {n:"Desayuno Hércules",c:"Desayunos",img:"hercules",d:"Waffles con huevo revuelto, tocino, palta, miel de maple, mermelada y mantequilla.",o:[{l:"Plato",p:50}]},
  {n:"Desayuno Faraón",c:"Desayunos",img:"faraon",d:"Shakshuka: huevos en salsa especiada de tomate, pesto y quesos, con pan artesanal.",o:[{l:"Plato",p:30}]},
  {n:"Panqueques “Bocana”",c:"Desayunos",d:"La receta de la casa.",o:[{l:"Plato",p:25}]},
@@ -334,6 +334,7 @@ const P=[
  {n:"Croissant de Pollo y Tocino",c:"Salados",img:"croissant-pollo-tocino",d:"Pollo desmechado, choclo, tocino frito y croissant tostado.",o:[{l:"Unidad",p:35}]},
  {n:"Croissant de Charque",c:"Salados",img:"croissant-charque",d:"Lechuga, tomate, choclo, carne desmechada de charque y queso frito.",o:[{l:"Unidad",p:35}]},
  {n:"Croissant Criollo",c:"Salados",d:"Carne picada en salsa de la casa, pimentón, cebolla y huevo.",o:[{l:"Unidad",p:30}]},
+ {n:"Rollitos de Jamón y Queso",c:"Salados",img:"rollitos",d:"Masa casera horneada, rellena de jamón y queso, con sésamo negro.",o:[{l:"Unidad",p:15}]},
  {n:"Empanada de Hojaldre",c:"Salados",d:"De masa de hojaldre, recién horneada.",o:[{l:"Unidad",p:15}]},
  {n:"Media Luna de Jamón y Queso",c:"Salados",d:"Media luna rellena de jamón y queso.",o:[{l:"Unidad",p:15}]},
  {n:"Empanada de Pollo",c:"Salados",d:"Recién horneada.",o:[{l:"Unidad",p:12}]},
@@ -343,7 +344,7 @@ const P=[
  {n:"Croissant de Frutilla y Dulce de Leche",c:"Dulces",img:"croissant-dulce",d:"Relleno de frutilla, crema y dulce de leche.",o:[{l:"Unidad",p:30}]},
  {n:"Media Luna con Crema Pastelera",c:"Dulces",d:"Media luna rellena de crema pastelera.",o:[{l:"Unidad",p:15}]},
  {n:"Donas Rellenas",c:"Dulces",img:"donas",d:"Con crema pastelera y baño de chocolate.",o:[{l:"Unidad",p:10}]},
- {n:"Berlines",c:"Dulces",d:"Esponjosos, rellenos y espolvoreados con azúcar.",o:[{l:"Unidad",p:10}]},
+ {n:"Berlines",c:"Dulces",img:"berlines",d:"Esponjosos, rellenos de crema y espolvoreados con azúcar.",o:[{l:"Unidad",p:10}]},
  {n:"Pavlova Tradicional",c:"Dulces",d:"Merengue crocante por fuera y suave por dentro.",o:[{l:"Unidad",p:25}]},
  {n:"Pavlova con Frutos Rojos",c:"Dulces",d:"Merengue, crema y frutos rojos.",o:[{l:"Unidad",p:25}]}];
 const BEB=[
@@ -356,7 +357,7 @@ const WHEEL=[["matilda","Torta Matilda","Porción Bs. 35 · Entera Bs. 300"],["c
  ["brigadeiro","Torta de Brigadeiro","Porción Bs. 35 · Entera Bs. 300"],["croissant-dulce","Croissant de Frutilla","Bs. 30"],
  ["budin-brasilero","Torta Budín Brasilero","Porción Bs. 35 · Entera Bs. 300"],["flan","Flan Napolitano","Porción Bs. 20 · Entero Bs. 180"],["donas","Donas Rellenas","Bs. 10"]];
 const NOTES={Tortas:"Todas las tortas se venden por porción o enteras para 20 personas. Las tortas enteras se piden con un día de anticipación y se recogen en el local.",
- Postres:"Por porción o enteros. Los postres enteros se piden con un día de anticipación.",Desayunos:"Pedidos por WhatsApp las 24 horas. Delivery todos los días.",Salados:"Pedidos por WhatsApp las 24 horas. Delivery todos los días.",Dulces:"Pedidos por WhatsApp las 24 horas. Delivery todos los días."};
+ Postres:"La vitrina rota cada día: consultá por WhatsApp qué hay hoy. Los postres enteros se piden con un día de anticipación.",Desayunos:"Pedidos por WhatsApp las 24 horas. Delivery todos los días.",Salados:"La vitrina rota cada día: consultá por WhatsApp qué hay hoy. Delivery todos los días.",Dulces:"La vitrina rota cada día: consultá por WhatsApp qué hay hoy. Delivery todos los días."};
 /* ============================================== */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
