@@ -1,0 +1,70 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F3ECE0}
+#root{position:relative;width:1080px;height:1920px;background:#F3ECE0;font-family:"Playfair Display",serif;color:#4A2F1E;overflow:hidden}
+.bgband{position:absolute;left:0;right:0;bottom:0;height:520px;background:#6B7A45}
+.scene{position:absolute;inset:0}
+.photo{position:absolute;left:50%;top:335px;margin-left:-450px;width:900px;height:900px;border-radius:36px;object-fit:cover;box-shadow:0 24px 60px rgba(74,47,30,.35)}
+.ttl{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:76px;font-weight:700}
+.sub{position:absolute;left:0;right:0;top:1275px;text-align:center;font-family:Inter,sans-serif;font-size:44px;color:#6B7A45;font-weight:700}
+.lg{position:absolute;left:50%;top:330px;margin-left:-230px;width:460px;height:460px;border-radius:50%;object-fit:cover}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1.15}
+.small{position:absolute;left:0;right:0;text-align:center;font-family:Inter,sans-serif;font-weight:700;color:#6B7A45}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.4" data-width="1080" data-height="1920">
+<div class="bgband"></div>
+<div id="s0" class="clip scene" data-start="0" data-duration="2.5" data-track-index="2"><img id="s0-img" class="photo" src="assets/durazno.jpg"><div id="s0-t" class="ttl">¿Cumpleaños o reunión?</div><div id="s0-s" class="sub">Tortas por encargo</div></div>
+<div id="s1" class="clip scene" data-start="4.5" data-duration="1.1" data-track-index="2"><img id="s1-img" class="photo" src="assets/matilda.jpg"><div id="s1-t" class="ttl">Matilda</div><div id="s1-s" class="sub">Torta de la casa</div></div>
+<div id="s2" class="clip scene" data-start="5.6" data-duration="0.7" data-track-index="2"><img id="s2-img" class="photo" src="assets/bariloche.jpg"><div id="s2-t" class="ttl">Bariloche</div><div id="s2-s" class="sub">Torta de la casa</div></div>
+<div id="s3" class="clip scene" data-start="6.3" data-duration="0.9" data-track-index="2"><img id="s3-img" class="photo" src="assets/brigadeiro.jpg"><div id="s3-t" class="ttl">Brigadeiro</div><div id="s3-s" class="sub">Torta de la casa</div></div>
+<div id="s4" class="clip scene" data-start="7.2" data-duration="2.0" data-track-index="2"><img id="s4-img" class="photo" src="assets/budin-brasilero.jpg"><div id="s4-t" class="ttl">Budín Brasilero</div><div id="s4-s" class="sub">Y más tortas</div></div>
+<div id="s5" class="clip scene" data-start="9.2" data-duration="3.2" data-track-index="2"><img id="s5-img" class="photo" src="assets/tarta-chocolate.jpg"><div id="s5-t" class="ttl">Avisanos con 1 día</div><div id="s5-s" class="sub">Retiro en el local</div></div>
+<div id="logo" class="clip scene" data-start="2.5" data-duration="2.0" data-track-index="1"><img id="logo-img" class="lg" src="assets/logo.jpg"><div id="logo-t" class="big" style="top:850px;font-size:92px">Encargá<br>tu torta</div><div id="logo-s" class="small" style="top:1130px;font-size:48px">La Bocana</div></div>
+<div id="end" class="clip scene" data-start="12.4" data-duration="5.0" data-track-index="1"><img id="end-img" class="lg" style="top:300px;margin-left:-170px;width:340px;height:340px" src="assets/logo.jpg"><div id="end-t" class="big" style="top:700px;font-size:84px">Escribinos<br>por WhatsApp</div><div id="end-n" class="small" style="top:980px;font-size:64px;font-weight:900">68584534</div><div id="end-d" class="small" style="top:1090px;font-size:42px;color:#4A2F1E">Pedidos con 1 día de aviso</div></div>
+<audio id="voz" src="assets/voz.mp3" data-start="0" data-duration="17" data-track-index="5"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#s0-img",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},0);
+tl.to("#s0-img",{scale:1.035,duration:2.2,ease:"none"},0.3);
+tl.fromTo("#s0-t",{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:"power3.out"},0.05);
+tl.fromTo("#s0-s",{opacity:0},{opacity:1,duration:.25},0.15);
+tl.to("#s0",{opacity:0,duration:0.12},2.38);
+tl.fromTo("#s1-img",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},4.5);
+tl.to("#s1-img",{scale:1.035,duration:0.8,ease:"none"},4.8);
+tl.fromTo("#s1-t",{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:"power3.out"},4.55);
+tl.fromTo("#s1-s",{opacity:0},{opacity:1,duration:.25},4.65);
+tl.to("#s1",{opacity:0,duration:0.12},5.48);
+tl.fromTo("#s2-img",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},5.6);
+tl.to("#s2-img",{scale:1.035,duration:0.4,ease:"none"},5.9);
+tl.fromTo("#s2-t",{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:"power3.out"},5.65);
+tl.fromTo("#s2-s",{opacity:0},{opacity:1,duration:.25},5.75);
+tl.to("#s2",{opacity:0,duration:0.12},6.18);
+tl.fromTo("#s3-img",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},6.3);
+tl.to("#s3-img",{scale:1.035,duration:0.6,ease:"none"},6.6);
+tl.fromTo("#s3-t",{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:"power3.out"},6.35);
+tl.fromTo("#s3-s",{opacity:0},{opacity:1,duration:.25},6.45);
+tl.to("#s3",{opacity:0,duration:0.12},7.08);
+tl.fromTo("#s4-img",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},7.2);
+tl.to("#s4-img",{scale:1.035,duration:1.7,ease:"none"},7.5);
+tl.fromTo("#s4-t",{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:"power3.out"},7.25);
+tl.fromTo("#s4-s",{opacity:0},{opacity:1,duration:.25},7.35);
+tl.to("#s4",{opacity:0,duration:0.12},9.08);
+tl.fromTo("#s5-img",{opacity:0,y:50},{opacity:1,y:0,duration:.3,ease:"power3.out"},9.2);
+tl.to("#s5-img",{scale:1.035,duration:2.9,ease:"none"},9.5);
+tl.fromTo("#s5-t",{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:"power3.out"},9.25);
+tl.fromTo("#s5-s",{opacity:0},{opacity:1,duration:.25},9.35);
+tl.to("#s5",{opacity:0,duration:0.12},12.28);
+tl.fromTo("#logo-img",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:"back.out(1.6)"},2.5);
+tl.fromTo("#logo-t",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"power3.out"},2.6);
+tl.fromTo("#logo-s",{opacity:0},{opacity:1,duration:.3},3.0);
+tl.to("#logo",{opacity:0,duration:.12},4.38);
+tl.fromTo("#end-img",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:"back.out(1.6)"},12.4);
+tl.fromTo("#end-t",{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"power3.out"},12.5);
+tl.fromTo("#end-n",{opacity:0},{opacity:1,duration:.3},13.4);
+tl.fromTo("#end-d",{opacity:0},{opacity:1,duration:.3},14.9);
+window.__timelines["main"]=tl;
+</script></body></html>
