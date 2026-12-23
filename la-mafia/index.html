@@ -77,6 +77,14 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 .boss h3{margin:18px 0 6px}.boss li p{color:#333;padding-right:16px;font-size:16px}
 .boss .pie{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:40px}.boss .pie strong{font:600 26px/1.1 "Josefin Sans",sans-serif}
 
+.equipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:#000;color:#fff}
+.equipo figure{position:relative;min-height:640px;margin:0}.equipo figure img{position:absolute;inset:0}
+.equipo>div{padding:var(--alto) var(--g);align-self:center}.equipo p{color:var(--humo);margin:16px 0 32px;max-width:44ch}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:18px 12px 18px 0;border-bottom:1px solid #ffffff40}
+thead th{color:var(--humo);font-weight:400;font-size:15px;padding-block:0 10px}
+tbody th{font:600 clamp(18px,2.2vw,30px)/1.2 "Josefin Sans",sans-serif;letter-spacing:-.01em}
+
 .res{padding:var(--alto) var(--g);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px clamp(40px,7vw,120px)}
 .res h2{grid-column:1/-1}
 blockquote{margin:0}blockquote p{text-wrap:pretty}
@@ -104,10 +112,11 @@ header nav{display:none}header .btn{margin-left:auto}
 .hero{grid-template-columns:minmax(0,1fr)}
 .pared{padding-top:48px;gap:44px}.hero figure{height:118vw;max-height:820px}
 .datos{grid-template-columns:minmax(0,1fr);gap:24px}
-.serv,.res,.boss .intro,.suc{grid-template-columns:minmax(0,1fr)}
+.serv,.res,.boss .intro,.suc,.equipo{grid-template-columns:minmax(0,1fr)}
 .boss ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--g)*-1);padding:0 var(--g);scroll-padding-left:var(--g);scrollbar-width:none}
 .boss li{flex:none;width:68vw;max-width:340px;scroll-snap-align:start}
 .suc article{min-height:680px}
+.equipo figure{min-height:0;height:96vw}
 footer{padding-bottom:110px}
 .movil{display:flex;position:fixed;z-index:9;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateY(160%);visibility:hidden;transition:transform .25s,visibility .25s;border-color:#fff}
 .movil.on{transform:none;visibility:visible}
@@ -120,7 +129,7 @@ footer{padding-bottom:110px}
 <path d="M333 41H340V112H356V119H333ZM379 45 401 119H393L389 103H368L364 119H356ZM379 64 370 96H387Z" fill-rule="evenodd"/></symbol></svg>
 <div class="demo">Demo de propuesta para La Mafia, hecha por Pixel Studio Bolivia</div>
 <header><a href="#inicio" aria-label="La Mafia, inicio"><svg class="logo" viewBox="0 0 586 220" aria-hidden="true"><use href="#lm"/></svg></a>
-<nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#servicios">Servicios</a><a href="#boss">The Boss Experience</a><a href="#sucursales">Sucursales</a></nav>
+<nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#sucursales">Sucursales</a></nav>
 <a class="btn claro" href="#sucursales">Reservar</a></header>
 
 <main id="inicio">
@@ -132,7 +141,7 @@ footer{padding-bottom:110px}
 <figure><img src="img/portada.jpg" alt="Un barbero de La Mafia saluda con un abrazo a un cliente dentro del local" fetchpriority="high"></figure></section>
 
 <section class="datos" aria-label="La Mafia en datos">
-<div><b>4,9 de 5 en Fresha</b><span>Santos Dumont, con más de 2.000 reseñas</span></div>
+<div><b>4,9 de 5 en Fresha</b><span>Más de 3.100 reseñas entre las dos sucursales</span></div>
 <div><b>Abierto los 7 días</b><span>También domingos, en las dos sucursales</span></div>
 <div><b>Mini Tony y Kamikaze</b><span>También pasaron por estos sillones</span></div></section>
 
@@ -148,17 +157,21 @@ footer{padding-bottom:110px}
 <figure><img src="img/corte-3.jpg" alt="Corte húmedo con movimiento" loading="lazy"><figcaption>Húmedo con movimiento</figcaption></figure>
 </div></section>
 
-<section class="serv" id="servicios"><div class="txt"><h2>Servicios y precios</h2><p>Los precios cambian según la sucursal. Elige la tuya para ver los que te corresponden.</p>
+<section class="serv" id="servicios"><div class="txt"><h2>Servicios y precios</h2><p>Los precios cambian según la sucursal. Elige la tuya para verlos.</p>
 <fieldset class="sel"><legend>Sucursal</legend><input type="radio" name="s" id="s-lc" value="lc" checked><label for="s-lc">Los Cusis</label><input type="radio" name="s" id="s-sd" value="sd"><label for="s-sd">Santos Dumont</label></fieldset>
 <a class="btn claro" id="rs" href="#sucursales">Reservar en Los Cusis</a></div>
-<div aria-live="polite"><ul class="lista" id="lista"></ul><p class="nota">Precios de partida en bolivianos. El precio final aparece al reservar.</p></div></section>
+<div aria-live="polite"><ul class="lista" id="lista"></ul><p class="nota">Precios de partida en bolivianos, según Fresha en diciembre de 2026. El precio final aparece al reservar.</p></div></section>
 
-<section class="boss" id="boss"><div class="intro"><h2>The Boss Experience</h2><p>El servicio insignia de la casa: dos horas de atención directa con los creadores de La Mafia. Solo en Los Cusis y con cupos limitados.</p></div>
-<ol><li><img src="img/sillon.jpg" alt="Barbero revisa el cabello de un cliente en el sillón" loading="lazy"><h3>Diagnóstico</h3><p>Revisan tu cabello y conversan contigo sobre lo que buscas.</p></li>
-<li><img src="img/lavado.jpg" alt="Lavado de cabello junto al logo de La Mafia" loading="lazy"><h3>Hidratación</h3><p>Lavado y tratamiento capilar.</p></li>
-<li><img src="img/tijera.jpg" alt="Manos cortando con tijera y peine" loading="lazy"><h3>Corte</h3><p>El que definieron juntos en la asesoría.</p></li>
-<li><img src="img/barba.jpg" alt="Barbero trabaja la barba de un cliente reclinado" loading="lazy"><h3>Barba</h3><p>Perfilado o afeitado, como prefieras.</p></li></ol>
-<div class="pie"><strong>2 horas, desde Bs 350</strong><a class="btn" data-r="lc">Reservar The Boss Experience</a></div></section>
+<section class="boss" id="asesoria"><div class="intro"><h2>Así es una cita con asesoramiento</h2><p>Una hora y media para encontrar el corte que va con la forma de tu rostro. Es el servicio para cuando quieres cambiar de look y no sabes por dónde empezar.</p></div>
+<ol><li><img src="img/sillon.jpg" alt="Barbero revisa el cabello de un cliente en el sillón" loading="lazy"><h3>Asesoría</h3><p>Miran la forma de tu rostro y definen el estilo contigo.</p></li>
+<li><img src="img/lavado.jpg" alt="Lavado de cabello junto al logo de La Mafia" loading="lazy"><h3>Lavado</h3><p>Con shampoo profesional, para preparar el corte.</p></li>
+<li><img src="img/tijera.jpg" alt="Manos cortando con tijera y peine" loading="lazy"><h3>Corte</h3><p>El que acordaron en la asesoría.</p></li>
+<li><img src="img/acabado.jpg" alt="Barbero aplica producto para terminar el peinado" loading="lazy"><h3>Acabado</h3><p>Te peinan y te explican qué productos usar en casa.</p></li></ol>
+<div class="pie"><strong>Desde Bs 170 en Santos Dumont y Bs 250 en Los Cusis</strong><a class="btn" href="#sucursales">Elegir sucursal</a></div></section>
+
+<section class="equipo" id="equipo"><figure><img src="img/barba.jpg" alt="Barbero de La Mafia trabaja la barba de un cliente reclinado" loading="lazy"></figure>
+<div><h2>En La Mafia hay rangos</h2><p>Cada barbero tiene el suyo. Al reservar eliges con quién te atiendes.</p>
+<table><thead><tr><th scope="col">Rango</th><th scope="col">Los Cusis</th><th scope="col">Santos Dumont</th></tr></thead><tbody id="rangos"></tbody></table></div></section>
 
 <section class="res"><h2>Lo que dicen en Fresha</h2>
 <blockquote class="gran"><p>«Excelente atención, muy buen corte de cabello y un ambiente bastante agradable, se nota la dedicación y el profesionalismo.»</p><cite>Gerson M., corte con Pablo</cite></blockquote>
@@ -167,29 +180,51 @@ footer{padding-bottom:110px}
 
 <section class="suc" id="sucursales" aria-label="Sucursales">
 <article><img src="img/cusis.jpg" alt="Fachada de noche de la sucursal Los Cusis, con el letrero encendido" loading="lazy"><div><h2>Los Cusis</h2><p>Macororo 15, local 4, zona Norte</p>
-<dl><dt>Lunes a sábado</dt><dd>9:00 a 20:00</dd><dt>Domingo</dt><dd>11:00 a 18:00</dd><dt>Ahora</dt><dd class="est" data-e="lc">Consulta el horario</dd></dl>
-<p class="eq">Con Jose, Pablo, Jhonnathan, Denner, Brayan, Juan y Carlos.</p><div class="acc"><a class="btn claro" data-r="lc">Reservar en Los Cusis</a><a data-m="lc">Cómo llegar</a></div></div></article>
+<dl><dt>Lunes a sábado</dt><dd>9:00 a 20:00</dd><dt>Domingo</dt><dd>11:00 a 18:00</dd><dt>Ahora</dt><dd class="est" data-e="lc">Consulta el horario</dd><dt>Teléfono</dt><dd><a data-t="lc"></a></dd></dl>
+<p class="eq">Con estacionamiento.</p><div class="acc"><a class="btn claro" data-r="lc">Reservar en Los Cusis</a><a data-m="lc">Cómo llegar</a></div></div></article>
 <article><img src="img/ventana.jpg" alt="Interior de la sucursal Santos Dumont visto a través del ventanal" loading="lazy"><div><h2>Santos Dumont</h2><p>Calle Juan Knez, zona El Pari</p>
-<dl><dt>Lunes a sábado</dt><dd>9:00 a 20:00</dd><dt>Domingo</dt><dd>10:00 a 17:00</dd><dt>Ahora</dt><dd class="est" data-e="sd">Consulta el horario</dd></dl>
-<p class="eq">Con Rosado, Ivan, Mateo, Alvaro, Abdon y Juan.</p><div class="acc"><a class="btn claro" data-r="sd">Reservar en Santos Dumont</a><a data-m="sd">Cómo llegar</a></div></div></article></section>
+<dl><dt>Lunes a sábado</dt><dd>9:00 a 20:00</dd><dt>Domingo</dt><dd>10:00 a 17:00</dd><dt>Ahora</dt><dd class="est" data-e="sd">Consulta el horario</dd><dt>Teléfono</dt><dd><a data-t="sd"></a></dd></dl>
+<p class="eq">Con estacionamiento.</p><div class="acc"><a class="btn claro" data-r="sd">Reservar en Santos Dumont</a><a data-m="sd">Cómo llegar</a></div></div></article></section>
 </main>
 <footer><svg class="logo" viewBox="0 0 586 220" role="img" aria-label="La Mafia"><use href="#lm"/></svg>
 <p>Santa Cruz de la Sierra, Bolivia<br><a href="https://www.instagram.com/la.mafia.oficial.bo/">@la.mafia.oficial.bo en Instagram</a></p></footer>
 <a class="btn movil" id="movil" href="#sucursales">Reservar mi hora</a>
 <script>
 {
+// Datos tomados de las fichas de Fresha el 22/12/2026.
 // Todo lo editable del negocio está aquí. dom/sem = [abre, cierra] en hora de Bolivia.
 const S={
-lc:{n:'Los Cusis',dom:[11,18],sem:[9,20],mapa:'La Mafia Barbería Los Cusis, Macororo 15, Santa Cruz de la Sierra',
+lc:{n:'Los Cusis',dom:[11,18],sem:[9,20],tel:'+591 76089987',mapa:'-17.763792,-63.178238',
  url:'https://www.fresha.com/a/la-mafia-los-cusis-santa-cruz-de-la-sierra-macororo-15-uvi6zgsc',
- sv:[['The Boss Experience','2 h',350],['Asesoramiento y corte','2 h',250],['Corte de cabello','1 h',150],['Barbaterapia','30 min',100],['Perfilado de barba','15 min',60],['Hidratación capilar','20 min',50],['Perfilado de cejas','10 min',30],['Ondulado','1 h 35 min',300]]},
-sd:{n:'Santos Dumont',dom:[10,17],sem:[9,20],mapa:'Barber Club La Mafia, Juan Knez, Santa Cruz de la Sierra',
+ sv:[['Asesoramiento y corte de cabello','1 h 30 min',250],
+  ['Corte de cabello','1 h',150],
+  ['Barbaroterapia','30 min',100],
+  ['Perfilado de barba','15 min',60],
+  ['Peinado','15 min',50],
+  ['Hidratación capilar','20 min',50],
+  ['Perfilado de cejas','10 min',30],
+  ['Ondulado','1 h 35 min',350],
+  ['Combo asesoramiento, corte, hidratación y cejas','2 h',297],
+  ['Combo ondulado, corte, hidratación y cejas','3 h 5 min',522]]},
+sd:{n:'Santos Dumont',dom:[10,17],sem:[9,20],tel:'+591 75578671',mapa:'-17.817669,-63.184040',
  url:'https://www.fresha.com/a/la-mafia-santos-dumont-santa-cruz-de-la-sierra-barber-club-la-mafia-santa-cruz-de-la-sierra-juan-knez-yijhre7b',
- sv:[['Asesoramiento y corte','1 h 30 min a 2 h',140],['Corte de cabello','1 h',70],['Delineado y afeitado de barba','30 min',40],['Hidratación capilar','20 min',30],['Perfilado de cejas','5 min',20]]}};
+ sv:[['Asesoramiento y corte de cabello','1 h 30 min',170],
+  ['Corte de cabello','1 h',100],
+  ['Barbaroterapia','30 min',70],
+  ['Perfilado de barba','15 min',40],
+  ['Peinado','15 min',50],
+  ['Hidratación capilar','20 min',40],
+  ['Perfilado de cejas','10 min',20],
+  ['Ondulado','1 h 35 min',250],
+  ['Combo asesoramiento, corte, hidratación y cejas','2 h',207],
+  ['Combo ondulado, corte, hidratación y cejas','3 h 5 min',369]]}};
+const R=[['Boss','Juan, Carlos',''],['Underboss','Pablo, Denner','Alvaro'],['Gánster','Jose, Jhonnathan, Brayan','Mateo, Rosado, Ivan'],['Capo','','Henry, Jhon, Emanuel']];
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const pinta=k=>{const s=S[k];$('#lista').innerHTML=s.sv.map(([n,t,p])=>`<li><b>${n}</b><span>desde Bs ${p}</span><small>${t}</small></li>`).join('');$('#rs').textContent='Reservar en '+s.n;$('#rs').href=s.url};
 $$('.sel input').forEach(i=>i.addEventListener('change',()=>pinta(i.value)));pinta($('.sel input:checked').value);
 $$('[data-r]').forEach(a=>a.href=S[a.dataset.r].url);
+$('#rangos').innerHTML=R.map(([n,a,b])=>`<tr><th scope="row">${n}</th><td>${a||'–'}</td><td>${b||'–'}</td></tr>`).join('');
+$$('[data-t]').forEach(a=>{const t=S[a.dataset.t].tel;a.textContent=t;a.href='tel:'+t.replace(/ /g,'')});
 $$('[data-m]').forEach(a=>a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S[a.dataset.m].mapa));
 const b=new Date(Date.now()-144e5),h=b.getUTCHours(),d=b.getUTCDay();
 $$('[data-e]').forEach(e=>{const s=S[e.dataset.e],[a,c]=d?s.sem:s.dom,m=(d+1)%7?s.sem:s.dom;e.textContent=h>=a&&h<c?`Abierto hasta las ${c}:00`:h<a?`Cerrado, abre hoy a las ${a}:00`:`Cerrado, abre mañana a las ${m[0]}:00`});
