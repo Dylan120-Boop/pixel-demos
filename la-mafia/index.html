@@ -5,11 +5,15 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Josefin+Sans:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
+@property --bg{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --fg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#4d4d4d}
 :root{--muro:#d3d3d2;--luz:#fff;--tinta:#000;--gris:#4d4d4d;--humo:#b4b4b4;--raya:#0003;--g:clamp(20px,5vw,72px);--alto:clamp(72px,10vw,136px)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--luz);color:var(--tinta);font:400 17px/1.55 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{--bg:#fff;--fg:#000;--sub:#4d4d4d;transition:--bg .8s ease,--fg .8s ease,--sub .8s ease;background:var(--bg);color:var(--fg);font:400 17px/1.55 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;width:100%;height:100%;object-fit:cover;background:#999}
 a{color:inherit}
 h1,h2,h3{font-family:"Josefin Sans","Century Gothic",sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
@@ -31,81 +35,115 @@ header .btn{min-height:44px;padding:0 20px;font-size:16px}
 
 /* Portada: el logo retroiluminado de la pared del local */
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(860px,calc(100svh - 68px))}
-.pared{position:relative;overflow:hidden;background:var(--muro);display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(44px,7vw,104px) var(--g) clamp(36px,4vw,60px)}
+.pared{position:relative;overflow:hidden;background:var(--muro);color:#000;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(44px,7vw,104px) var(--g) clamp(36px,4vw,60px)}
 .pared::before{content:"";position:absolute;left:-14%;top:-22%;width:128%;height:104%;background:radial-gradient(closest-side,#fff 0,#fff 38%,#fff0 100%);animation:prende 1.3s linear both}
 @keyframes prende{0%,18%{opacity:0}20%{opacity:.8}26%{opacity:.1}44%{opacity:.15}47%{opacity:.9}54%{opacity:.35}62%,100%{opacity:1}}
 .pared>*{position:relative}
 .pared .logo{width:100%;max-width:760px;height:auto}
 .pared h1{font-size:clamp(32px,3.7vw,50px);max-width:15em}
 .pared p{max-width:44ch;margin:16px 0 28px}
-.hero figure{background:#000}.hero figure img{object-position:60% 62%;position:absolute;inset:0}.hero figure{position:relative}
+.hero figure{background:#000}.hero figure img{object-position:60% 62%;position:absolute;inset:0}.hero figure{position:relative;overflow:hidden}.hero figure::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:32%;background:linear-gradient(#0000,#000)}
 
-.datos{background:#000;color:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:44px var(--g)}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:44px var(--g)}
 .datos b{display:block;font:600 clamp(26px,2.8vw,38px)/1.1 "Josefin Sans",sans-serif;margin-bottom:4px}
-.datos span{color:var(--humo)}
+.datos span{color:var(--sub)}
 
 .cortes{padding:var(--alto) 0}
 .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 var(--g);margin-bottom:36px}
-.cab p{max-width:46ch;margin-top:12px;color:var(--gris)}
+.cab p{max-width:46ch;margin-top:12px;color:var(--sub)}
 .flechas{display:flex;gap:8px}
-.flechas button{width:52px;height:52px;border:2px solid #000;background:#fff;cursor:pointer;display:grid;place-items:center}
-.flechas button:hover{background:#000;color:#fff}.flechas svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+.flechas button{width:52px;height:52px;border:2px solid var(--fg);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.flechas button:hover{background:var(--fg);color:var(--bg)}.flechas svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2}
 .tira{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);padding:0 var(--g);scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}
 .tira figure{flex:none;width:min(74vw,390px);scroll-snap-align:start}
 .tira img{aspect-ratio:3/4;height:auto}
 .tira figcaption{padding-top:12px;font-weight:500}
 
-.serv{background:#000;color:#fff;padding:var(--alto) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px clamp(40px,7vw,120px)}
-.serv .txt p{color:var(--humo);margin:18px 0 28px;max-width:38ch}
-.sel{display:grid;grid-template-columns:1fr 1fr;border:2px solid #fff;padding:0;margin-bottom:28px}
+.serv{padding:var(--alto) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px clamp(40px,7vw,120px)}
+.serv .txt p{color:var(--sub);margin:18px 0 28px;max-width:38ch}
+.sel{position:relative;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--fg);padding:0;margin-bottom:28px}
 .sel legend{position:absolute;clip-path:inset(50%);width:1px;height:1px}
 .sel input{position:absolute;opacity:0}
 .sel label{display:grid;place-items:center;min-height:52px;font-weight:600;cursor:pointer;text-align:center}
-.sel input:checked+label{background:#fff;color:#000}
-.sel input:focus-visible+label{outline:3px solid #fff;outline-offset:4px}
+.sel label{position:relative;transition:color .3s}.sel::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--fg);transition:transform .45s cubic-bezier(.3,.8,.2,1)}.sel:has(#s-sd:checked)::before{transform:translateX(100%)}.sel input:checked+label{color:var(--bg)}
+.sel input:focus-visible+label{outline:3px solid var(--fg);outline-offset:4px}
 .lista{list-style:none;padding:0}
-.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:19px 0;border-bottom:1px solid #ffffff40}
+.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:19px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 25%,transparent)}
 .lista b{font-weight:500;font-size:20px}.lista span{white-space:nowrap;font-size:20px;font-variant-numeric:tabular-nums}
-.lista small{color:var(--humo);font-size:15px}
-.nota{color:var(--humo);font-size:15px;margin-top:20px}
+.lista small{color:var(--sub);font-size:15px}
+.nota{color:var(--sub);font-size:15px;margin-top:20px}
 
-.boss{padding:var(--alto) var(--g);background:var(--muro)}
+.boss{padding:var(--alto) var(--g)}
 .boss .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:44px}
-.boss ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.boss li img{aspect-ratio:3/4;height:auto}
-.boss h3{margin:18px 0 6px}.boss li p{color:#333;padding-right:16px;font-size:16px}
-.boss .pie{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:40px}.boss .pie strong{font:600 26px/1.1 "Josefin Sans",sans-serif}
+.cita{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(40px,7vw,120px)}
+.visor{position:sticky;top:92px;height:calc(100svh - 124px);overflow:hidden;background:#000}
+.visor img{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity .8s ease,transform 1.6s cubic-bezier(.2,.7,.2,1);object-position:50% 40%}
+.visor img.on{opacity:1;transform:none}
+.cita ol{list-style:none;padding:0}
+.cita li{min-height:74svh;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s}
+.js .cita li:not(.on){opacity:.22}
+.cita h3{font-size:clamp(34px,4.4vw,58px)}.cita li p{font-size:20px;margin-top:10px;max-width:30ch}
+.boss .pie{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:56px}.boss .pie strong{font:600 26px/1.1 "Josefin Sans",sans-serif}
 
-.equipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:#000;color:#fff}
-.equipo figure{position:relative;min-height:640px;margin:0}.equipo figure img{position:absolute;inset:0}
-.equipo>div{padding:var(--alto) var(--g);align-self:center}.equipo p{color:var(--humo);margin:16px 0 32px;max-width:44ch}
+.equipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.equipo figure{position:relative;min-height:640px;margin:0}.equipo figure img{position:absolute;inset:0;background:none;-webkit-mask:linear-gradient(90deg,#000 62%,#0000),linear-gradient(#0000,#000 14% 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 62%,#0000),linear-gradient(#0000,#000 14% 86%,#0000);mask-composite:intersect}
+.equipo>div{padding:var(--alto) var(--g);align-self:center}.equipo p{color:var(--sub);margin:16px 0 32px;max-width:44ch}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-th,td{text-align:left;vertical-align:top;padding:18px 12px 18px 0;border-bottom:1px solid #ffffff40}
-thead th{color:var(--humo);font-weight:400;font-size:15px;padding-block:0 10px}
+th,td{text-align:left;vertical-align:top;padding:18px 12px 18px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 25%,transparent)}
+thead th{color:var(--sub);font-weight:400;font-size:15px;padding-block:0 10px}
 tbody th{font:600 clamp(18px,2.2vw,30px)/1.2 "Josefin Sans",sans-serif;letter-spacing:-.01em}
 
 .res{padding:var(--alto) var(--g);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px clamp(40px,7vw,120px)}
 .res h2{grid-column:1/-1}
 blockquote{margin:0}blockquote p{text-wrap:pretty}
 .gran p{font:500 clamp(25px,2.9vw,38px)/1.28 "Josefin Sans",sans-serif;letter-spacing:-.01em}
-cite{display:block;font-style:normal;color:var(--gris);font-size:16px;margin-top:14px}
+cite{display:block;font-style:normal;color:var(--sub);font-size:16px;margin-top:14px}
 .chicas{display:grid;gap:32px;align-content:start}
 
-.suc{display:grid;grid-template-columns:1fr 1fr;background:#000;color:#fff}
-.suc article{position:relative;min-height:760px;display:flex;align-items:end;padding:var(--g)}
+.suc{display:grid;grid-template-columns:1fr 1fr}
+.suc article{position:relative;overflow:hidden;min-height:760px;display:flex;align-items:end;padding:var(--g)}
 .suc img{position:absolute;inset:0;height:78%;object-position:50% 20%}
-.suc article::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 12%,#000000d9 48%,#000 76%)}
+.suc article::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 16%,transparent 20%,color-mix(in srgb,var(--bg) 86%,transparent) 48%,var(--bg) 74%)}
 .suc article>div{position:relative;z-index:1;width:100%}
 .suc h2{font-size:clamp(34px,4vw,54px);margin-bottom:10px}
-.suc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;margin:20px 0}.suc dd{margin:0}.suc dt{color:var(--humo)}
-.est{font-weight:600}.suc .eq{color:var(--humo);font-size:16px;margin-bottom:26px;max-width:46ch}
+.suc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;margin:20px 0}.suc dd{margin:0}.suc dt{color:var(--sub)}
+.est{font-weight:600}.suc .eq{color:var(--sub);font-size:16px;margin-bottom:26px;max-width:46ch}
 .acc{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}.acc a:not(.btn){padding:12px 0;text-underline-offset:5px}
 
-footer{background:#000;color:#fff;padding:64px var(--g) 40px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:32px}
+footer{position:relative;z-index:1;padding:64px var(--g) 40px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:32px}
 footer .logo{width:min(320px,70vw);height:auto}
-footer p{color:var(--humo)}footer a{text-underline-offset:5px}
+footer p{color:var(--sub)}footer a{text-underline-offset:5px}
 .movil{display:none}
+
+body[data-tono=negro]{--bg:#000;--fg:#fff;--sub:#b4b4b4}
+body[data-tono=muro]{--bg:#d3d3d2;--fg:#000;--sub:#333}
+main{position:relative}main>section{position:relative;z-index:1}
+section .btn:not(#cta){background:var(--fg);color:var(--bg);border-color:var(--fg)}
+section .btn:not(#cta):hover{background:var(--bg);color:var(--fg)}
+
+/* Tubo de luz que une las secciones */
+#tubo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;fill:none;stroke:var(--fg)}
+#tubo path{stroke-width:3}#tubo path:first-child{stroke-width:13;opacity:.1}
+
+/* El logo de la portada viaja hasta el menú */
+.vuela{display:none}
+.anim .vuela{display:block;position:fixed;left:0;top:0;z-index:11;transform-origin:0 0;fill:#fff;mix-blend-mode:difference;pointer-events:none;will-change:transform;animation:prende 1.3s linear both}
+.anim header .logo,.anim .pared>.logo{visibility:hidden}
+
+/* Entradas */
+.anim .pared h1,.anim .pared p,.anim #cta{animation:sube .9s cubic-bezier(.2,.7,.2,1) .75s both}
+.anim .pared p{animation-delay:.9s}.anim #cta{animation-delay:1.05s}
+.anim .hero figure::after{content:"";position:absolute;inset:0;background:#000;animation:aclara 1.6s ease .35s both}
+@keyframes sube{from{opacity:0;transform:translateY(28px)}}
+@keyframes aclara{to{opacity:0}}
+.anim .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.anim h2.rv{clip-path:inset(0 0 100% 0)}
+.anim h2.rv{transition:opacity .5s,transform 1s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.anim .foto.rv{transform:none;filter:brightness(2.6);transition:opacity 1s ease var(--d,0s),filter 1.5s ease var(--d,0s)}
+.anim .rv.ya{opacity:1;transform:none;filter:none}.anim h2.rv.ya{clip-path:inset(-20% -5% -20% -5%)}
+.lista li{animation:sube .5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*35ms) both}
+.gran .w{transition:opacity .35s}
 
 @media(max-width:900px){
 header nav{display:none}header .btn{margin-left:auto}
@@ -113,8 +151,13 @@ header nav{display:none}header .btn{margin-left:auto}
 .pared{padding-top:48px;gap:44px}.hero figure{height:118vw;max-height:820px}
 .datos{grid-template-columns:minmax(0,1fr);gap:24px}
 .serv,.res,.boss .intro,.suc,.equipo{grid-template-columns:minmax(0,1fr)}
-.boss ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--g)*-1);padding:0 var(--g);scroll-padding-left:var(--g);scrollbar-width:none}
-.boss li{flex:none;width:68vw;max-width:340px;scroll-snap-align:start}
+.cita{grid-template-columns:minmax(0,1fr)}
+.visor,.cita ol{grid-area:1/1}
+.visor{top:68px;height:calc(100svh - 68px);margin:0 calc(var(--g)*-1);align-self:start}
+.visor::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#000000e0 62%)}
+.cita ol{position:relative;z-index:2;color:#fff;padding-top:calc(100svh - 298px)}
+.cita li{min-height:72svh;justify-content:flex-start}.cita li>div{position:sticky;top:calc(100svh - 230px)}.cita li p{font-size:19px}
+.js .cita li:not(.on){opacity:0}
 .suc article{min-height:680px}
 .equipo figure{min-height:0;height:96vw}
 footer{padding-bottom:110px}
@@ -132,20 +175,21 @@ footer{padding-bottom:110px}
 <nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#sucursales">Sucursales</a></nav>
 <a class="btn claro" href="#sucursales">Reservar</a></header>
 
-<main id="inicio">
-<section class="hero"><div class="pared">
+<svg class="vuela" id="vuela" viewBox="0 0 586 220" aria-hidden="true"><use href="#lm"/></svg>
+<main id="inicio"><svg id="tubo" aria-hidden="true"><path/><path/></svg>
+<section class="hero" data-t0="negro"><div class="pared">
 <svg class="logo" viewBox="0 0 586 220" role="img" aria-label="La Mafia"><use href="#lm"/></svg>
 <div><h1>Primero te asesoramos, después cortamos</h1>
 <p>Barbería en Santa Cruz de la Sierra, con sucursales en Los Cusis y Santos Dumont. Elige barbero, día y hora en línea.</p>
 <a class="btn" id="cta" href="#sucursales">Reservar mi hora</a></div></div>
 <figure><img src="img/portada.jpg" alt="Un barbero de La Mafia saluda con un abrazo a un cliente dentro del local" fetchpriority="high"></figure></section>
 
-<section class="datos" aria-label="La Mafia en datos">
-<div><b>4,9 de 5 en Fresha</b><span>Más de 3.100 reseñas entre las dos sucursales</span></div>
+<section class="datos" data-t0="negro" aria-label="La Mafia en datos">
+<div><b>4,9 de 5 en Fresha</b><span>Más de <span id="cuenta">3.100</span> reseñas entre las dos sucursales</span></div>
 <div><b>Abierto los 7 días</b><span>También domingos, en las dos sucursales</span></div>
 <div><b>Mini Tony y Kamikaze</b><span>También pasaron por estos sillones</span></div></section>
 
-<section class="cortes" id="cortes"><div class="cab"><div><h2>Cortes hechos en La Mafia</h2><p>¿Te gusta uno? Guárdalo y muéstraselo a tu barbero cuando llegues.</p></div>
+<section class="cortes" data-t0="blanco" id="cortes"><div class="cab"><div><h2>Cortes hechos en La Mafia</h2><p>¿Te gusta uno? Guárdalo y muéstraselo a tu barbero cuando llegues.</p></div>
 <div class="flechas"><button type="button" data-d="-1" aria-label="Cortes anteriores"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-d="1" aria-label="Más cortes"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
 <div class="tira" id="tira" tabindex="0" role="region" aria-label="Galería de cortes">
 <figure><img src="img/corte-2.jpg" alt="Corte texturizado hacia atrás, visto de frente"><figcaption>Texturizado hacia atrás</figcaption></figure>
@@ -157,28 +201,26 @@ footer{padding-bottom:110px}
 <figure><img src="img/corte-3.jpg" alt="Corte húmedo con movimiento" loading="lazy"><figcaption>Húmedo con movimiento</figcaption></figure>
 </div></section>
 
-<section class="serv" id="servicios"><div class="txt"><h2>Servicios y precios</h2><p>Los precios cambian según la sucursal. Elige la tuya para verlos.</p>
+<section class="serv" data-t0="negro" id="servicios"><div class="txt"><h2>Servicios y precios</h2><p>Los precios cambian según la sucursal. Elige la tuya para verlos.</p>
 <fieldset class="sel"><legend>Sucursal</legend><input type="radio" name="s" id="s-lc" value="lc" checked><label for="s-lc">Los Cusis</label><input type="radio" name="s" id="s-sd" value="sd"><label for="s-sd">Santos Dumont</label></fieldset>
 <a class="btn claro" id="rs" href="#sucursales">Reservar en Los Cusis</a></div>
 <div aria-live="polite"><ul class="lista" id="lista"></ul><p class="nota">Precios de partida en bolivianos, según Fresha en diciembre de 2026. El precio final aparece al reservar.</p></div></section>
 
-<section class="boss" id="asesoria"><div class="intro"><h2>Así es una cita con asesoramiento</h2><p>Una hora y media para encontrar el corte que va con la forma de tu rostro. Es el servicio para cuando quieres cambiar de look y no sabes por dónde empezar.</p></div>
-<ol><li><img src="img/sillon.jpg" alt="Barbero revisa el cabello de un cliente en el sillón" loading="lazy"><h3>Asesoría</h3><p>Miran la forma de tu rostro y definen el estilo contigo.</p></li>
-<li><img src="img/lavado.jpg" alt="Lavado de cabello junto al logo de La Mafia" loading="lazy"><h3>Lavado</h3><p>Con shampoo profesional, para preparar el corte.</p></li>
-<li><img src="img/tijera.jpg" alt="Manos cortando con tijera y peine" loading="lazy"><h3>Corte</h3><p>El que acordaron en la asesoría.</p></li>
-<li><img src="img/acabado.jpg" alt="Barbero aplica producto para terminar el peinado" loading="lazy"><h3>Acabado</h3><p>Te peinan y te explican qué productos usar en casa.</p></li></ol>
+<section class="boss" data-t0="muro" id="asesoria"><div class="intro"><h2>Así es una cita con asesoramiento</h2><p>Una hora y media para encontrar el corte que va con la forma de tu rostro. Es el servicio para cuando quieres cambiar de look y no sabes por dónde empezar.</p></div>
+<div class="cita"><div class="visor"><img class="on" src="img/sillon.jpg" alt="Barbero revisa el cabello de un cliente en el sillón"><img src="img/lavado.jpg" alt="Lavado de cabello junto al logo de La Mafia"><img src="img/tijera.jpg" alt="Manos cortando con tijera y peine"><img src="img/acabado.jpg" alt="Barbero aplica producto para terminar el peinado"></div>
+<ol><li class="on"><div><h3>Asesoría</h3><p>Miran la forma de tu rostro y definen el estilo contigo.</p></div></li><li><div><h3>Lavado</h3><p>Con shampoo profesional, para preparar el corte.</p></div></li><li><div><h3>Corte</h3><p>El que acordaron en la asesoría.</p></div></li><li><div><h3>Acabado</h3><p>Te peinan y te explican qué productos usar en casa.</p></div></li></ol></div>
 <div class="pie"><strong>Desde Bs 170 en Santos Dumont y Bs 250 en Los Cusis</strong><a class="btn" href="#sucursales">Elegir sucursal</a></div></section>
 
-<section class="equipo" id="equipo"><figure><img src="img/barba.jpg" alt="Barbero de La Mafia trabaja la barba de un cliente reclinado" loading="lazy"></figure>
+<section class="equipo" data-t0="negro" id="equipo"><figure><img src="img/barba.jpg" alt="Barbero de La Mafia trabaja la barba de un cliente reclinado" loading="lazy"></figure>
 <div><h2>En La Mafia hay rangos</h2><p>Cada barbero tiene el suyo. Al reservar eliges con quién te atiendes.</p>
 <table><thead><tr><th scope="col">Rango</th><th scope="col">Los Cusis</th><th scope="col">Santos Dumont</th></tr></thead><tbody id="rangos"></tbody></table></div></section>
 
-<section class="res"><h2>Lo que dicen en Fresha</h2>
+<section class="res" data-t0="blanco"><h2>Lo que dicen en Fresha</h2>
 <blockquote class="gran"><p>«Excelente atención, muy buen corte de cabello y un ambiente bastante agradable, se nota la dedicación y el profesionalismo.»</p><cite>Gerson M., corte con Pablo</cite></blockquote>
 <div class="chicas"><blockquote><p>«Incluso me explicaste porque hacías una cosa y luego otra cosa, es decir, no me dejabas con la duda.»</p><cite>Klaus B., corte con Rosado</cite></blockquote>
 <blockquote><p>«Excelente corte de cabello, Denner es una persona amable y un gusto de charlar con él.»</p><cite>Mateo T., corte con Denner</cite></blockquote></div></section>
 
-<section class="suc" id="sucursales" aria-label="Sucursales">
+<section class="suc" data-t0="negro" id="sucursales" aria-label="Sucursales">
 <article><img src="img/cusis.jpg" alt="Fachada de noche de la sucursal Los Cusis, con el letrero encendido" loading="lazy"><div><h2>Los Cusis</h2><p>Macororo 15, local 4, zona Norte</p>
 <dl><dt>Lunes a sábado</dt><dd>9:00 a 20:00</dd><dt>Domingo</dt><dd>11:00 a 18:00</dd><dt>Ahora</dt><dd class="est" data-e="lc">Consulta el horario</dd><dt>Teléfono</dt><dd><a data-t="lc"></a></dd></dl>
 <p class="eq">Con estacionamiento.</p><div class="acc"><a class="btn claro" data-r="lc">Reservar en Los Cusis</a><a data-m="lc">Cómo llegar</a></div></div></article>
@@ -220,7 +262,11 @@ sd:{n:'Santos Dumont',dom:[10,17],sem:[9,20],tel:'+591 75578671',mapa:'-17.81766
   ['Combo ondulado, corte, hidratación y cejas','3 h 5 min',369]]}};
 const R=[['Boss','Juan, Carlos',''],['Underboss','Pablo, Denner','Alvaro'],['Gánster','Jose, Jhonnathan, Brayan','Mateo, Rosado, Ivan'],['Capo','','Henry, Jhon, Emanuel']];
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
-const pinta=k=>{const s=S[k];$('#lista').innerHTML=s.sv.map(([n,t,p])=>`<li><b>${n}</b><span>desde Bs ${p}</span><small>${t}</small></li>`).join('');$('#rs').textContent='Reservar en '+s.n;$('#rs').href=s.url};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cuenta=(e,a,b,ms)=>{if(quieto||a===b){e.textContent=b.toLocaleString('de');return}const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/ms);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3)).toLocaleString('de');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+let antes=[];
+const pinta=k=>{const s=S[k];$('#lista').innerHTML=s.sv.map(([n,t,p],i)=>`<li style="--i:${i}"><b>${n}</b><span>desde Bs <span>${p}</span></span><small>${t}</small></li>`).join('');
+$$('#lista span span').forEach((e,i)=>cuenta(e,antes[i]??s.sv[i][2],s.sv[i][2],600));antes=s.sv.map(x=>x[2]);$('#rs').textContent='Reservar en '+s.n;$('#rs').href=s.url};
 $$('.sel input').forEach(i=>i.addEventListener('change',()=>pinta(i.value)));pinta($('.sel input:checked').value);
 $$('[data-r]').forEach(a=>a.href=S[a.dataset.r].url);
 $('#rangos').innerHTML=R.map(([n,a,b])=>`<tr><th scope="row">${n}</th><td>${a||'–'}</td><td>${b||'–'}</td></tr>`).join('');
@@ -232,5 +278,59 @@ const t=$('#tira'),mueve=x=>t.scrollBy({left:x*(t.firstElementChild.offsetWidth+
 $$('[data-d]').forEach(x=>x.addEventListener('click',()=>mueve(+x.dataset.d)));
 const vis={};const ob=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);$('#movil').classList.toggle('on',!vis.cta&&!vis.sucursales)});
 ob.observe($('#cta'));ob.observe($('#sucursales'));
+
+// ---- Movimiento. Todo se calcula en un solo cuadro por scroll.
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,p)=>a+(b-a)*p;
+const main=$('main'),secs=[...$$('[data-t0]')],pasos=[...$$('.cita li')],fotos=[...$$('.visor img')],[p1,p2]=$$('#tubo path');
+const portada=$('.hero figure img'),fachadas=[...$$('.suc article>img')],vuela=$('#vuela');
+let medida=null,tabla=[],largo=0;
+if(!quieto)document.documentElement.classList.add('anim');
+
+const palabras=quieto?[]:$('.gran p').textContent.split(' ').map((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;return s});
+if(palabras.length)$('.gran p').replaceChildren(...palabras.flatMap(s=>[s,' ']));
+
+const mide=()=>{
+ const y=scrollY,a=$('.pared>.logo').getBoundingClientRect(),b=$('header .logo').getBoundingClientRect(),demo=$('.demo').offsetHeight;
+ medida={x:a.left,y:a.top+y,w:a.width,hx:b.left,hy:(68-b.height)/2,hw:b.width,demo};
+ vuela.style.width=a.width+'px';
+ // Recorrido del tubo: baja por un margen y cruza al otro antes de cada sección
+ const W=main.clientWidth,g=parseFloat(getComputedStyle($('.datos')).paddingLeft),m=Math.max(8,g/2),top=s=>s.offsetTop;
+ let x=m,cy=top($('.datos'));let d=`M${x} ${cy}`;largo=0;tabla=[[cy,0]];
+ secs.slice(2).forEach(s=>{const Y=top(s)-26,nx=x===m?W-m:m;d+=`V${Y}H${nx}`;largo+=Y-cy;tabla.push([Y-50,largo]);largo+=Math.abs(nx-x);tabla.push([Y+130,largo]);x=nx;cy=Y});
+ for(const p of[p1,p2]){p.setAttribute('d',d);p.style.strokeDasharray=largo}
+ cuadro();
+};
+const cuadro=()=>{
+ const y=Math.max(0,scrollY),H=innerHeight;
+ // Fondo según la sección que está al centro
+ let act=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<H*.55)act=s;
+ if(document.body.dataset.tono!==act.dataset.t0)document.body.dataset.tono=act.dataset.t0;
+ // Paso visible de la cita
+ const ref=innerWidth>900?H*.5:H-180;let k=0;pasos.forEach((p,i)=>{if(p.getBoundingClientRect().top<ref)k=i});
+ pasos.forEach((p,i)=>p.classList.toggle('on',i===k));fotos.forEach((f,i)=>f.classList.toggle('on',i===k));
+ if(quieto)return;
+ // Logo
+ const q=medida,e=lim(y/Math.min(320,q.w*.6)),p=e*e*(3-2*e),hy=q.hy+Math.max(0,q.demo-y);
+ vuela.style.transform=`translate(${mix(q.x,q.hx,p)}px,${mix(q.y,hy,p)}px) scale(${mix(1,q.hw/q.w,p)})`;
+ // Tubo
+ const T=y+H*.7-main.offsetTop;let L=0;
+ for(let i=1;i<tabla.length;i++){const[a,l]=tabla[i-1],[b,n]=tabla[i];if(T>=b)L=n;else{if(T>a)L=mix(l,n,(T-a)/(b-a));break}}
+ for(const t of[p1,p2])t.style.strokeDashoffset=largo-L;
+ // Profundidad en las fotos grandes
+ portada.style.transform=`translateY(${lim(y/H)*7}%) scale(${1.02+lim(y/H)*.1})`;
+ fachadas.forEach(f=>{const c=f.parentNode.getBoundingClientRect(),v=lim((H-c.top)/(H+c.height));f.style.transform=`scale(${mix(1.18,1,v)})`});
+ // La reseña se va leyendo
+ const c=$('.gran').getBoundingClientRect(),v=lim((H*.88-c.top)/(H*.42))*palabras.length;
+ palabras.forEach((s,i)=>s.style.opacity=lim(v-i,.16,1));
+};
+let pide=0;const pedir=()=>{if(!pide)pide=requestAnimationFrame(()=>{pide=0;cuadro()})};
+addEventListener('scroll',pedir,{passive:true});
+const tam=new ResizeObserver(mide);tam.observe(main);document.fonts?.ready.then(mide);mide();
+
+if(!quieto){
+ const grupos=['.datos>div','.cortes h2,.cab p,.flechas','.tira figure','.serv h2,.serv .txt>*:not(h2),.nota','.boss h2,.boss .intro p','.visor','.boss .pie','.equipo figure','.equipo h2,.equipo div>p,.equipo tr','.res h2,.chicas blockquote,.gran cite','.suc article>div>*'];
+ const ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.add('ya');ver.unobserve(e.target);if(e.target.querySelector?.('#cuenta'))cuenta($('#cuenta'),0,3100,1600)}}),{rootMargin:'0px 0px -9% 0px'});
+ grupos.forEach(g=>{let n=0,padre;$$(g).forEach(e=>{if(e.parentNode!==padre){padre=e.parentNode;n=0}e.classList.add('rv');if(e.matches('figure,.visor'))e.classList.add('foto');e.style.setProperty('--d',Math.min(n++,5)*.09+'s');ver.observe(e)})});
+}
 }
 </script></body></html>
