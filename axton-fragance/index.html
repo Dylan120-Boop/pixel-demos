@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Decants de perfumes originales en Santa Cruz, Bolivia. Elige 3, 5 o 10 ml y pide por WhatsApp.">
+<meta name="description" content="Decants de perfumes originales en Santa Cruz, Bolivia. Elige 3, 5, 10 o 30 ml y pide por WhatsApp.">
 <title>Axton Fragance, decants de perfumes en Santa Cruz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +40,8 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 /* portada: los tres frascos son el control de tamaño de toda la tienda */
 .hero{position:relative;padding:22px 0 44px;overflow:hidden}
 .hero h1{font-size:clamp(84px,27vw,330px);line-height:.86;letter-spacing:-.02em;text-align:center;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;margin:0 -10px}
-.frascos{display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,6vw,70px);margin-top:clamp(-46px,-3.4vw,-14px);position:relative}
-.frasco{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:76px;color:var(--ceniza);font:400 22px var(--t)}
+.frascos{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,5vw,64px);margin-top:clamp(-46px,-3.4vw,-14px);position:relative}
+.frasco{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:70px;color:var(--ceniza);font:400 22px var(--t)}
 .frasco svg{height:calc(var(--h)*clamp(1.55px,.36vw + .5px,2.5px));width:auto;overflow:visible}
 .frasco .liq{transform:scaleY(.0);transform-origin:50% 100%;transform-box:fill-box;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .frasco[aria-checked=true]{color:var(--hueso)}
@@ -56,22 +56,23 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 .cat{background:var(--hueso);color:#14110a;color-scheme:light;padding:64px 0 80px}
 .cat h2,.sello h2,.como h2{font-size:clamp(38px,7vw,72px)}
 .barra{position:sticky;top:62px;z-index:5;background:var(--hueso);padding:14px 0;margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;border-bottom:1px solid #14110a}
-.barra input{flex:1 1 200px;min-height:46px;padding:0 14px;border:1px solid #8b8574;border-radius:4px;background:#fff;color:#14110a}
-.tam{display:flex;border:1px solid #14110a;border-radius:4px;overflow:hidden;flex:1 0 210px;max-width:320px}
+.barra select{flex:1 1 120px;max-width:200px}.barra input{flex:2 1 150px}.barra input,.barra select{min-width:0;min-height:46px;padding:0 14px;border:1px solid #8b8574;border-radius:4px;background:#fff;color:#14110a}
+.tam{display:flex;border:1px solid #14110a;border-radius:4px;overflow:hidden;flex:1 0 280px}
 .tam button{flex:1;min-height:44px;font-weight:700}
 .tam button[aria-checked=true]{background:#14110a;color:var(--hueso)}
 .cat :focus-visible{outline-color:#7a5600}
-.lista{list-style:none;display:grid;column-gap:56px}
-.lista li{display:grid;grid-template-columns:62px 1fr auto;gap:4px 16px;align-items:center;padding:20px 0;border-bottom:1px solid #cfc7b4}
-.lista .img{grid-row:span 2;width:62px;height:84px;display:grid;place-items:end center;background:#000;border-radius:3px;overflow:hidden;padding-bottom:7px}
-.lista .img img{width:62px;height:84px;object-fit:cover;margin-bottom:-7px}
-.lista .img svg{width:auto;height:calc(var(--h)*.52px)}
-.lista h3{font-size:25px}
-.lista .casa{font-size:14.5px;color:#5d5747}
-.lista .pr{font:400 25px var(--t);white-space:nowrap;text-align:right;font-variant-numeric:lining-nums}
-.lista .add{min-height:44px;padding:0 16px;border-radius:4px;background:#14110a;color:var(--hueso);font-weight:600;font-size:15px;text-decoration:none;display:inline-grid;place-items:center;justify-self:end}
-.lista .off{color:#5d5747;font-weight:600;text-align:right}
-.vacio{padding:34px 0;font-size:18px}
+.lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 14px;margin-top:26px}
+.lista li{display:flex;flex-direction:column}
+.lista .img{aspect-ratio:4/5;background:#000;display:grid;place-items:center;overflow:hidden;margin-bottom:12px}
+.lista .img img{width:100%;height:100%;object-fit:cover;display:block}
+.lista .img svg{width:auto;height:calc(var(--h)*1.1px)}
+.lista h3{font-size:22px}
+.lista .casa{font-size:14.5px;color:#5d5747;margin:3px 0 12px}
+.lista .pie{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.lista .pr{font:400 25px var(--t);white-space:nowrap}
+.lista .add{min-height:44px;padding:0 14px;border-radius:4px;background:#14110a;color:var(--hueso);font-weight:600;font-size:15px;text-decoration:none;display:inline-grid;place-items:center}
+.lista .off{color:#5d5747;font-weight:600;min-height:44px;display:grid;align-items:center}
+.vacio{grid-column:1/-1;padding:34px 0;font-size:18px}
 
 .sello{padding:84px 0;display:grid;gap:26px}
 .sello p,.como p{color:var(--ceniza);font-size:18px;max-width:52ch}
@@ -105,7 +106,7 @@ fieldset{border:0;margin-bottom:20px}legend,.c label{font-weight:600;margin-bott
 .op:has(:checked){box-shadow:inset 0 0 0 2px var(--oro)}.op input{accent-color:var(--oro);width:18px;height:18px}
 .c{margin-bottom:14px}.c input:not([type=checkbox]){width:100%;min-height:46px;padding:0 12px;background:#000;border:1px solid var(--grafito);border-radius:4px}
 .c input[type=file]{padding:10px 12px}
-.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qr{background:#fff;color:#14110a;border-radius:4px;width:230px;min-height:230px;margin:0 auto 18px;display:grid;place-items:center;text-align:center;padding:14px;font-weight:600}
 .qr img{width:100%;display:block}
 .nota{color:var(--ceniza);font-size:15px;margin-bottom:18px}
@@ -116,13 +117,12 @@ fieldset{border:0;margin-bottom:20px}legend,.c label{font-weight:600;margin-bott
 #aviso.si{transform:translate(-50%,0);visibility:visible}
 
 @media(min-width:860px){
-  .lista{grid-template-columns:1fr 1fr}
+  .lista{grid-template-columns:repeat(4,1fr);gap:48px 24px}.lista h3{font-size:25px}
   .sello{grid-template-columns:1fr 1fr;align-items:start;column-gap:56px}.sello h2{grid-row:span 2}.sello{grid-template-rows:auto 1fr}
   .como ol{grid-template-columns:repeat(3,1fr);gap:40px}
   .como li{grid-template-columns:1fr;gap:12px}
   footer .w{grid-template-columns:1.4fr 1fr 1fr}
 }
-@media(max-width:400px){.lista li{column-gap:12px}.lista h3,.lista .pr{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -147,7 +147,8 @@ fieldset{border:0;margin-bottom:20px}legend,.c label{font-weight:600;margin-bott
 <section class="cat" id="catalogo"><div class="w">
   <h2>Perfumes</h2>
   <div class="barra">
-    <input id="busca" type="search" placeholder="Busca por nombre o marca" aria-label="Buscar perfume">
+    <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar por nombre o marca">
+    <select id="familia" aria-label="Familia"></select>
     <div class="tam" id="tam" role="radiogroup" aria-label="Tamaño"></div>
   </div>
   <ul class="lista" id="lista"></ul>
@@ -162,7 +163,7 @@ fieldset{border:0;margin-bottom:20px}legend,.c label{font-weight:600;margin-bott
   <section class="como">
     <h2>Cómo comprar</h2>
     <ol>
-      <li><div><h3>Elige perfume y tamaño</h3><p>Agrega a tu bolsa los decants que quieras, de 3, 5 o 10 ml.</p></div></li>
+      <li><div><h3>Elige perfume y tamaño</h3><p>Agrega a tu bolsa los decants que quieras, de 3, 5, 10 o 30 ml.</p></div></li>
       <li><div><h3>Paga como prefieras</h3><p>Con el QR de la página, o coordinando el pago por WhatsApp.</p></div></li>
       <li><div><h3>Envía tu pedido</h3><p>Se abre WhatsApp con todo escrito. Ahí se confirma la entrega.</p></div></li>
     </ol>
@@ -182,12 +183,31 @@ fieldset{border:0;margin-bottom:20px}legend,.c label{font-weight:600;margin-bott
 <div id="aviso" role="status"></div>
 
 <script>
-/* Precios tomados de los videos de TikTok de Axton. p = precio en Bs por ml; 0 = consultar. */
-const BASE={wa:'59171659991',qr:'',P:[
- {id:'9pm-night-out',n:'9 PM Night Out',m:'Afnan',p:{3:30,5:40,10:75},img:'',off:false},
- {id:'jpg-le-beau',n:'Le Beau Eau de Toilette',m:'Jean Paul Gaultier',p:{3:75,5:90,10:170},img:'',off:false}
+/* Catálogo tomado de la página de Canva de Axton. p = precio en Bs por ml; 0 = consultar. */
+const BASE={wa:'59177670517',qr:'',P:[
+ {"id": "1", "n": "Khamrah", "m": "Lattafa", "f": "Árabes", "p": {"3": 30, "5": 40, "10": 70, "30": 200}, "img": "img/1.webp", "off": false},
+ {"id": "2", "n": "Mandarin Sky", "m": "", "f": "Frescos", "p": {"3": 30, "5": 40, "10": 80, "30": 230}, "img": "img/2.webp", "off": false},
+ {"id": "3", "n": "Club De Nuit Intense", "m": "Armaf", "f": "Intensos", "p": {"3": 35, "5": 55, "10": 90, "30": 230}, "img": "img/3.webp", "off": false},
+ {"id": "4", "n": "Supremacy Not Only Intense", "m": "Afnan", "f": "Intensos", "p": {"3": 35, "5": 50, "10": 90, "30": 250}, "img": "img/4.webp", "off": false},
+ {"id": "5", "n": "Light Blue Pour Homme", "m": "Dolce & Gabbana", "f": "Clásicos", "p": {"3": 50, "5": 70, "10": 130, "30": 350}, "img": "img/5.webp", "off": false},
+ {"id": "6", "n": "Azzaro", "m": "Azzaro", "f": "Clásicos", "p": {"3": 60, "5": 85, "10": 150, "30": 400}, "img": "img/6.webp", "off": false},
+ {"id": "7", "n": "Full House", "m": "", "f": "Intensos", "p": {"3": 45, "5": 60, "10": 110, "30": 300}, "img": "img/7.webp", "off": false},
+ {"id": "8", "n": "Stallion 53", "m": "", "f": "Frescos", "p": {"3": 30, "5": 40, "10": 70, "30": 200}, "img": "img/8.webp", "off": false},
+ {"id": "9", "n": "9 PM Clásico", "m": "Afnan", "f": "Dulces", "p": {"3": 30, "5": 45, "10": 70, "30": 200}, "img": "img/9.webp", "off": false},
+ {"id": "10", "n": "9 AM Dive", "m": "Afnan", "f": "Frescos", "p": {"3": 30, "5": 40, "10": 75, "30": 200}, "img": "img/10.webp", "off": false},
+ {"id": "11", "n": "9 PM Rebel", "m": "Afnan", "f": "Intensos", "p": {"3": 40, "5": 50, "10": 90, "30": 230}, "img": "img/11.webp", "off": false},
+ {"id": "12", "n": "9 PM Elixir", "m": "Afnan", "f": "Dulces", "p": {"3": 30, "5": 40, "10": 75, "30": 0}, "img": "img/12.webp", "off": false},
+ {"id": "13", "n": "MYSLF Eau de Parfum", "m": "Yves Saint Laurent", "f": "Designer", "p": {"3": 60, "5": 120, "10": 220, "30": 620}, "img": "img/13.webp", "off": false},
+ {"id": "14", "n": "Eau de Parfum Intense", "m": "Yves Saint Laurent", "f": "Designer", "p": {"3": 50, "5": 85, "10": 160, "30": 430}, "img": "", "off": false},
+ {"id": "15", "n": "Stronger With You Intensely", "m": "Emporio Armani", "f": "Designer", "p": {"3": 80, "5": 100, "10": 170, "30": 500}, "img": "img/15.webp", "off": false},
+ {"id": "16", "n": "Dylan Blue", "m": "Versace", "f": "Designer", "p": {"3": 55, "5": 70, "10": 130, "30": 360}, "img": "img/16.webp", "off": false},
+ {"id": "17", "n": "Le Beau Eau de Toilette", "m": "Jean Paul Gaultier", "f": "Designer", "p": {"3": 75, "5": 90, "10": 170, "30": 500}, "img": "img/17.webp", "off": false},
+ {"id": "18", "n": "Le Beau Paradise Garden", "m": "Jean Paul Gaultier", "f": "Designer", "p": {"3": 75, "5": 90, "10": 170, "30": 500}, "img": "img/18.webp", "off": false},
+ {"id": "21", "n": "Elixir", "m": "Jean Paul Gaultier", "f": "Designer", "p": {"3": 75, "5": 90, "10": 170, "30": 500}, "img": "img/21.webp", "off": false},
+ {"id": "19", "n": "9 PM Night Out", "m": "Afnan", "f": "Intensos", "p": {"3": 50, "5": 70, "10": 130, "30": 300}, "img": "img/19.webp", "off": false},
+ {"id": "20", "n": "Naxos", "m": "Xerjoff", "f": "Designer", "p": {"3": 200, "5": 220, "10": 430, "30": 0}, "img": "img/20.webp", "off": false}
 ]};
-const ML=[3,5,10],$=s=>document.querySelector(s);
+const ML=[3,5,10,30],$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('axton_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('axton_'+k,JSON.stringify(v));return true}catch{return false}}};
 let DB=LS.get('db',null)||structuredClone(BASE),bolsa=LS.get('bolsa',[]),ml=5,paso='bolsa',entrega='Envío en Santa Cruz',pago='QR';
@@ -196,7 +216,7 @@ const wa=t=>`https://wa.me/${DB.wa}?text=${encodeURIComponent(t)}`;
 const avisa=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('si');clearTimeout(a.t);a.t=setTimeout(()=>a.classList.remove('si'),2200)};
 
 /* frasco dibujado, con las proporciones reales de cada decant */
-const DIM={3:[13,66],5:[23,88],10:[21,140]};
+const DIM={3:[13,66],5:[23,88],10:[21,140],30:[40,132]};
 function frasco(n){const [w,h]=DIM[n],c=h*.3,W=w+4;
  return `<svg viewBox="0 0 ${W} ${h}" style="--h:${h}" aria-hidden="true"><rect x="${2+w*.1}" y="1" width="${w*.8}" height="${c}" rx="1.5" fill="#24211b" stroke="#77746b" stroke-width=".8"/><rect x="${2+w*.2}" y="3" width="${w*.1}" height="${c-4}" fill="#8d897e" opacity=".6"/><rect x="2" y="${c+1}" width="${w}" height="${h-c-2}" rx="2.5" fill="#14120e" stroke="#b3aea2" stroke-width=".9"/><rect class="liq" x="3.6" y="${c+7}" width="${w-3.2}" height="${h-c-10.5}" rx="1.4" fill="#dba62e"/><path d="M${W/2} ${c+2}V${h-5}" stroke="#f4efe4" stroke-width=".6" opacity=".5"/><rect x="${2+w*.16}" y="${c+4}" width="${w*.09}" height="${h-c-9}" rx=".8" fill="#fff" opacity=".4"/></svg>`}
 
@@ -206,13 +226,15 @@ function pintaTam(){
  document.querySelectorAll('[data-ml]').forEach(b=>{const si=+b.dataset.ml===ml;b.setAttribute('aria-checked',si);b.tabIndex=si?0:-1});
  $('#verPrecios').textContent=`Ver precios en ${ml} ml`;
 }
+let fam='';
+function pintaFam(){const F=[...new Set(DB.P.map(p=>p.f).filter(Boolean))];if(!F.includes(fam))fam='';$('#familia').innerHTML='<option value="">Todos</option>'+F.map(f=>`<option value="${esc(f)}" ${f===fam?'selected':''}>${esc(f)}</option>`).join('')}
 const limpio=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function pintaLista(){
- const q=limpio($('#busca').value.trim()),ps=DB.P.filter(p=>limpio(p.n+' '+p.m).includes(q));
+ const q=limpio($('#busca').value.trim()),ps=DB.P.filter(p=>limpio(p.n+' '+p.m).includes(q)&&(!fam||p.f===fam));
  $('#lista').innerHTML=ps.map(p=>{const v=p.p[ml];
-  return `<li><div class="img">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:frasco(ml)}</div><div><h3>${esc(p.n)}</h3><div class="casa">${esc(p.m)}</div></div><div class="pr">${v?bs(v):''}</div><div class="casa">Decant de ${ml} ml</div>${
-   p.off?'<div class="off">Agotado</div>':v?`<button class="add" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.n)} de ${ml} ml">Agregar</button>`:`<a class="add" target="_blank" rel="noopener" href="${esc(wa(`Hola Axton, ¿cuánto cuesta ${p.n} en ${ml} ml?`))}">Consultar</a>`}</li>`}).join('')
-  ||`<li class="vacio" style="display:block">${q?`No encontramos ese perfume. <a target="_blank" rel="noopener" href="${esc(wa('Hola Axton, busco este perfume: '+$('#busca').value))}">Pregunta por WhatsApp si lo consiguen</a>`:'Todavía no hay perfumes cargados.'}</li>`;
+  return `<li><div class="img">${p.img?`<img src="${esc(p.img)}" alt="Frasco de ${esc(p.n)}" loading="lazy" width="480" height="600">`:frasco(ml)}</div><h3>${esc(p.n)}</h3><div class="casa">${esc(p.m)}</div><div class="pie">${
+   p.off?'<div class="off">Agotado</div>':v?`<div class="pr">${bs(v)}</div><button class="add" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.n)} de ${ml} ml">Agregar ${ml} ml</button>`:`<a class="add" target="_blank" rel="noopener" href="${esc(wa(`Hola Axton, ¿cuánto cuesta ${p.n} en ${ml} ml?`))}">Consultar ${ml} ml</a>`}</div></li>`}).join('')
+  ||`<li class="vacio">${q?`No encontramos ese perfume. <a target="_blank" rel="noopener" href="${esc(wa('Hola Axton, busco este perfume: '+$('#busca').value))}">Pregunta por WhatsApp si lo consiguen</a>`:'Todavía no hay perfumes cargados.'}</li>`;
 }
 document.addEventListener('click',e=>{
  const m=e.target.closest('[data-ml]');if(m){ml=+m.dataset.ml;pintaTam();pintaLista()}
@@ -221,8 +243,9 @@ document.addEventListener('click',e=>{
 });
 document.querySelectorAll('[role=radiogroup]').forEach(g=>g.addEventListener('keydown',e=>{
  const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();
- ml=ML[(ML.indexOf(ml)+d+3)%3];pintaTam();pintaLista();g.querySelector('[aria-checked=true]').focus()}));
+ ml=ML[(ML.indexOf(ml)+d+ML.length)%ML.length];pintaTam();pintaLista();g.querySelector('[aria-checked=true]').focus()}));
 $('#busca').oninput=pintaLista;
+$('#familia').onchange=e=>{fam=e.target.value;pintaLista()};
 
 /* bolsa y pago */
 const vigentes=()=>bolsa.filter(i=>{const p=prod(i.id);return p&&!p.off&&p.p[i.ml]});
@@ -245,7 +268,7 @@ $('#bolsaIn').addEventListener('change',e=>{if(e.target.name==='entrega')entrega
 $('#abreBolsa').onclick=()=>{paso='bolsa';guardaBolsa();pintaBolsa();$('#dBolsa').showModal()};
 
 /* panel del dueño (demo: guarda solo en este navegador) */
-function guardaDB(t){if(!LS.set('db',DB)){avisa('No hay espacio para guardar. Usa una foto más liviana.');return}pintaLista();guardaBolsa();pintaSello();avisa(t)}
+function guardaDB(t){if(!LS.set('db',DB)){avisa('No hay espacio para guardar. Usa una foto más liviana.');return}pintaFam();pintaLista();guardaBolsa();pintaSello();avisa(t)}
 const foto=(f,max)=>new Promise((ok,mal)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};i.onerror=mal;i.src=u});
 function panel(){
  $('#panelIn').innerHTML=`<p class="nota">Cambia precios, fotos y stock sin ayuda de nadie. En esta demo los cambios se guardan solo en tu navegador.</p><button class="btn full" id="nuevo">Agregar perfume</button><div style="margin:16px 0 26px">${DB.P.map(p=>`<div class="pf"><span>${esc(p.n)}</span><small>${p.off?'Agotado':ML.map(n=>`${n} ml ${p.p[n]?bs(p.p[n]):'a consultar'}`).join(', ')}</small><button data-ed="${esc(p.id)}" aria-label="Editar ${esc(p.n)}">Editar</button></div>`).join('')}</div><div class="c"><label for="fQr">QR de cobro</label><input type="file" id="fQr" accept="image/*"></div><button class="lnk" id="orig">Volver a los datos originales</button>`;
@@ -256,13 +279,13 @@ function panel(){
 }
 function editar(p){
  const v=p||{n:'',m:'',p:{},off:false,img:''};
- $('#panelIn').innerHTML=`<form id="fP"><div class="c"><label for="fn">Nombre</label><input id="fn" required value="${esc(v.n)}"></div><div class="c"><label for="fm">Marca</label><input id="fm" value="${esc(v.m)}"></div><div class="tres">${ML.map(n=>`<div class="c"><label for="f${n}">${n} ml, en Bs</label><input id="f${n}" type="number" min="0" inputmode="numeric" value="${v.p[n]||''}"></div>`).join('')}</div><p class="nota">Si dejas un precio vacío, la página muestra «Consultar».</p><div class="c"><label for="ff">Foto</label><input id="ff" type="file" accept="image/*"></div><label class="op"><input type="checkbox" id="fo" ${v.off?'checked':''}>Marcar como agotado</label><div class="fila"><button class="btn full">Guardar perfume</button><button type="button" class="btn sec full" id="volver">Volver al panel</button>${p?'<button type="button" class="lnk" id="borra">Eliminar perfume</button>':''}</div></form>`;
+ $('#panelIn').innerHTML=`<form id="fP"><div class="c"><label for="fn">Nombre</label><input id="fn" required value="${esc(v.n)}"></div><div class="c"><label for="fm">Marca</label><input id="fm" value="${esc(v.m)}"></div><div class="c"><label for="ffam">Familia</label><input id="ffam" list="fams" value="${esc(v.f)}"><datalist id="fams">${[...new Set(DB.P.map(x=>x.f).filter(Boolean))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div><div class="tres">${ML.map(n=>`<div class="c"><label for="f${n}">${n} ml, en Bs</label><input id="f${n}" type="number" min="0" inputmode="numeric" value="${v.p[n]||''}"></div>`).join('')}</div><p class="nota">Si dejas un precio vacío, la página muestra «Consultar».</p><div class="c"><label for="ff">Foto</label><input id="ff" type="file" accept="image/*"></div><label class="op"><input type="checkbox" id="fo" ${v.off?'checked':''}>Marcar como agotado</label><div class="fila"><button class="btn full">Guardar perfume</button><button type="button" class="btn sec full" id="volver">Volver al panel</button>${p?'<button type="button" class="lnk" id="borra">Eliminar perfume</button>':''}</div></form>`;
  $('#volver').onclick=panel;
  if(p)$('#borra').onclick=()=>{if(confirm(`¿Eliminar ${p.n}?`)){DB.P=DB.P.filter(x=>x!==p);guardaDB('Perfume eliminado');panel()}};
  $('#fP').onsubmit=async e=>{e.preventDefault();
-  const d={n:$('#fn').value.trim(),m:$('#fm').value.trim(),off:$('#fo').checked,p:Object.fromEntries(ML.map(n=>[n,+$('#f'+n).value||0]))};
+  const d={n:$('#fn').value.trim(),m:$('#fm').value.trim(),f:$('#ffam').value.trim(),off:$('#fo').checked,p:Object.fromEntries(ML.map(n=>[n,+$('#f'+n).value||0]))};
   if(!d.n)return avisa('Escribe el nombre del perfume.');
-  if($('#ff').files[0])try{d.img=await foto($('#ff').files[0],400)}catch{return avisa('No se pudo leer esa foto. Prueba con otra.')}
+  if($('#ff').files[0])try{d.img=await foto($('#ff').files[0],600)}catch{return avisa('No se pudo leer esa foto. Prueba con otra.')}
   p?Object.assign(p,d):DB.P.unshift({id:'p'+Date.now(),img:'',...d});
   guardaDB('Perfume guardado');panel()};
 }
@@ -270,7 +293,7 @@ $('#abrePanel').onclick=()=>{panel();$('#dPanel').showModal()};
 /* el aviso debe verse también sobre las ventanas abiertas */
 document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>(document.querySelector('dialog[open]')||document.body).append($('#aviso'))).observe(d,{attributes:true,attributeFilter:['open']}));
 const pintaSello=()=>$('#sellado').href=wa('Hola Axton, ¿qué perfumes sellados tienen disponibles?');
-pintaTam();pintaLista();guardaBolsa();pintaSello();
+pintaTam();pintaFam();pintaLista();guardaBolsa();pintaSello();
 </script>
 </body>
 </html>
