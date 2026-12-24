@@ -5,211 +5,150 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sergios Apparel | Enjoy life</title>
-<meta name="claude:search" content="Demo de página web para Sergios Apparel, tienda de ropa en Santa Cruz de la Sierra. Muestra la colección colgada de un perchero negro que se desliza, permite elegir talla y armar un pedido por WhatsApp, lanzar una moneda para decidir entre dos prendas y recorrer una foto panorámica de la tienda. Diseño minimalista en blanco, gris yeso y crema.">
+<meta name="claude:search" content="Demo de página web para Sergios Apparel, tienda de ropa en Santa Cruz de la Sierra. Muestra la colección en una cuadrícula de fotos, permite elegir talla y armar un pedido por WhatsApp, y recorrer una foto panorámica de la tienda. Diseño minimalista en blanco y negro, con fotos de borde a borde, al estilo de una casa de moda.">
 <meta name="description" content="Demo de página web para Sergios Apparel, ropa en Santa Cruz de la Sierra.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&family=Belleza&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400&family=Belleza&display=swap" rel="stylesheet">
 <style>
-:root{
-  --blanco:#fff; --yeso:#e8e7e1; --bolsa:#ebe8c8; --tubo:#1d1e1f; --texto:#1d1e1f; --gris:#62625c;
-  --lado:clamp(20px,4vw,64px);
-  --titulo:"Belleza","Gill Sans",sans-serif;
-}
+:root{--negro:#000;--gris:#666;--linea:#e2e2e2;--lado:clamp(16px,2.2vw,32px);--alto:64px}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.5 "Albert Sans",system-ui,sans-serif;color:var(--texto);background:var(--blanco);overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:var(--alto);-webkit-text-size-adjust:100%}
+body{font:400 14px/1.5 "Albert Sans",system-ui,sans-serif;color:var(--negro);background:#fff;overflow-x:clip}
 img{display:block;width:100%;height:100%;object-fit:cover}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
-h1,h2{font-family:var(--titulo);font-weight:400;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,60px);line-height:1.05}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--tubo);color:#fff;text-decoration:none;font-weight:500;transition:background .2s}
-.boton:hover{background:#45463f}
-.boton:active{transform:scale(.98)}
-.enlace{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.enlace:hover{text-decoration-thickness:2px}
+h1,h2{font-weight:400;font-size:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.enlace{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.enlace:hover{text-decoration-color:transparent}
+.boton{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;background:#000;color:#fff;border:1px solid #000;transition:background .2s,color .2s}
+.boton:hover{background:#fff;color:#000}
 
-.demo{background:var(--tubo);color:#fff;font-size:clamp(11px,2.9vw,13px);text-align:center;padding:8px 12px}
-header{position:sticky;top:0;z-index:5;background:var(--blanco);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px;padding:0 var(--lado)}
-header nav{display:flex;gap:28px;font-size:15px}
-header nav a{text-decoration:none;padding:12px 0}
-header nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.logo{font-family:var(--titulo);font-size:clamp(20px,2vw,26px);letter-spacing:.03em;text-decoration:none;white-space:nowrap}
-.pedido{justify-self:end;min-height:44px;font-size:15px}
+.demo{background:#fff;color:var(--gris);font-size:clamp(11px,2.9vw,13px);text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;height:var(--alto);padding:0 var(--lado);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fff;transition:background .3s,color .3s}
+header.sobre{background:transparent;color:#fff}
+header nav{display:flex;gap:24px}
+header nav a,.pedido{min-height:44px;display:inline-flex;align-items:center}
+header nav a:hover,.pedido:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{font-family:"Belleza","Gill Sans",sans-serif;font-size:clamp(21px,2vw,28px);letter-spacing:.03em;white-space:nowrap}
+.pedido{justify-self:end}
 
-.portada{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 104px);min-height:560px;max-height:980px}
-.portada div{padding:var(--lado);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
-.portada h1{font-size:clamp(76px,11.5vw,190px);line-height:.84;margin-left:-.04em}
-.portada p{margin:32px 0 28px;max-width:34ch;font-size:19px}
-.portada figure{overflow:hidden}
-.portada img{object-position:60% 30%}
+.portada{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 32px);min-height:560px;margin-top:calc(-1*var(--alto));color:#fff}
+.portada figure{overflow:hidden;min-height:0}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.42),transparent 22%,transparent 72%,rgb(0 0 0/.5))}
+.portada div{position:absolute;z-index:1;inset:auto 0 0;padding:0 var(--lado) 28px;display:flex;justify-content:space-between;align-items:flex-end}
+.portada h1{font-size:clamp(22px,2vw,30px);line-height:1.2}
 
-/* El perchero: tubo negro curvo que baja del techo, como en la tienda */
-.coleccion{background:var(--yeso);margin-top:0;padding-bottom:72px}
-.riel{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:calc(var(--lado) + 44px)}
-.riel::-webkit-scrollbar,.recorrido::-webkit-scrollbar{display:none}
-.barra{position:relative;width:max-content;min-width:100%;padding:0 var(--lado)}
-.tubo{height:236px;border:13px solid var(--tubo);border-top:0;border-radius:0 0 96px 96px;position:relative}
-.tubo::before,.tubo::after{content:"";position:absolute;bottom:-35px;width:4px;height:24px;background:var(--tubo)}
-.tubo::before{left:130px}.tubo::after{right:130px}
-.rotulo{position:sticky;left:calc(var(--lado) + 44px);width:max-content;max-width:calc(100vw - 2*var(--lado) - 88px);padding-top:56px}
-.rotulo p{margin-top:12px;color:#4f4f49}
-.prendas{list-style:none;display:flex;gap:clamp(16px,2vw,32px);margin:20px 26px 0;padding:0 24px;border-top:7px solid var(--tubo);border-radius:4px}
-.prendas li{width:clamp(236px,23vw,340px);scroll-snap-align:start;transform-origin:50% 0}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:clamp(56px,7vw,104px) var(--lado) 16px}
+.cab h2,.tienda h2{font-size:clamp(22px,2vw,30px);line-height:1.2}
+.prendas{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 2px}
+.prendas li:last-child{grid-column:span 2}
 .prendas button{display:block;width:100%;text-align:left}
-.gancho{display:block;width:30px;height:48px;margin:-13px auto 0;fill:none;stroke:#77776f;stroke-width:2.2;stroke-linecap:round;position:relative}
-.foto{display:block;aspect-ratio:3/4;overflow:hidden;background:#d5d4cd}
-.foto img{transition:transform .7s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
-.nombre{display:block;margin-top:14px;font-weight:500}
-.precio{display:block;color:#55554f;font-size:15px}
-.flechas{display:flex;gap:12px;padding:36px var(--lado) 0;align-items:center}
-.flechas a{margin-right:auto}
-.flechas button{width:52px;height:52px;border:1px solid var(--tubo);display:grid;place-items:center;transition:background .2s,color .2s}
-.flechas button:hover{background:var(--tubo);color:#fff}
-.flechas svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
-@media(hover:hover){.prendas button:hover img{transform:scale(1.035)}.riel,.recorrido{cursor:grab}.arrastra,.arrastra *{cursor:grabbing!important}}
-.arrastra{scroll-snap-type:none!important;user-select:none}
-
-.moneda{background:var(--bolsa);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding:clamp(72px,9vw,136px) var(--lado)}
-.moneda .texto>p{margin:20px 0 32px;max-width:40ch;font-size:19px}
-.acciones{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
-.resultado{min-height:84px;margin-top:28px}
-.lanza{perspective:1200px;justify-self:center;width:min(400px,72vw);aspect-ratio:1}
-.disco{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.2,.65,.2,1)}
-.cara{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden;border:9px solid #cfc99a;background:#cfc99a}
-.cara img{border-radius:50%}
-.cara+.cara{transform:rotateY(180deg)}
+.foto{display:block;aspect-ratio:3/4;overflow:hidden;background:#f2f2f2}
+.prendas li:last-child .foto{aspect-ratio:auto;height:calc((100vw - 6px)/3)}
+.foto img{transition:opacity .3s}
+@media(hover:hover){.prendas button:hover img{opacity:.86}}
+.pie{display:flex;justify-content:space-between;gap:12px;padding:12px var(--lado) 0 12px}
+.prendas li:nth-child(4n+1) .pie{padding-left:var(--lado)}
 
 .tienda{padding-top:clamp(72px,9vw,136px)}
-.tienda .cab{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:end;padding:0 var(--lado) 40px}
-.tienda .cab p{max-width:44ch}
 .recorrido{overflow-x:auto;scrollbar-width:none}
-.recorrido img{width:auto;max-width:none;height:clamp(440px,74svh,760px);aspect-ratio:4200/1236;-webkit-user-drag:none}
-.contacto{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:40px var(--lado) clamp(72px,9vw,136px)}
+.recorrido::-webkit-scrollbar{display:none}
+.recorrido img{width:auto;max-width:none;height:clamp(440px,86svh,860px);aspect-ratio:4200/1236;-webkit-user-drag:none}
+@media(hover:hover){.recorrido{cursor:grab}.arrastra{cursor:grabbing;user-select:none}}
+.info{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding:28px var(--lado) clamp(72px,9vw,136px)}
+.info .enlace{display:flex;width:max-content}
+footer{border-top:1px solid var(--linea);padding:24px var(--lado);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center;color:var(--gris);font-size:13px}
+footer .logo{color:#000}
 
-footer{border-top:1px solid #d9d8d1;padding:32px var(--lado);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;font-size:15px;color:var(--gris)}
-footer .logo{color:var(--texto)}
-
-dialog{margin:auto;border:0;background:#fff;color:inherit;max-height:calc(100dvh - 32px);opacity:0;transition:opacity .25s,transform .25s,overlay .25s allow-discrete,display .25s allow-discrete;transform:translateY(12px)}
-dialog[open]{opacity:1;transform:none}
-@starting-style{dialog[open]{opacity:0;transform:translateY(12px)}}
-dialog:modal{overscroll-behavior:contain}
-dialog::backdrop{background:rgb(29 30 31/.5);overflow:hidden;overscroll-behavior:contain}
-dialog h1{font-family:var(--titulo);font-size:36px;line-height:1.1}
-.cerrar{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;background:#fff;z-index:1}
-.cerrar svg{width:18px;stroke:currentColor;stroke-width:1.6}
-#ficha{width:min(920px,calc(100vw - 32px))}
-.ficha{display:grid;grid-template-columns:1fr 1fr}
-.ficha>img{aspect-ratio:3/4;min-height:0}
-.datos{padding:64px 40px 40px;display:flex;flex-direction:column}
-.datos .precio{margin-top:8px;font-size:17px}
-fieldset{border:0;margin:32px 0 16px}
-legend{margin-bottom:12px;font-weight:500}
-.tallas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tallas label{position:relative;height:52px;display:grid;place-items:center;border:1px solid #b9b8b0;cursor:pointer}
+dialog{border:0;background:#fff;color:inherit;opacity:0;transition:opacity .25s,transform .3s,overlay .3s allow-discrete,display .3s allow-discrete}
+dialog[open]{opacity:1}
+@starting-style{dialog[open]{opacity:0}}
+dialog:modal{overscroll-behavior:contain;max-width:none;max-height:none}
+dialog::backdrop{background:rgb(0 0 0/.35);overflow:hidden;overscroll-behavior:contain}
+.cerrar{position:absolute;top:10px;right:calc(var(--lado) - 13px);width:44px;height:44px;display:grid;place-items:center;z-index:1}
+.cerrar svg{width:18px;stroke:currentColor;stroke-width:1.2}
+#ficha{width:100vw;height:100dvh}
+.ficha{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.ficha>img{height:100dvh;min-height:0;object-position:50% 25%}
+.datos{align-self:center;width:min(380px,100% - 2*var(--lado));margin:auto;padding:64px 0}
+.datos h1,.lista h1{font-size:24px;line-height:1.2}
+.datos .tela{margin-top:6px;color:var(--gris)}
+.datos .precio{margin-top:20px;font-size:16px}
+fieldset{border:0;margin:36px 0 8px}
+legend{margin-bottom:10px}
+.tallas{display:flex;border:1px solid #000}
+.tallas label{position:relative;flex:1;height:48px;display:grid;place-items:center;cursor:pointer}
+.tallas label+label{border-left:1px solid #000}
 .tallas input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.tallas label:has(:checked){background:var(--tubo);border-color:var(--tubo);color:#fff}
-.tallas label:has(:focus-visible){outline:2px solid var(--texto);outline-offset:3px}
-#pedido{width:min(480px,calc(100vw - 32px))}
-.lista{padding:32px}
-.lista>#vacio{margin:16px 0 24px;color:var(--gris)}
-.lista ul{list-style:none;margin:24px 0}
-.lista li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #e3e2dc}
-.lista li img{height:84px}
-.lista small{display:block;color:var(--gris);font-size:15px}
-.lista .total{display:flex;justify-content:space-between;font-weight:500;margin-bottom:24px}
-.aviso{min-height:1.5em;margin-top:12px;font-size:15px;color:var(--gris)}
-.lista .boton{width:100%}
+.tallas label:has(:checked){background:#000;color:#fff}
+.tallas label:has(:focus-visible){outline:2px solid #000;outline-offset:3px}
+.aviso{min-height:1.5em;margin-top:10px;color:var(--gris)}
+#pedido{width:min(440px,100vw);height:100dvh;margin:0 0 0 auto;transform:translateX(24px)}
+#pedido[open]{transform:none}
+@starting-style{#pedido[open]{transform:translateX(24px)}}
+.lista{padding:20px var(--lado) 24px;min-height:100%;display:flex;flex-direction:column}
+.lista #vacio{margin-top:32px;color:var(--gris)}
+.lista ul{list-style:none;margin:28px 0 auto}
+.lista li{display:grid;grid-template-columns:84px 1fr auto;gap:16px;padding-bottom:16px}
+.lista li img{height:112px}
+.lista li .enlace{align-self:start;min-height:44px;margin-top:-11px}
+.lista small{display:block;color:var(--gris);font-size:14px}
+.lista .total{display:flex;justify-content:space-between;border-top:1px solid var(--linea);padding:16px 0;margin-top:24px}
 [hidden]{display:none!important}
 
 @media(max-width:760px){
-  header{grid-template-columns:1fr auto;height:60px}
+  :root{--alto:56px}
+  header{grid-template-columns:1fr auto}
   header nav{display:none}
-  .portada{display:flex;flex-direction:column-reverse;height:auto;max-height:none;min-height:0}
-  .portada figure{height:58svh;min-height:380px}
-  .portada div{padding:28px var(--lado) 56px}
-  .portada h1{font-size:clamp(68px,22vw,120px)}
-  .portada p{margin:24px 0;font-size:18px}
-  .riel{scroll-padding-left:calc(var(--lado) + 12px)}
-  .tubo{height:204px;border-width:11px;border-radius:0 0 72px 72px}
-  .tubo::before{left:90px}.tubo::after{right:90px}
-  .rotulo{left:calc(var(--lado) + 32px);max-width:calc(100vw - 2*var(--lado) - 52px);padding-top:44px}
-  .prendas{margin:20px 0 0;padding:0 12px}
-  .prendas li{width:66vw}
-  .flechas{padding-top:28px}.flechas button{display:none}
-  .moneda{grid-template-columns:1fr;gap:40px}
-  .lanza{order:-1}
-  .tienda .cab{grid-template-columns:1fr;padding-bottom:28px}
-  .recorrido img{height:62svh}
-  .contacto .boton{width:100%}
-  .ficha{grid-template-columns:1fr}
-  .ficha>img{aspect-ratio:1;object-position:50% 25%}
-  .datos{padding:24px 20px}
-  fieldset{margin:20px 0 12px}
-  .lista{padding:28px 20px 20px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .colgando li{animation:mece 1.9s ease-out both}
-  .colgando li:nth-child(even){animation-duration:2.2s}
-  @keyframes mece{0%{transform:rotate(2.6deg)}25%{transform:rotate(-1.7deg)}50%{transform:rotate(.9deg)}75%{transform:rotate(-.4deg)}100%{transform:none}}
+  .portada{grid-template-columns:1fr}
+  .portada figure:first-child{display:none}
+  .prendas{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 2px}
+  .prendas li:last-child .foto{height:auto;aspect-ratio:1}
+  .pie{flex-direction:column;gap:0;padding:10px 12px 0!important}
+  .recorrido img{height:70svh}
+  .info{grid-template-columns:1fr;gap:16px}
+  #ficha .ficha{display:block;height:auto}
+  .ficha>img{height:62dvh}
+  .datos{width:auto;margin:0 var(--lado);padding:24px 0}
+  fieldset{margin-top:20px}
+  .cerrar{background:#fff;right:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <p class="demo">Demo de propuesta para Sergios Apparel, hecha por Pixel Studio Bolivia</p>
-<header>
-  <nav aria-label="Principal"><a href="#espacios">Colección</a><a href="#moneda">Moneda</a><a href="#tienda">Tienda</a></nav>
+<header class="sobre" id="cabecera">
+  <nav aria-label="Principal"><a href="#espacios">Colección</a><a href="#tienda">Tienda</a></nav>
   <a class="logo" href="#" aria-label="Sergios Apparel, inicio">SERGIOS·APPAREL</a>
   <button class="pedido" id="verPedido" type="button">Pedido (<span id="n">0</span>)</button>
 </header>
 
 <main>
-<div class="portada">
-  <div>
-    <h1>Enjoy life.</h1>
-    <p>Old Money made modern. Prendas de lino y algodón, en Santa Cruz de la Sierra.</p>
-    <a class="boton" href="#espacios">Ver la colección</a>
-  </div>
-  <figure><img src="img/cafe.jpg" width="1170" height="1554" fetchpriority="high" alt="Hombre con camisa blanca de cuello mao y pantalón claro, sentado con un café"></figure>
+<div class="portada" id="portada">
+  <figure><img src="img/marino.jpg" width="1170" height="1554" alt="Camisa azul marino y pantalón blanco de lino" style="object-position:50% 40%"></figure>
+  <figure><img src="img/cafe.jpg" width="1170" height="1554" fetchpriority="high" alt="Camisa blanca de cuello mao y pantalón claro, sentado con un café" style="object-position:68% 30%"></figure>
+  <div><h1>Enjoy life</h1><a class="enlace" href="#espacios">Ver la colección</a></div>
 </div>
 
-<section class="coleccion" id="espacios" aria-labelledby="tCol">
-  <div class="riel" id="riel" tabindex="0" role="group" aria-label="Prendas, desliza para ver más">
-    <div class="barra">
-      <div class="tubo"><div class="rotulo"><h2 id="tCol">La colección</h2><p>Made for the good life.</p></div></div>
-      <ul class="prendas" id="prendas"></ul>
-    </div>
-  </div>
-  <div class="flechas"><a class="enlace" href="https://sacshop.company.site" target="_blank" rel="noopener">Ver todo el catálogo</a>
-    <button type="button" data-mueve="-1" aria-label="Prendas anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button>
-    <button type="button" data-mueve="1" aria-label="Prendas siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button>
-  </div>
-</section>
-
-<section class="moneda" id="moneda" aria-labelledby="tMon">
-  <div class="texto">
-    <h2 id="tMon">Coin Flip Friendly Store</h2>
-    <p id="duelo"></p>
-    <div class="acciones">
-      <button class="boton" id="lanzar" type="button">Lanzar la moneda</button>
-      <button class="enlace" id="otro" type="button">Cambiar prendas</button>
-    </div>
-    <div class="resultado" aria-live="polite"><p id="salio"></p><button class="enlace" id="verGanadora" type="button" hidden>Ver la prenda</button></div>
-  </div>
-  <div class="lanza" aria-hidden="true"><div class="disco" id="disco"><div class="cara"><img alt=""></div><div class="cara"><img alt=""></div></div></div>
+<section id="espacios" aria-labelledby="tCol">
+  <div class="cab"><h2 id="tCol">Colección</h2><a class="enlace" href="https://sacshop.company.site" target="_blank" rel="noopener">Ver todo el catálogo</a></div>
+  <ul class="prendas" id="prendas"></ul>
 </section>
 
 <section class="tienda" id="tienda" aria-labelledby="tTie">
-  <div class="cab"><h2 id="tTie">Pasa por la tienda</h2><p>Edificio The Bond, Av. Beni entre 5to y 6to anillo.<br>Lunes a sábado, de 10:00 a 20:30.</p></div>
   <div class="recorrido" id="recorrido" tabindex="0" role="group" aria-label="Vista panorámica de la tienda"><img src="img/tienda.jpg" width="4200" height="1236" loading="lazy" alt="Interior de la tienda: percheros de tubo negro con poleras, shorts y camisas, mostrador claro y probador con arco"></div>
-  <div class="contacto" id="reservar">
-    <a class="boton" href="https://wa.me/59169070718" target="_blank" rel="noopener">Escribir al 69070718</a>
-    <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Sergios+Apparel+Av.+Beni+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar</a>
-    <a class="enlace" href="https://www.instagram.com/sergios.apparel/" target="_blank" rel="noopener">Ver @sergios.apparel</a>
+  <div class="info" id="reservar">
+    <h2 id="tTie">Tienda</h2>
+    <p>Edificio The Bond<br>Av. Beni entre 5to y 6to anillo<br>Santa Cruz de la Sierra<br><br>Lunes a sábado, 10:00 a 20:30</p>
+    <div>
+      <a class="enlace" href="https://wa.me/59169070718" target="_blank" rel="noopener">WhatsApp 69070718</a>
+      <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Sergios+Apparel+Av.+Beni+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="enlace" href="https://www.instagram.com/sergios.apparel/" target="_blank" rel="noopener">Instagram</a>
+    </div>
   </div>
 </section>
 </main>
@@ -220,7 +159,7 @@ legend{margin-bottom:12px;font-weight:500}
   <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"/></svg></button></form>
   <div class="ficha"><img id="fFoto" alt="">
     <form class="datos" id="fDatos">
-      <h1 id="fNombre"></h1><p class="precio" id="fTela"></p><p class="precio" id="fPrecio" aria-live="polite"></p>
+      <h1 id="fNombre"></h1><p class="tela" id="fTela"></p><p class="precio" id="fPrecio" aria-live="polite"></p>
       <fieldset><legend>Talla</legend><div class="tallas" id="tallas"></div><p class="aviso" id="aviso" aria-live="polite"></p></fieldset>
       <button class="boton">Agregar al pedido</button>
     </form>
@@ -237,22 +176,21 @@ legend{margin-bottom:12px;font-weight:500}
 /* ==== DATOS EDITABLES ==== */
 const WHATSAPP = '59169070718';
 /* Nombres, precios y tallas tomados de sacshop.company.site. r: talla solo por reserva. mas: recargo XL
-   pos: encuadre en el perchero. cara: encuadre en la moneda */
+   pos: encuadre de la foto. La última prenda ocupa doble ancho */
 const PRENDAS = [
-  {n:'Ocean Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:['S'], mas:10, f:'marino', pos:'50% 20%', cara:'50% 22%'},
-  {n:'Lugano Shirt',      d:'Camisa de lino y algodón',      p:440, t:['S','M','L'], r:['S'], f:'rayas', pos:'50% 50%', cara:'50% 70%'},
-  {n:'Black Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:[], mas:10, f:'negra', pos:'50% 30%', cara:'50% 42%'},
-  {n:'French Lines',      d:'Polera de algodón extra pesado',p:295, t:['S','M','L'], r:[], f:'polera', pos:'50% 55%', cara:'50% 55%'},
-  {n:'White Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:[], f:'blanca', pos:'50% 50%', cara:'50% 55%'},
-  {n:'White Lino Pant',   d:'Pantalón de lino premium',      p:390, t:['S','M','L','XL'], r:['S','L','XL'], f:'pantalon', pos:'50% 50%', cara:'50% 40%'},
-  {n:'Lugano White Shirt',d:'Camisa de lino premium',        p:440, t:['S','M','L'], r:['S','L'], f:'cafe', pos:'62% 40%', cara:'70% 38%'},
+  {n:'Ocean Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:['S'], mas:10, f:'marino', pos:'50% 20%'},
+  {n:'Lugano Shirt',      d:'Camisa de lino y algodón',      p:440, t:['S','M','L'], r:['S'], f:'rayas', pos:'50% 50%'},
+  {n:'Black Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:[], mas:10, f:'negra', pos:'50% 30%'},
+  {n:'French Lines',      d:'Polera de algodón extra pesado',p:295, t:['S','M','L'], r:[], f:'polera', pos:'50% 55%'},
+  {n:'White Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:[], f:'blanca', pos:'50% 50%'},
+  {n:'White Lino Pant',   d:'Pantalón de lino premium',      p:390, t:['S','M','L','XL'], r:['S','L','XL'], f:'pantalon', pos:'50% 50%'},
+  {n:'Lugano White Shirt',d:'Camisa de lino premium',        p:440, t:['S','M','L'], r:['S','L'], f:'cafe', pos:'50% 42%'},
 ];
 /* ========================= */
 const $ = id => document.getElementById(id), precio = (p,t) => p.p+(t==='XL'&&p.mas||0), foto = p => `img/${p.f}.jpg`;
-const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let actual = 0, pedido = [];
 
-$('prendas').innerHTML = PRENDAS.map((p,i)=>`<li><button type="button" data-i="${i}"><svg class="gancho" viewBox="0 0 30 48" aria-hidden="true"><path d="M7 13a8 8 0 1 1 11 7.4c-2.3 1-3 2.3-3 4.6V47"/></svg><span class="foto"><img src="${foto(p)}" alt="" loading="lazy" draggable="false" style="object-position:${p.pos}"></span><span class="nombre">${p.n}</span><span class="precio">${p.d}</span><span class="precio">Bs ${p.p}</span></button></li>`).join('');
+$('prendas').innerHTML = PRENDAS.map((p,i)=>`<li><button type="button" data-i="${i}"><span class="foto"><img src="${foto(p)}" alt="" loading="lazy" style="object-position:${p.pos}"></span><span class="pie"><span>${p.n}</span><span>Bs ${p.p}</span></span></button></li>`).join('');
 
 /* Ficha */
 function abrir(i){ actual=i; const p=PRENDAS[i]; $('fTela').textContent=p.d; $('fPrecio').textContent='Bs '+p.p; $('aviso').textContent='';
@@ -273,31 +211,18 @@ $('items').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
 $('verPedido').onclick=()=>$('pedido').showModal();
 pintar();
 
-/* Moneda */
-let par=[2,4], giro=0, gana=0;
-const caras=document.querySelectorAll('.cara img');
-function ponerPar(){ par.forEach((i,k)=>{ caras[k].src=foto(PRENDAS[i]); caras[k].style.objectPosition=PRENDAS[i].cara; });
-  $('duelo').textContent=`¿${PRENDAS[par[0]].n} o ${PRENDAS[par[1]].n}? Si no te decides, que elija la moneda.`; $('salio').textContent=''; $('verGanadora').hidden=true; }
-$('otro').onclick=()=>{ const antes=par.join(); do{ const a=Math.floor(Math.random()*PRENDAS.length); par=[a,(a+1+Math.floor(Math.random()*(PRENDAS.length-1)))%PRENDAS.length]; }while(par.join()===antes); ponerPar(); };
-$('lanzar').onclick=()=>{ const lado=Math.random()<.5?0:1; gana=par[lado]; $('salio').textContent=''; $('verGanadora').hidden=true;
-  giro=(Math.floor(giro/360)+5)*360+lado*180; $('disco').style.transform=`rotateY(${giro}deg)`; $('lanzar').disabled=$('otro').disabled=true;
-  setTimeout(()=>{ $('salio').textContent=`Salió: ${PRENDAS[gana].n}.`; $('verGanadora').hidden=false; $('lanzar').disabled=$('otro').disabled=false; },quieto?50:1550); };
-$('verGanadora').onclick=()=>abrir(gana);
-ponerPar();
 /* Conserva el pedido si la página se actualiza mientras está abierta */
 const vivo=window.claude?.hot; vivo?.snapshot?.(()=>({pedido})); if(vivo?.ready) vivo.ready(d=>{ if(d?.pedido){ pedido=d.pedido; pintar(); } });
 
-/* Perchero y recorrido: arrastrar con el mouse, flechas y balanceo al aparecer */
-for(const el of [$('riel'),$('recorrido')]){
-  let x=null, ini=0, movio=false;
-  el.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button===0){ x=e.clientX; ini=el.scrollLeft; movio=false; } });
-  addEventListener('pointermove',e=>{ if(x===null) return; const d=e.clientX-x; if(Math.abs(d)>5){ movio=true; el.classList.add('arrastra'); } if(movio) el.scrollLeft=ini-d; });
+/* Encabezado transparente sobre la portada */
+new IntersectionObserver(e=>$('cabecera').classList.toggle('sobre',e[0].isIntersecting),{rootMargin:'-170px 0px 0px'}).observe($('portada'));
+
+/* Tienda: arrastrar la panorámica con el mouse */
+{ const el=$('recorrido'); let x=null, ini=0;
+  el.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button===0){ x=e.clientX; ini=el.scrollLeft; el.classList.add('arrastra'); } });
+  addEventListener('pointermove',e=>{ if(x!==null) el.scrollLeft=ini-(e.clientX-x); });
   addEventListener('pointerup',()=>{ x=null; el.classList.remove('arrastra'); });
-  el.addEventListener('click',e=>{ if(movio){ e.stopPropagation(); e.preventDefault(); movio=false; } },true);
-  el.addEventListener('dragstart',e=>e.preventDefault());
-}
-document.querySelectorAll('[data-mueve]').forEach(b=>b.onclick=()=>$('riel').scrollBy({left:b.dataset.mueve*$('prendas').children[0].offsetWidth*2,behavior:quieto?'auto':'smooth'}));
-new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){ $('prendas').classList.add('colgando'); o.disconnect(); } },{threshold:.25}).observe($('prendas'));
+  el.addEventListener('dragstart',e=>e.preventDefault()); }
 
 /* Safari: cerrar tocando fuera */
 if(!('closedBy' in HTMLDialogElement.prototype)) document.querySelectorAll('dialog').forEach(d=>{
