@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Sergios Apparel | Enjoy life</title>
+<meta name="claude:search" content="Demo de página web para Sergios Apparel, tienda de ropa en Santa Cruz de la Sierra. Muestra la colección colgada de un perchero negro que se desliza, permite elegir talla y armar un pedido por WhatsApp, lanzar una moneda para decidir entre dos prendas y recorrer una foto panorámica de la tienda. Diseño minimalista en blanco, gris yeso y crema.">
 <meta name="description" content="Demo de página web para Sergios Apparel, ropa en Santa Cruz de la Sierra.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +65,8 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .foto img{transition:transform .7s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
 .nombre{display:block;margin-top:14px;font-weight:500}
 .precio{display:block;color:#55554f;font-size:15px}
-.flechas{display:flex;gap:12px;padding:36px var(--lado) 0;justify-content:flex-end}
+.flechas{display:flex;gap:12px;padding:36px var(--lado) 0;align-items:center}
+.flechas a{margin-right:auto}
 .flechas button{width:52px;height:52px;border:1px solid var(--tubo);display:grid;place-items:center;transition:background .2s,color .2s}
 .flechas button:hover{background:var(--tubo);color:#fff}
 .flechas svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -103,8 +105,8 @@ dialog h1{font-family:var(--titulo);font-size:36px;line-height:1.1}
 .ficha{display:grid;grid-template-columns:1fr 1fr}
 .ficha>img{aspect-ratio:3/4;min-height:0}
 .datos{padding:64px 40px 40px;display:flex;flex-direction:column}
-.datos .precio{margin-top:10px;font-size:17px}
-fieldset{border:0;margin:36px 0}
+.datos .precio{margin-top:8px;font-size:17px}
+fieldset{border:0;margin:32px 0 16px}
 legend{margin-bottom:12px;font-weight:500}
 .tallas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tallas label{position:relative;height:52px;display:grid;place-items:center;border:1px solid #b9b8b0;cursor:pointer}
@@ -113,11 +115,13 @@ legend{margin-bottom:12px;font-weight:500}
 .tallas label:has(:focus-visible){outline:2px solid var(--texto);outline-offset:3px}
 #pedido{width:min(480px,calc(100vw - 32px))}
 .lista{padding:32px}
-.lista>p{margin:16px 0 24px;color:var(--gris)}
+.lista>#vacio{margin:16px 0 24px;color:var(--gris)}
 .lista ul{list-style:none;margin:24px 0}
 .lista li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #e3e2dc}
 .lista li img{height:84px}
 .lista small{display:block;color:var(--gris);font-size:15px}
+.lista .total{display:flex;justify-content:space-between;font-weight:500;margin-bottom:24px}
+.aviso{min-height:1.5em;margin-top:12px;font-size:15px;color:var(--gris)}
 .lista .boton{width:100%}
 [hidden]{display:none!important}
 
@@ -135,7 +139,7 @@ legend{margin-bottom:12px;font-weight:500}
   .rotulo{left:calc(var(--lado) + 32px);max-width:calc(100vw - 2*var(--lado) - 52px);padding-top:44px}
   .prendas{margin:20px 0 0;padding:0 12px}
   .prendas li{width:66vw}
-  .flechas{display:none}
+  .flechas{padding-top:28px}.flechas button{display:none}
   .moneda{grid-template-columns:1fr;gap:40px}
   .lanza{order:-1}
   .tienda .cab{grid-template-columns:1fr;padding-bottom:28px}
@@ -144,7 +148,7 @@ legend{margin-bottom:12px;font-weight:500}
   .ficha{grid-template-columns:1fr}
   .ficha>img{aspect-ratio:1;object-position:50% 25%}
   .datos{padding:24px 20px}
-  fieldset{margin:24px 0}
+  fieldset{margin:20px 0 12px}
   .lista{padding:28px 20px 20px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -167,7 +171,7 @@ legend{margin-bottom:12px;font-weight:500}
 <div class="portada">
   <div>
     <h1>Enjoy life.</h1>
-    <p>Camisas, poleras, pantalones y shorts. En Santa Cruz de la Sierra.</p>
+    <p>Old Money made modern. Prendas de lino y algodón, en Santa Cruz de la Sierra.</p>
     <a class="boton" href="#espacios">Ver la colección</a>
   </div>
   <figure><img src="img/cafe.jpg" width="1170" height="1554" fetchpriority="high" alt="Hombre con camisa blanca de cuello mao y pantalón claro, sentado con un café"></figure>
@@ -176,11 +180,11 @@ legend{margin-bottom:12px;font-weight:500}
 <section class="coleccion" id="espacios" aria-labelledby="tCol">
   <div class="riel" id="riel" tabindex="0" role="group" aria-label="Prendas, desliza para ver más">
     <div class="barra">
-      <div class="tubo"><div class="rotulo"><h2 id="tCol">New Year Collection</h2><p>Made for the good life.</p></div></div>
+      <div class="tubo"><div class="rotulo"><h2 id="tCol">La colección</h2><p>Made for the good life.</p></div></div>
       <ul class="prendas" id="prendas"></ul>
     </div>
   </div>
-  <div class="flechas">
+  <div class="flechas"><a class="enlace" href="https://sacshop.company.site" target="_blank" rel="noopener">Ver todo el catálogo</a>
     <button type="button" data-mueve="-1" aria-label="Prendas anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button>
     <button type="button" data-mueve="1" aria-label="Prendas siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button>
   </div>
@@ -200,10 +204,11 @@ legend{margin-bottom:12px;font-weight:500}
 </section>
 
 <section class="tienda" id="tienda" aria-labelledby="tTie">
-  <div class="cab"><h2 id="tTie">Pasa por la tienda</h2><p>Estamos en Santa Cruz de la Sierra. Desliza la foto para recorrerla, de los percheros al probador.</p></div>
+  <div class="cab"><h2 id="tTie">Pasa por la tienda</h2><p>Edificio The Bond, Av. Beni entre 5to y 6to anillo.<br>Lunes a sábado, de 10:00 a 20:30.</p></div>
   <div class="recorrido" id="recorrido" tabindex="0" role="group" aria-label="Vista panorámica de la tienda"><img src="img/tienda.jpg" width="4200" height="1236" loading="lazy" alt="Interior de la tienda: percheros de tubo negro con poleras, shorts y camisas, mostrador claro y probador con arco"></div>
   <div class="contacto" id="reservar">
-    <a class="boton" href="https://ig.me/m/sergios.apparel" target="_blank" rel="noopener">Escribir por Instagram</a>
+    <a class="boton" href="https://wa.me/59169070718" target="_blank" rel="noopener">Escribir al 69070718</a>
+    <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Sergios+Apparel+Av.+Beni+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar</a>
     <a class="enlace" href="https://www.instagram.com/sergios.apparel/" target="_blank" rel="noopener">Ver @sergios.apparel</a>
   </div>
 </section>
@@ -215,8 +220,8 @@ legend{margin-bottom:12px;font-weight:500}
   <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"/></svg></button></form>
   <div class="ficha"><img id="fFoto" alt="">
     <form class="datos" id="fDatos">
-      <h1 id="fNombre"></h1><p class="precio">Precio a consultar</p>
-      <fieldset><legend>Talla</legend><div class="tallas" id="tallas"></div></fieldset>
+      <h1 id="fNombre"></h1><p class="precio" id="fTela"></p><p class="precio" id="fPrecio" aria-live="polite"></p>
+      <fieldset><legend>Talla</legend><div class="tallas" id="tallas"></div><p class="aviso" id="aviso" aria-live="polite"></p></fieldset>
       <button class="boton">Agregar al pedido</button>
     </form>
   </div>
@@ -224,41 +229,44 @@ legend{margin-bottom:12px;font-weight:500}
 
 <dialog id="pedido" aria-labelledby="pTit" closedby="any">
   <form method="dialog"><button class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"/></svg></button></form>
-  <div class="lista"><h1 id="pTit">Tu pedido</h1><p id="vacio">Todavía no agregaste prendas. Toca una en la colección para elegir tu talla.</p><ul id="items"></ul>
+  <div class="lista"><h1 id="pTit">Tu pedido</h1><p id="vacio">Todavía no agregaste prendas. Toca una en la colección para elegir tu talla.</p><ul id="items"></ul><p class="total" id="total"></p>
   <a class="boton" id="enviar" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></div>
 </dialog>
 
 <script>
 /* ==== DATOS EDITABLES ==== */
-const WHATSAPP = '';                       // Número de la tienda, ej. '59170000000'. Vacío: WhatsApp pide elegir el contacto.
-const TALLAS = ['S','M','L','XL'];         // Tallas de muestra: confirmar con la tienda
-const PRENDAS = [                          // pos: encuadre en el perchero. cara: encuadre en la moneda
-  {n:'Camisa azul marino',       f:'marino',   pos:'50% 20%', cara:'50% 22%'},
-  {n:'Camisa cuello mao a rayas',f:'rayas',    pos:'50% 50%', cara:'50% 70%'},
-  {n:'Camisa negra',             f:'negra',    pos:'50% 30%', cara:'50% 42%'},
-  {n:'Polera blanca a rayas',    f:'polera',   pos:'50% 55%', cara:'50% 55%'},
-  {n:'Camisa blanca',            f:'blanca',   pos:'50% 50%', cara:'50% 55%'},
-  {n:'Pantalón blanco',          f:'pantalon', pos:'50% 50%', cara:'50% 40%'},
-  {n:'Camisa cuello mao blanca', f:'cafe',     pos:'62% 40%', cara:'70% 38%'},
+const WHATSAPP = '59169070718';
+/* Nombres, precios y tallas tomados de sacshop.company.site. r: talla solo por reserva. mas: recargo XL
+   pos: encuadre en el perchero. cara: encuadre en la moneda */
+const PRENDAS = [
+  {n:'Ocean Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:['S'], mas:10, f:'marino', pos:'50% 20%', cara:'50% 22%'},
+  {n:'Lugano Shirt',      d:'Camisa de lino y algodón',      p:440, t:['S','M','L'], r:['S'], f:'rayas', pos:'50% 50%', cara:'50% 70%'},
+  {n:'Black Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:[], mas:10, f:'negra', pos:'50% 30%', cara:'50% 42%'},
+  {n:'French Lines',      d:'Polera de algodón extra pesado',p:295, t:['S','M','L'], r:[], f:'polera', pos:'50% 55%', cara:'50% 55%'},
+  {n:'White Lino Shirt',  d:'Camisa de lino premium',        p:440, t:['S','M','L','XL'], r:[], f:'blanca', pos:'50% 50%', cara:'50% 55%'},
+  {n:'White Lino Pant',   d:'Pantalón de lino premium',      p:390, t:['S','M','L','XL'], r:['S','L','XL'], f:'pantalon', pos:'50% 50%', cara:'50% 40%'},
+  {n:'Lugano White Shirt',d:'Camisa de lino premium',        p:440, t:['S','M','L'], r:['S','L'], f:'cafe', pos:'62% 40%', cara:'70% 38%'},
 ];
 /* ========================= */
-const $ = id => document.getElementById(id), foto = p => `img/${p.f}.jpg`;
+const $ = id => document.getElementById(id), precio = (p,t) => p.p+(t==='XL'&&p.mas||0), foto = p => `img/${p.f}.jpg`;
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let actual = 0, pedido = [];
 
-$('prendas').innerHTML = PRENDAS.map((p,i)=>`<li><button type="button" data-i="${i}"><svg class="gancho" viewBox="0 0 30 48" aria-hidden="true"><path d="M7 13a8 8 0 1 1 11 7.4c-2.3 1-3 2.3-3 4.6V47"/></svg><span class="foto"><img src="${foto(p)}" alt="" loading="lazy" draggable="false" style="object-position:${p.pos}"></span><span class="nombre">${p.n}</span><span class="precio">Precio a consultar</span></button></li>`).join('');
-$('tallas').innerHTML = TALLAS.map(t=>`<label><input type="radio" name="talla" value="${t}" required>${t}</label>`).join('');
+$('prendas').innerHTML = PRENDAS.map((p,i)=>`<li><button type="button" data-i="${i}"><svg class="gancho" viewBox="0 0 30 48" aria-hidden="true"><path d="M7 13a8 8 0 1 1 11 7.4c-2.3 1-3 2.3-3 4.6V47"/></svg><span class="foto"><img src="${foto(p)}" alt="" loading="lazy" draggable="false" style="object-position:${p.pos}"></span><span class="nombre">${p.n}</span><span class="precio">${p.d}</span><span class="precio">Bs ${p.p}</span></button></li>`).join('');
 
 /* Ficha */
-function abrir(i){ actual=i; const p=PRENDAS[i]; $('fDatos').reset(); $('fNombre').textContent=p.n; $('fFoto').src=foto(p); $('fFoto').alt=p.n; $('ficha').showModal(); }
+function abrir(i){ actual=i; const p=PRENDAS[i]; $('fTela').textContent=p.d; $('fPrecio').textContent='Bs '+p.p; $('aviso').textContent='';
+  $('tallas').innerHTML=p.t.map(t=>`<label><input type="radio" name="talla" value="${t}" required>${t}</label>`).join(''); $('fNombre').textContent=p.n; $('fFoto').src=foto(p); $('fFoto').alt=p.n; $('ficha').showModal(); }
 $('prendas').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) abrir(+b.dataset.i); });
+$('tallas').addEventListener('change',e=>{ const p=PRENDAS[actual], t=e.target.value; $('fPrecio').textContent='Bs '+precio(p,t); $('aviso').textContent=p.r.includes(t)?'Esta talla se pide por reserva.':''; });
 $('fDatos').addEventListener('submit',e=>{ e.preventDefault(); pedido.push({i:actual,t:new FormData(e.target).get('talla')}); pintar(); $('ficha').close(); $('pedido').showModal(); });
 
 /* Pedido */
 function pintar(){
   $('n').textContent=pedido.length; $('vacio').hidden=pedido.length>0; $('enviar').hidden=!pedido.length;
-  $('items').innerHTML=pedido.map((x,k)=>`<li><img src="${foto(PRENDAS[x.i])}" alt="" style="object-position:${PRENDAS[x.i].pos}"><span>${PRENDAS[x.i].n}<small>Talla ${x.t}</small></span><button class="enlace" type="button" data-k="${k}" aria-label="Quitar ${PRENDAS[x.i].n}, talla ${x.t}">Quitar</button></li>`).join('');
-  const m='Hola Sergios, quiero consultar por:\n'+pedido.map(x=>`- ${PRENDAS[x.i].n}, talla ${x.t}`).join('\n')+'\n¿Tienen disponible y qué precio tiene?';
+  $('items').innerHTML=pedido.map((x,k)=>`<li><img src="${foto(PRENDAS[x.i])}" alt="" style="object-position:${PRENDAS[x.i].pos}"><span>${PRENDAS[x.i].n}<small>Talla ${x.t}${PRENDAS[x.i].r.includes(x.t)?', por reserva':''}</small><small>Bs ${precio(PRENDAS[x.i],x.t)}</small></span><button class="enlace" type="button" data-k="${k}" aria-label="Quitar ${PRENDAS[x.i].n}, talla ${x.t}">Quitar</button></li>`).join('');
+  const total=pedido.reduce((a,x)=>a+precio(PRENDAS[x.i],x.t),0); $('total').hidden=!pedido.length; $('total').innerHTML=`<span>Total</span><span>Bs ${total}</span>`;
+  const m='Hola Sergios, quiero pedir:\n'+pedido.map(x=>`- ${PRENDAS[x.i].n}, talla ${x.t}${PRENDAS[x.i].r.includes(x.t)?' (reserva)':''}: Bs ${precio(PRENDAS[x.i],x.t)}`).join('\n')+`\nTotal: Bs ${total}\n¿Están disponibles?`;
   $('enviar').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
 }
 $('items').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ pedido.splice(+b.dataset.k,1); pintar(); $('pedido').querySelector('.cerrar').focus(); } });
@@ -269,13 +277,15 @@ pintar();
 let par=[2,4], giro=0, gana=0;
 const caras=document.querySelectorAll('.cara img');
 function ponerPar(){ par.forEach((i,k)=>{ caras[k].src=foto(PRENDAS[i]); caras[k].style.objectPosition=PRENDAS[i].cara; });
-  $('duelo').textContent=`¿${PRENDAS[par[0]].n} o ${PRENDAS[par[1]].n.toLowerCase()}? Si no te decides, que elija la moneda.`; $('salio').textContent=''; $('verGanadora').hidden=true; }
+  $('duelo').textContent=`¿${PRENDAS[par[0]].n} o ${PRENDAS[par[1]].n}? Si no te decides, que elija la moneda.`; $('salio').textContent=''; $('verGanadora').hidden=true; }
 $('otro').onclick=()=>{ const antes=par.join(); do{ const a=Math.floor(Math.random()*PRENDAS.length); par=[a,(a+1+Math.floor(Math.random()*(PRENDAS.length-1)))%PRENDAS.length]; }while(par.join()===antes); ponerPar(); };
 $('lanzar').onclick=()=>{ const lado=Math.random()<.5?0:1; gana=par[lado]; $('salio').textContent=''; $('verGanadora').hidden=true;
   giro=(Math.floor(giro/360)+5)*360+lado*180; $('disco').style.transform=`rotateY(${giro}deg)`; $('lanzar').disabled=$('otro').disabled=true;
-  setTimeout(()=>{ $('salio').textContent=`Salió: ${PRENDAS[gana].n.toLowerCase()}.`; $('verGanadora').hidden=false; $('lanzar').disabled=$('otro').disabled=false; },quieto?50:1550); };
+  setTimeout(()=>{ $('salio').textContent=`Salió: ${PRENDAS[gana].n}.`; $('verGanadora').hidden=false; $('lanzar').disabled=$('otro').disabled=false; },quieto?50:1550); };
 $('verGanadora').onclick=()=>abrir(gana);
 ponerPar();
+/* Conserva el pedido si la página se actualiza mientras está abierta */
+const vivo=window.claude?.hot; vivo?.snapshot?.(()=>({pedido})); if(vivo?.ready) vivo.ready(d=>{ if(d?.pedido){ pedido=d.pedido; pintar(); } });
 
 /* Perchero y recorrido: arrastrar con el mouse, flechas y balanceo al aparecer */
 for(const el of [$('riel'),$('recorrido')]){
