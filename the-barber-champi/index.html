@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Barber Champi · Barbería</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0d0b09;--k2:#17130f;--l:#2e271f;--g:#a89c8b;--w:#f6f0e6;--a:#e0a43a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--k);color:var(--w);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,.logo,.kpi b{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+.demo{position:fixed;inset:0 0 auto;z-index:50;background:var(--a);color:var(--k);font-size:11.5px;font-weight:600;text-align:center;padding:6px}
+nav{position:fixed;top:29px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(13,11,9,.9);border-bottom:1px solid var(--l)}
+.logo{font-size:24px}.logo span{color:var(--a)}
+.nav-cta{background:var(--a);color:var(--k);font-weight:700;font-size:13px;padding:9px 15px;border-radius:99px}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 22px 56px;background:radial-gradient(circle at 70% 28%,rgba(224,164,58,.22),transparent 55%);position:relative;overflow:hidden}
+.pole{position:absolute;top:120px;right:34px;width:46px;height:250px;border-radius:30px;border:5px solid var(--w);background:repeating-linear-gradient(45deg,#b8392e 0 16px,var(--w) 16px 32px,#27518f 32px 48px,var(--w) 48px 64px);background-size:100% 90.5px;animation:spin 2s linear infinite}
+@keyframes spin{to{background-position:0 90.5px}}
+.eye{color:var(--a);font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(68px,20vw,130px);line-height:.9;margin-bottom:16px}
+header p{color:var(--g);max-width:380px;margin-bottom:24px}
+.btn{display:inline-block;text-align:center;background:var(--a);color:var(--k);font-weight:800;padding:15px 26px;border-radius:99px;align-self:flex-start}
+section{padding:56px 20px;max-width:720px;margin:auto}
+h2{font-size:46px;line-height:1;margin-bottom:6px}
+.sub{color:var(--g);margin-bottom:24px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--l);font-weight:600}
+.item b{color:var(--a);white-space:nowrap}
+h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{padding:11px 15px;border-radius:12px;border:1px solid var(--l);background:var(--k2);font-weight:600;font-size:14px;transition:.15s}
+.hours .chip{padding:11px 0}
+.chip.on{background:var(--a);border-color:var(--a);color:var(--k)}
+.chip:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--l);background:var(--k2);color:var(--w);font:inherit;font-size:16px}
+#go{width:100%;margin-top:16px;font-size:16px;transition:.2s}
+#go:disabled{opacity:.35}
+.panel{border:1px solid var(--l);border-radius:20px;background:var(--k2);overflow:hidden}
+.ph{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--l);font-weight:700;font-size:13px}
+.ph span{color:var(--g);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--l);text-align:center}
+.kpi{padding:14px 4px}.kpi b{display:block;font-size:30px;color:var(--a)}.kpi span{font-size:10px;color:var(--g);text-transform:uppercase;letter-spacing:.1em}
+.ag{display:grid;grid-template-columns:50px 1fr auto;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--l)}
+.ag small{display:block;color:var(--g);font-size:12px}
+.tag{font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px;border:1px solid var(--a);color:var(--a)}
+.tag.ok{background:var(--a);color:var(--k)}
+.new{animation:flash 2.4s}
+@keyframes flash{0%,50%{background:rgba(224,164,58,.3)}}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;z-index:60;max-width:420px;margin:auto;background:var(--w);color:var(--k);border-radius:16px;padding:16px;font-weight:600;box-shadow:0 12px 40px #000a;transform:translateY(160%);transition:.35s;visibility:hidden}
+#toast.show{transform:none;visibility:visible}
+footer{text-align:center;color:var(--g);font-size:12px;padding:30px 20px 60px}
+</style>
+</head>
+<body>
+<div class="demo">Demo de propuesta · hecha por Pixel Studio Bolivia</div>
+<nav><div class="logo">THE BARBER <span>CHAMPI</span></div><a class="nav-cta" href="#reservar">Reservar</a></nav>
+
+<header>
+  <div class="pole" aria-hidden="true"></div>
+  <div class="eye">Barbería</div>
+  <h1>TU CORTE,<br>A TU HORA.</h1>
+  <p>Elige servicio, día y hora desde tu celular. Sin filas y sin esperar respuesta.</p>
+  <a class="btn" href="#reservar">Reservar turno</a>
+</header>
+
+<section id="servicios">
+  <div class="eye">Servicios</div><h2>Elige tu estilo</h2><p class="sub">Precios de ejemplo.</p>
+  <div id="menu"></div>
+</section>
+
+<section id="reservar">
+  <div class="eye">Reservas en línea</div><h2>Reserva tu turno</h2><p class="sub">Listo en menos de un minuto.</p>
+  <h4>1 · Servicio</h4><div class="chips" id="svc"></div>
+  <h4>2 · Día</h4><div class="chips" id="day"></div>
+  <h4>3 · Hora</h4><div class="hours" id="hour"></div>
+  <h4>4 · Tu nombre</h4><input id="name" placeholder="Escribe tu nombre" maxlength="30" autocomplete="off">
+  <button class="btn" id="go" disabled>Confirmar reserva</button>
+</section>
+
+<section id="panel">
+  <div class="eye">Panel de administración</div><h2>Tu agenda en el celular</h2><p class="sub">Cada reserva aparece aquí. Toca «Confirmar» para aceptarla.</p>
+  <div class="panel">
+    <div class="ph">Agenda <span>Datos de ejemplo</span></div>
+    <div class="kpis">
+      <div class="kpi"><b id="k-n"></b><span>Reservas</span></div>
+      <div class="kpi"><b id="k-p"></b><span>Pendientes</span></div>
+      <div class="kpi"><b id="k-bs"></b><span>Estimado Bs</span></div>
+    </div>
+    <div id="agenda"></div>
+  </div>
+</section>
+
+<footer>© The Barber Champi · Página demo creada por Pixel Studio Bolivia</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const SVC=[["Corte clásico",40],["Fade / degradado",50],["Barba",30],["Corte + barba",70]];
+const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const DAYS=[];for(let d=new Date();DAYS.length<5;d.setDate(d.getDate()+1))if(d.getDay())DAYS.push(DN[d.getDay()]+' '+d.getDate());
+const HOURS=['9:00','10:00','11:00','12:00','15:00','16:00','17:00','18:00'];
+const list=[
+ {day:0,hour:0,svc:1,name:"Cliente 1",ok:true},
+ {day:0,hour:2,svc:3,name:"Cliente 2",ok:true},
+ {day:0,hour:5,svc:0,name:"Cliente 3",ok:false}];
+const S={svc:null,day:0,hour:null};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e};
+
+$('menu').innerHTML=SVC.map(([n,p])=>`<div class="item">${n}<b>Bs ${p}</b></div>`).join('');
+
+function chips(key,labels){
+  $(key).replaceChildren(...labels.map((t,i)=>{
+    const b=el('button','chip'+(S[key]===i?' on':''),t);
+    b.disabled=key==='hour'&&list.some(r=>r.day===S.day&&r.hour===i);
+    b.onclick=()=>{S[key]=i;if(key==='day')S.hour=null;draw()};
+    return b}));
+}
+function draw(fresh){
+  chips('svc',SVC.map(s=>s[0]));chips('day',DAYS);chips('hour',HOURS);
+  $('go').disabled=S.svc===null||S.hour===null||!$('name').value.trim();
+  $('k-n').textContent=list.length;
+  $('k-p').textContent=list.filter(r=>!r.ok).length;
+  $('k-bs').textContent=list.reduce((t,r)=>t+SVC[r.svc][1],0);
+  $('agenda').replaceChildren(...[...list].sort((a,b)=>a.day-b.day||a.hour-b.hour).map(r=>{
+    const row=el('div','ag'+(r===fresh?' new':'')),who=el('div','',r.name),tag=el('button','tag'+(r.ok?' ok':''),r.ok?'Confirmada':'Confirmar');
+    who.append(el('small','',`${DAYS[r.day]} · ${SVC[r.svc][0]}`));
+    tag.onclick=()=>{r.ok=true;draw()};
+    row.append(el('b','',HOURS[r.hour]),who,tag);
+    return row}));
+}
+let timer;
+$('name').oninput=()=>draw();
+$('go').onclick=()=>{
+  const r={day:S.day,hour:S.hour,svc:S.svc,name:$('name').value.trim(),ok:false};
+  list.push(r);S.svc=S.hour=null;$('name').value='';draw(r);
+  $('toast').textContent=`✅ ¡Listo, ${r.name}! Tu turno: ${DAYS[r.day]} a las ${HOURS[r.hour]}.`;
+  $('toast').classList.add('show');clearTimeout(timer);
+  timer=setTimeout(()=>{$('toast').classList.remove('show');$('panel').scrollIntoView()},2200);
+};
+draw();
+</script>
+</body>
+</html>
