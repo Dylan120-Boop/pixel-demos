@@ -49,6 +49,12 @@
         <h3>Las boutiques que visito</h3><div class="pista">${marco('Foto en una boutique')}${marco('Foto de una vidriera')}${marco('Video del viaje')}${marco('Foto de la compra')}</div>
       </section>`;
     },
+    confianza() {
+      return `<section class="bloque confianza" aria-labelledby="confianza-t"><h2 class="tit" id="confianza-t">Casi diez años comprando para mis clientas</h2>
+        <dl><div><dt>Compro en la tienda</dt><dd>Las ventas son en vivo, así ves cada pieza antes de que la traiga.</dd></div>
+        <div><dt>Tu factura</dt><dd>Si la querés, pedila al hacer tu encargo.</dd></div>
+        <div><dt>Originales</dt><dd>Según la marca, la cartera trae un microchip que se puede verificar en sus boutiques.</dd></div></dl></section>`;
+    },
     directorio(t) {
       return `<nav class="directorio" aria-label="Categorías">${TIENDAS[t].cats.map(c => {
         const ps = deTienda(t).filter(p => p.cat === c); if (!ps.length) return '';
@@ -118,7 +124,7 @@
     }
   };
   const ORDEN = {
-    ps: ['viajes', 'directorio', 'novedades', 'encargo', 'favoritos', 'vendidos', ['virales', 'promos'], 'marcas', 'puerta', 'pie'],
+    ps: ['viajes', 'confianza', 'directorio', 'novedades', 'encargo', 'favoritos', 'vendidos', ['virales', 'promos'], 'marcas', 'puerta', 'pie'],
     bb: ['virales', 'paleta', 'novedades', 'look', 'vendidos', ['promos', 'lanzamientos'], 'favoritos', 'marcas', 'puerta', 'pie']
   };
   const armar = (k, t) => Array.isArray(k) ? `<div class="dupla">${k.map(x => S[x](t)).join('')}</div>` : S[k](t);

@@ -229,6 +229,14 @@ button.ver{text-decoration:underline}
   .viajes>h3:last-of-type,.viajes>.pista{grid-column:1/-1}
 }
 
+/* ---------- PS: por qué confiar */
+.confianza{padding:40px var(--pad);background:var(--vino);color:var(--calido)}
+.confianza dl{margin-top:26px}
+.confianza dl div{padding:16px 0;border-top:1px solid #F9F8F433}
+.confianza dt{font:500 1.45rem/1.15 var(--cor);margin-bottom:4px}
+.confianza dd{margin:0;max-width:44ch}
+@media (min-width:900px){.confianza dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}}
+
 /* ---------- BB: el look */
 .look figure{position:relative}
 .look figure>img{width:100%;aspect-ratio:4/5;object-fit:cover}
