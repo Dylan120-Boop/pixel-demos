@@ -10,7 +10,7 @@
 :root{
   --burgundy:#991C30;--burgundy-osc:#7B1425;--marfil:#F6F3EC;--rosa:#E7C5BA;--calido:#F9F8F4;--antiguo:#C68F9A;--negro:#191919;--vino:#43101B;
   --cor:Cormorant,"Cormorant Garamond",Georgia,serif;--jost:Jost,"Century Gothic",system-ui,sans-serif;
-  --muelle:60px;--asoma:40px;--franja:38px;--pad:20px;--aire:84px;
+  --muelle:60px;--piso:0px;--asoma:40px;--franja:38px;--pad:20px;--aire:84px;
   --sale:cubic-bezier(.22,1,.36,1);--va:cubic-bezier(.68,0,.14,1);
 }
 [data-t=ps]{--fondo:var(--marfil);--tinta:var(--negro);--suave:#55524D;--linea:#19191929;--caja:#fff;--r:0px;--rb:0px}
@@ -18,7 +18,7 @@
 
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font:400 1rem/1.45 var(--jost);color:var(--tinta);background:var(--fondo);padding-bottom:calc(var(--muelle) + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font:400 1rem/1.45 var(--jost);color:var(--tinta);background:var(--fondo);padding-bottom:calc(var(--muelle) + var(--piso) + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 img,video,svg{display:block}
 img{max-width:100%;height:auto}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -71,7 +71,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-l
 .velo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--pared),transparent 36%,transparent 44%,var(--pared) 80%)}
 .cuarto-ps{--pared:#EAE4D9}.cuarto-bb{--pared:#E9C6BB}
 .velo>:is(.cuarto-logo,.campana){z-index:1}
-.campana{position:absolute;bottom:calc(var(--muelle) + env(safe-area-inset-bottom) + 26px)}
+.campana{position:absolute;bottom:calc(var(--muelle) + var(--piso) + env(safe-area-inset-bottom) + 26px)}
 .cuarto-ps .campana{left:var(--pad);right:calc(var(--asoma) + 36px);color:var(--negro)}
 .cuarto-bb .campana{left:calc(var(--asoma) + 20px);right:var(--pad);color:var(--vino)}
 .campana h2{text-wrap:balance}
@@ -87,7 +87,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-l
 [data-t=bb] .costura-texto{left:0;font:500 1.12rem/1 var(--cor)}
 .costura:focus-visible{outline-offset:-4px}
 /* mientras las dos paredes están a la mitad no se lee ningún texto cortado */
-.campana,.costura-texto{transition:opacity .4s .3s}
+.campana,.costura-texto{transition:opacity .4s .3s,bottom .4s var(--va)}
 .intro .campana,.intro .costura-texto,.portada.sola .costura-texto,.portada.arrastra .costura-texto,[data-t=ps] .portada .cuarto-bb .campana,[data-t=bb] .portada .cuarto-ps .campana{opacity:0;transition-delay:0s;transition-duration:.18s}
 
 /* ---------- botones y títulos */
@@ -245,7 +245,7 @@ button.ver{text-decoration:underline}
 .pie :focus-visible{outline-color:#fff}
 
 /* ---------- muelle: la casa en miniatura */
-.muelle{position:fixed;z-index:6;left:0;right:0;bottom:0;display:grid;grid-template-columns:var(--ma,1.36fr) 1fr 72px;height:calc(var(--muelle) + env(safe-area-inset-bottom));transition:grid-template-columns .5s var(--va);box-shadow:0 -1px 0 #1919191f}
+.muelle{position:fixed;z-index:6;left:0;right:0;bottom:var(--piso);display:grid;grid-template-columns:var(--ma,1.36fr) 1fr 72px;height:calc(var(--muelle) + env(safe-area-inset-bottom));transition:grid-template-columns .5s var(--va);box-shadow:0 -1px 0 #1919191f}
 [data-t=bb] .muelle{--ma:.92fr}
 .muelle-t{display:grid;place-items:center;padding:0 6px env(safe-area-inset-bottom);text-decoration:none;text-align:center;line-height:1.1;white-space:nowrap;overflow:hidden}
 .muelle-t:first-child{background:var(--marfil);color:var(--negro);font:500 1.22rem/1 var(--cor)}
@@ -257,6 +257,21 @@ button.ver{text-decoration:underline}
 .muelle-bolsa svg{width:27px;height:27px}
 .muelle-bolsa b{position:absolute;left:50%;top:9px;margin-left:5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fff;color:var(--burgundy);font:500 .8125rem/20px var(--jost);text-align:center}
 .muelle :focus-visible{outline-offset:-5px}
+/* el plan gratis de Netlify pone su cartel abajo a la derecha: la barra sube y flota para no quedar tapada */
+@media (max-width:899px){
+  :root:has(#nl-badge-frame){--piso:60px}
+  :root:has(#nl-badge-frame) .muelle{left:12px;right:12px;height:var(--muelle);box-shadow:0 8px 26px #19191947}
+  :root:has(#nl-badge-frame) :is(.muelle-t,.muelle-bolsa){padding-bottom:0}
+  :root:has(#nl-badge-frame) .pie{margin-bottom:calc(-1*(var(--muelle) + var(--piso)));padding-bottom:calc(var(--muelle) + var(--piso) + 34px)}
+}
+@media (min-width:600px) and (max-width:899px){ /* acá entran uno al lado del otro */
+  :root:has(#nl-badge-frame){--piso:12px}
+  :root:has(#nl-badge-frame) .muelle{right:206px}
+}
+@media (max-width:599px) and (orientation:portrait){ /* y la foto sube con ella, así el texto no se encima con los productos */
+  .portada .cuarto-foto{transition:top .4s var(--va),height .4s var(--va)}
+  :root:has(#nl-badge-frame) .portada .cuarto-foto{top:-12%;height:112%;object-position:31% 45%}
+}
 .muelle-bolsa:focus-visible{outline-color:#fff}
 
 /* ---------- ventanas */
@@ -421,6 +436,7 @@ dialog::backdrop{background:#191919a8;overflow:hidden;overscroll-behavior:contai
   .campana p{display:none}
   .campana h2{margin-bottom:14px}
   .cuarto-ps h2{font-size:2.5rem}.cuarto-bb h2{font-size:2rem}
+  :root:has(#nl-badge-frame) .portada .cuarto-ps h2{font-size:2.15rem}
   .cuarto-logo{top:66px}
 }
 @media (max-width:380px){.muelle-t:first-child{font-size:1.1rem}.muelle{grid-template-columns:var(--ma,1.36fr) 1fr 60px}}
@@ -456,7 +472,7 @@ dialog::backdrop{background:#191919a8;overflow:hidden;overscroll-behavior:contai
   .portada .cuarto-foto{left:44%;width:56%;object-position:35% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
   .portada .cuarto-logo{top:30px;left:72px;width:236px}
   .portada .cuarto-bb .cuarto-logo,[data-logo-bb="2"] .portada .cuarto-bb .cuarto-logo,[data-logo-bb="3"] .portada .cuarto-bb .cuarto-logo{left:76px;margin:0;width:200px}
-  .portada .campana{right:auto;width:44%;bottom:calc(var(--muelle) + 14px)}
+  .portada .campana{right:auto;width:44%;bottom:calc(var(--muelle) + var(--piso) + 14px)}
   .portada .cuarto-ps .campana{left:72px}.portada .cuarto-bb .campana{left:76px}
   .portada .campana h2{font-size:2.1rem}
   .portada .velo::after{display:none}
