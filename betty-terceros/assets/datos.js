@@ -48,7 +48,7 @@
   ];
 
   const campanas = () => [
-    { id: 'c-ps-1', tienda: 'ps', titulo: 'Burgundy de temporada', texto: 'Carteras y accesorios que recién llegaron.', boton: 'Ver novedades', destino: 'novedades', foto: 'hero-ps', activa: true },
+    { id: 'c-ps-1', tienda: 'ps', titulo: 'Del mundo a tus manos', texto: 'Viajo, elijo cada pieza y te la traigo.', boton: 'Ver novedades', destino: 'novedades', foto: 'hero-ps', activa: true },
     { id: 'c-ps-2', tienda: 'ps', titulo: 'Regalos para mamá', texto: 'Elegí antes y llegás a tiempo.', boton: 'Ver accesorios', destino: 'cat:Accesorios', foto: 'c1-ps', activa: false },
     { id: 'c-bb-1', tienda: 'bb', titulo: 'Skincare recién llegado', texto: 'Sérums y cremas con entrega inmediata.', boton: 'Ver skincare', destino: 'cat:Skincare', foto: 'hero-bb', activa: true },
     { id: 'c-bb-2', tienda: 'bb', titulo: 'Semana del labial', texto: 'Todos los tonos de labial y gloss.', boton: 'Ver maquillaje', destino: 'cat:Maquillaje', foto: 'c2-bb', activa: false }
@@ -71,15 +71,15 @@
     return [
       { id: 'h1', cuando: h(38), quien: 'Carla', accion: 'cambió el precio de', sobre: 'Bruma perfumada', antes: 'Bs 340', despues: 'Bs 290', ref: 'bb-bruma', campo: 'precio', de: 340, a: 290 },
       { id: 'h2', cuando: h(95), quien: 'Ana', accion: 'marcó como agotado', sobre: 'Reloj con correa burgundy', antes: '1 en stock', despues: '', ref: 'ps-reloj', campo: 'stock', de: 1, a: 0 },
-      { id: 'h3', cuando: h(60 * 26), quien: 'Betty', accion: 'publicó la campaña', sobre: 'Burgundy de temporada', antes: '', despues: '' }
+      { id: 'h3', cuando: h(60 * 26), quien: 'Betty', accion: 'publicó la campaña', sobre: 'Del mundo a tus manos', antes: '', despues: '' }
     ];
   };
-  const semilla = () => ({ v: 1, logo: 1, productos: productos(), campanas: campanas(), videos: videos(), equipo: equipo(), historial: historial() });
+  const semilla = () => ({ v: 2, logo: 1, productos: productos(), campanas: campanas(), videos: videos(), equipo: equipo(), historial: historial() });
 
   // ---------- guardar y leer
   let memoria = null;
   function leer() {
-    try { const d = JSON.parse(localStorage.getItem(CLAVE)); if (d && d.v === 1) return d; } catch (e) { if (memoria) return memoria; }
+    try { const d = JSON.parse(localStorage.getItem(CLAVE)); if (d && d.v === 2) return d; } catch (e) { if (memoria) return memoria; }
     return memoria || semilla();
   }
   function guardar(d) {

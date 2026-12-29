@@ -38,6 +38,17 @@
   const bloque = (sec, clase, adentro) => `<section class="bloque ${clase || ''}" id="${sec}" aria-labelledby="${sec}-t">${adentro}</section>`;
 
   const S = {
+    viajes() {
+      const marco = (texto, clase) => `<div class="hueco ${clase || ''}"><span>${texto}</span></div>`;
+      const viaje = (lugar, cuando) => `<li><div><b>${lugar}</b><span>${cuando}</span></div><a class="boton linea" target="_blank" rel="noopener" href="${esc(wa(`Hola Betty, quiero encargar algo de su viaje a ${lugar}.`))}">Encargar</a></li>`;
+      return `<section class="bloque viajes" id="viajes" aria-labelledby="viajes-t">
+        ${marco('Acá va una foto de Betty de viaje', 'retrato')}
+        <div class="viajes-texto"><h2 class="tit" id="viajes-t">Del mundo a tus manos</h2><p>Soy Betty. Viajo todo el año, visito boutiques, miro qué se está usando y elijo yo misma cada cosa que traigo para mis clientas.</p></div>
+        <h3>Próximos viajes de compras</h3><ul class="agenda">${viaje('Miami', 'Marzo')}${viaje('Nueva York', 'Mayo')}${viaje('París', 'Septiembre')}</ul>
+        <p class="ejemplo">Los destinos y las fechas son de ejemplo.</p>
+        <h3>Las boutiques que visito</h3><div class="pista">${marco('Foto en una boutique')}${marco('Foto de una vidriera')}${marco('Video del viaje')}${marco('Foto de la compra')}</div>
+      </section>`;
+    },
     directorio(t) {
       return `<nav class="directorio" aria-label="Categorías">${TIENDAS[t].cats.map(c => {
         const ps = deTienda(t).filter(p => p.cat === c); if (!ps.length) return '';
@@ -107,7 +118,7 @@
     }
   };
   const ORDEN = {
-    ps: ['directorio', 'novedades', 'encargo', 'favoritos', 'vendidos', ['virales', 'promos'], 'marcas', 'puerta', 'pie'],
+    ps: ['viajes', 'directorio', 'novedades', 'encargo', 'favoritos', 'vendidos', ['virales', 'promos'], 'marcas', 'puerta', 'pie'],
     bb: ['virales', 'paleta', 'novedades', 'look', 'vendidos', ['promos', 'lanzamientos'], 'favoritos', 'marcas', 'puerta', 'pie']
   };
   const armar = (k, t) => Array.isArray(k) ? `<div class="dupla">${k.map(x => S[x](t)).join('')}</div>` : S[k](t);
@@ -309,7 +320,7 @@
   function dibujarMenu() {
     const lado = (t, extra) => `<div class="menu-lado" data-t="${t}"><a href="#/${t}">${imgLogo(t)}</a><ul>${TIENDAS[t].cats.map(c => `<li><a href="#/${t}/ver?cat=${encodeURIComponent(c)}">${esc(c)}</a></li>`).join('')}</ul><ul>${extra}</ul><i class="menu-foto" aria-hidden="true"></i></div>`;
     const it = (t, s, n) => `<li><a href="#/${t}/ver?sec=${s}">${n}</a></li>`;
-    $('#menu').innerHTML = `<button type="button" class="cerrar" data-cierra aria-label="Cerrar el menú">${ICO.cerrar}</button><nav class="menu-casa" aria-label="Las dos tiendas">${lado('ps', it('ps', 'novedades', 'Novedades') + it('ps', 'lanzamientos', 'Lanzamientos') + it('ps', 'promos', 'Promociones') + '<li><a href="#encargo" data-seccion="ps:encargo">Pedir por encargo</a></li>')}${lado('bb', '<li><a href="#virales" data-seccion="bb:virales">Virales</a></li>' + it('bb', 'novedades', 'Novedades') + it('bb', 'vendidos', 'Los más vendidos') + it('bb', 'promos', 'Promociones'))}</nav>`;
+    $('#menu').innerHTML = `<button type="button" class="cerrar" data-cierra aria-label="Cerrar el menú">${ICO.cerrar}</button><nav class="menu-casa" aria-label="Las dos tiendas">${lado('ps', '<li><a href="#viajes" data-seccion="ps:viajes">Mis viajes</a></li>' + it('ps', 'novedades', 'Novedades') + it('ps', 'lanzamientos', 'Lanzamientos') + it('ps', 'promos', 'Promociones') + '<li><a href="#encargo" data-seccion="ps:encargo">Pedir por encargo</a></li>')}${lado('bb', '<li><a href="#virales" data-seccion="bb:virales">Virales</a></li>' + it('bb', 'novedades', 'Novedades') + it('bb', 'vendidos', 'Los más vendidos') + it('bb', 'promos', 'Promociones'))}</nav>`;
   }
   function resultados(q) {
     const ps = B.llano(q).split(/\s+/).filter(Boolean); if (!ps.length) return null;
