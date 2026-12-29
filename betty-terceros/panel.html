@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de Betty (demostración)</title>
+<meta name="description" content="Demostración del panel para manejar productos, stock, campañas y equipo. Personas y datos de ejemplo.">
+<meta name="theme-color" content="#191919">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<meta property="og:title" content="Panel de Betty Terceros">
+<meta property="og:description" content="Demostración del panel: productos, Excel, campañas, equipo e historial.">
+<meta property="og:url" content="https://betty-terceros-demo.netlify.app/panel.html">
+<meta property="og:image" content="https://betty-terceros-demo.netlify.app/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartera burgundy, lentes y pañuelo de Personal Shopper junto a perfume, labial y crema de Beauty Shop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icono.png">
+<link rel="apple-touch-icon" href="assets/img/icono.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fuentes/jost-400.woff2" crossorigin>
+<link rel="stylesheet" href="assets/tienda.css">
+<link rel="stylesheet" href="assets/panel.css">
+<script src="assets/datos.js" defer></script>
+<script src="assets/panel.js" defer></script>
+</head>
+<body class="panel" data-t="panel">
+
+<aside class="aviso" aria-label="Sobre esta demostración"><p>Demostración</p><span>Los cambios quedan en este dispositivo</span></aside>
+<header class="p-cabeza" id="cabeza"></header>
+<nav class="p-nav" id="nav" aria-label="Secciones del panel"></nav>
+<main id="contenido" tabindex="-1"></main>
+<aside class="p-vista" id="vista" aria-label="Vista previa de la página" hidden></aside>
+<div class="p-estado" id="estado" role="status"></div>
+<dialog id="hoja" class="hoja p-hoja" aria-labelledby="hoja-t" closedby="closerequest"></dialog>
+<noscript>Esta demostración necesita JavaScript para funcionar.</noscript>
+</body>
+</html>
