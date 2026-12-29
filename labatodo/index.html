@@ -1,62 +1,183 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Labatodo · Lavandería en Santa Cruz</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#d9f0f6">
+<title>Labatodo, lavandería en Santa Cruz</title>
+<meta name="description" content="Lavaseco, lavado al vapor y lavado por kilo en Calle Murillo 254, Santa Cruz.">
 <style>
-:root{--r:#d3121a;--ink:#2b2625;--mut:#6d6563;--sky:#e8f6fa;--line:#e7e1e0}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.5;padding-bottom:90px}
-.demo{background:var(--ink);color:#fff;font-size:11px;text-align:center;padding:6px}
-section,header{padding:40px 22px;max-width:860px;margin:0 auto}
-header{text-align:center}header img{width:min(300px,80%)}
-h1{font-size:34px;line-height:1.1;margin:8px 0 12px;text-wrap:balance}h2{font-size:26px;margin-bottom:16px}
-p{color:var(--mut)}
-.btn{display:inline-block;border:0;border-radius:999px;padding:14px 22px;font:700 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
-.wa{background:#25d366;color:#06210f}.red{background:var(--r);color:#fff}.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.svc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer}
-.svc input{width:22px;height:22px;accent-color:var(--r);flex:none}.svc div{flex:1}.svc b{display:block}.svc small{color:var(--mut)}
-.price{font-weight:700;color:var(--r);white-space:nowrap}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--sky)}.photos img:first-child{grid-column:1/-1;aspect-ratio:16/10}
-.box{background:var(--sky);border-radius:20px;padding:22px;margin-bottom:10px}
-.promo{background:var(--r);color:#fff;border-radius:20px;padding:26px;text-align:center}.promo b{font-size:52px;display:block;line-height:1}
-a.tel{color:var(--r);font-weight:700}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px;text-align:center}.bar .btn{width:min(100%,420px)}
-dialog{border:0;border-radius:20px;padding:22px;width:min(92vw,400px);margin:auto}dialog::backdrop{background:#0008}
-dialog label{display:block;font-size:13px;margin-top:12px}dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px}
-footer{text-align:center;font-size:12px;color:var(--mut);padding:24px}
+@font-face{font-family:Franklin;src:url(franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Franklin;src:url(franklin-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+:root{--rojo:#d8121b;--gris:#645b56;--tinta:#2d2623;--agua:#d9f0f6;--burbuja:#8fd3e4;--linea:#b9dde6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Franklin,"Franklin Gothic Medium",Arial,sans-serif;color:var(--tinta);background:#fff}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+h1,h2{font-weight:900;font-style:italic;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,8.6vw,56px)}
+.aviso{background:var(--tinta);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:25px;font-weight:700;text-decoration:none;cursor:pointer}
+.boton.lleno{background:var(--rojo);color:#fff}.boton.blanco{background:#fff;color:var(--rojo)}.boton.borde{border:2px solid var(--tinta);background:none}
+
+.lavado{background:var(--agua)}
+.marco{max-width:1160px;margin:0 auto;padding:0 22px}
+.cabeza{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px}
+.cabeza img{width:138px;height:auto;display:block}
+.cabeza a{font-weight:700;font-variant-numeric:tabular-nums;text-underline-offset:4px;padding:10px 0;white-space:nowrap}
+h1{font-size:clamp(50px,14.6vw,104px);color:var(--rojo);padding-top:34px}
+.bajada{font-size:19px;margin-top:18px;max-width:30em}
+.maquina{display:block;width:min(100%,430px);margin:22px auto 0;overflow:visible}
+#ropa{transform-origin:200px 200px}
+#tambor{transform-origin:200px 200px;animation:girar 16s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+#ola{animation:ola 5s ease-in-out infinite alternate}@keyframes ola{from{transform:translateX(-34px)}to{transform:translateX(0)}}
+
+.pedido{padding:44px 0 56px}
+.pedido>p{margin-top:12px}
+.fila{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:20px 0;border-bottom:2px solid var(--linea)}
+.fila h3{font-size:22px;font-weight:800;line-height:1.15}
+.fila p{color:var(--gris);font-size:16px}
+.fila .precio{font-weight:700;color:var(--tinta)}
+.pasos{display:flex;align-items:center;gap:4px;grid-row:1/3;grid-column:2}
+.pasos button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--rojo);font-size:26px;font-weight:700;line-height:1;cursor:pointer}
+.pasos button:active{transform:scale(.92)}
+.pasos button:last-child{background:var(--rojo);color:#fff}
+.pasos button:disabled{color:#a9bcc2;background:none;cursor:default}
+.pasos output{min-width:34px;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+
+.promo{background:var(--rojo);color:#fff;padding:60px 0 64px}
+.promo .marco{display:grid;gap:34px}
+.promo p{font-size:19px;margin:14px 0 24px}
+.pila{display:grid;gap:7px;max-width:430px;width:100%}
+.pila div{height:66px;border-radius:33px 14px 14px 33px;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;font-weight:800;font-size:18px;color:var(--tinta);background-image:linear-gradient(transparent 31px,#0002 31px 33px,transparent 33px);background-size:calc(100% - 104px) 100%;background-repeat:no-repeat}
+.pila div:nth-child(1){background-color:#1f5fc4;color:#fff}.pila div:nth-child(2){background-color:#fff;margin-left:12px}.pila div:nth-child(3){background-color:#c9d3cf;margin-left:3px}
+
+.local{padding:66px 0}
+.local .marco{display:grid;gap:38px}
+.foto{position:relative;width:min(84%,400px);margin:0 auto}
+.foto img{display:block;width:100%;height:auto;border-radius:50%;padding:7%}
+.foto svg{position:absolute;inset:0;width:100%}
+.dir{font-size:21px;margin:16px 0 24px}
+.fonos{margin-top:26px}.fonos a{font-weight:700;text-underline-offset:4px;display:inline-block;padding:6px 0;white-space:nowrap}
+.recojo{border-top:2px solid var(--linea);padding:44px 0 60px}
+.recojo h2{font-size:clamp(28px,7vw,42px);max-width:15em}
+.recojo p{margin:14px 0 22px;max-width:36em}
+
+.panel{background:#efeceb;padding:52px 0 60px}
+.panel h2{font-size:clamp(28px,7vw,42px)}
+.panel p{margin:12px 0 0;max-width:38em}
+.campos{display:grid;gap:14px;margin-top:26px;max-width:520px}
+.campos label{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
+.campos span small{display:block;font-weight:400;font-size:15px;color:var(--gris)}
+.campos input[type=number]{width:118px;height:50px;border:2px solid #b5aca8;border-radius:8px;background:#fff;padding:0 12px;font-size:18px;font-weight:700;text-align:right}
+.campos input[type=checkbox]{width:28px;height:28px;accent-color:var(--rojo)}
+.pie{background:#efeceb;padding:0 0 40px;font-size:15px;color:var(--gris)}
+
+.barra{position:fixed;inset:auto 0 0;background:var(--tinta);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:16px;transform:translateY(110%);visibility:hidden;transition:transform .25s ease-out,visibility .25s;z-index:5}
+.barra.ver{transform:none;visibility:visible}
+.barra p{flex:1;max-width:520px;line-height:1.25;font-size:15px}.barra b{display:block;font-size:18px}
+.barra .boton{background:#25d366;color:#062a13;padding:0 20px;white-space:nowrap}
+.barra :focus-visible{outline-color:#fff}
+body.con-pedido{padding-bottom:80px}
+
+@media(min-width:900px){
+.dos{display:grid;grid-template-columns:1.35fr 1fr;gap:0 64px}
+.dos .maquina{grid-row:1/3;grid-column:2;position:sticky;top:40px;width:100%;max-width:520px;margin-top:40px;align-self:start}
+.dos h1{padding-top:64px;font-size:clamp(58px,6.7vw,86px)}
+.pedido{padding:64px 0 90px}
+.promo,.local{padding:96px 0}
+.promo .marco,.local .marco{grid-template-columns:1fr 1fr;align-items:center;gap:72px}.pila div{height:84px;border-radius:42px 16px 16px 42px;background-image:linear-gradient(transparent 40px,#0002 40px 42px,transparent 42px)}
+.pila{max-width:none}}
+@media(prefers-reduced-motion:reduce){#tambor,#ola{animation:none}html{scroll-behavior:auto}.barra{transition:none}}
 </style></head><body>
-<div class="demo">Demo de propuesta para Labatodo · hecha por Pixel Studio Bolivia</div>
-<header>
-<img src="img/logo.jpg" alt="Labatodo, se escribe mal pero se lava bien. Lavandería">
-<h1>Tu ropa limpia, sin complicarte</h1>
-<p>Lavaseco, lavado al vapor y lavado por kilo en el centro de Santa Cruz.</p>
-<div class="acts"><a class="btn red" href="#servicios">Ver servicios</a><a class="btn ghost" href="#donde">Cómo llegar</a></div>
-</header>
-<section id="servicios"><h2>Servicios</h2><p style="margin-bottom:16px">Marcá lo que necesitás y consultá por WhatsApp.</p><div id="list"></div></section>
-<section><div class="promo"><b>3x2</b>Te lavamos 3 edredones por el precio de 2</div></section>
-<section><h2>Así trabajamos</h2><div class="photos"><img src="img/maquinas.jpg" alt="Lavadoras industriales"><img src="img/edredones.jpg" alt="Edredones lavados y doblados"><img src="img/confianza.jpg" alt="Apretón de manos con guantes"></div></section>
-<section><div class="box"><h2>Recojo y entrega a domicilio</h2><p>Próximamente en 2027. Vamos por tu ropa y te la devolvemos limpia.</p></div></section>
-<section id="donde"><h2>Dónde estamos</h2>
-<p>Calle Murillo 254, entre Arenales y Charcas</p>
-<p>Fijos: <a class="tel" href="tel:+59133304919">3 304919</a> · <a class="tel" href="tel:+59133347949">3 347949</a></p>
-<p>WhatsApp: <a class="tel" href="https://wa.me/59160900300">60900300</a></p>
-<div class="acts" style="justify-content:flex-start"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Calle+Murillo+254+Santa+Cruz+de+la+Sierra" target="_blank" rel="noopener">Abrir en Maps</a></div></section>
-<footer>Página demo creada por Pixel Studio Bolivia<br><button class="btn ghost" id="open" style="margin-top:12px">Probar el panel de precios</button></footer>
-<div class="bar"><a class="btn wa" id="send" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
-<dialog id="panel"><form method="dialog"><h2>Panel de precios</h2><p>Demo: los cambios se guardan solo en este dispositivo.</p><div id="fields"></div><div class="acts"><button class="btn red">Listo</button></div></form></dialog>
+<p class="aviso">Demo para Labatodo, hecha por Pixel Studio Bolivia</p>
+<main>
+<div class="lavado"><div class="marco">
+<header class="cabeza"><img src="img/marca.png" alt="Labatodo" width="515" height="82"><a href="https://wa.me/59160900300">WhatsApp 60900300</a></header>
+<div class="dos">
+<div><h1>Se escribe mal, pero se lava bien.</h1>
+<p class="bajada">Lavaseco, lavado al vapor y lavado por kilo en Calle Murillo 254, Santa Cruz.</p></div>
+<svg class="maquina" viewBox="0 0 400 400" role="img" aria-label="Lavadora girando con la ropa de tu pedido">
+<defs>
+<clipPath id="vidrio"><circle cx="200" cy="200" r="142"/></clipPath>
+<pattern id="hoyos" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.6" fill="#3f6470"/></pattern>
+<radialGradient id="b" cx=".62" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#d3f0f7"/><stop offset="1" stop-color="#7cc9de"/></radialGradient>
+<path id="g-kilo" d="M-22-26-9-31Q0-20 9-31L22-26 40-8 27 4 20-3V32H-20V-3L-27 4-40-8Z"/>
+<path id="g-seco" d="M-20-30-7-34 0-10 7-34 20-30 32-20 34 22H23L21-8V36H-21V-8L-23 22H-34L-32-20Z"/>
+<path id="g-vapor" d="M-13-34-5-24H5L13-34 15-6 30 34H-30L-15-6Z"/>
+<path id="g-edredon" d="M-34-24H28Q38-24 38-14V14Q38 24 28 24H-34Q-42 12-34 0-42-12-34-24Z"/>
+<path id="g-media" d="M-10-30H11V4L28 18Q33 32 17 32L-5 22Q-10 18-10 8Z"/>
+</defs>
+<circle cx="200" cy="200" r="190" fill="none" stroke="#d8121b" stroke-width="15" stroke-linecap="round" stroke-dasharray="880 1194" transform="rotate(-112 200 200)"/>
+<circle cx="200" cy="200" r="156" fill="#fff"/><circle cx="200" cy="200" r="156" fill="none" stroke="#c4cfd3" stroke-width="3"/>
+<circle cx="200" cy="200" r="142" fill="#2c4a55"/>
+<g clip-path="url(#vidrio)">
+<g id="tambor"><circle cx="200" cy="200" r="142" fill="url(#hoyos)"/><g id="ropa"></g></g>
+<path id="ola" d="M0 246Q50 228 100 246T200 246 300 246 400 246 500 246V400H0Z" fill="#8fd3e4" opacity=".5"/>
+<path d="M92 158A118 118 0 0 1 158 92" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".55"/>
+</g>
+<g><circle cx="76" cy="66" r="44" fill="url(#b)"/><circle cx="124" cy="104" r="23" fill="url(#b)"/><circle cx="62" cy="126" r="15" fill="url(#b)"/><circle cx="82" cy="8" r="13" fill="url(#b)"/><circle cx="18" cy="112" r="11" fill="url(#b)"/></g>
+</svg>
+<section class="pedido" id="pedido"><h2>¿Qué nos traés?</h2><p>Metelo a la lavadora y mandanos la lista por WhatsApp.</p><div id="filas"></div></section>
+</div></div></div>
+
+<section class="promo" id="promo"><div class="marco">
+<div><h2>Traé 3 edredones, pagá 2.</h2><p>El tercero lo lavamos gratis.</p><button class="boton blanco" id="tres">Agregar 3 edredones</button></div>
+<div class="pila" aria-hidden="true"><div>Pagás</div><div>Pagás</div><div>Gratis</div></div>
+</div></section>
+
+<section class="local"><div class="marco">
+<div class="foto"><img src="img/maquinas.jpg" alt="Lavadoras industriales con las puertas abiertas" width="650" height="650" loading="lazy"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="#d8121b" stroke-width="13" stroke-linecap="round" stroke-dasharray="880 1194" transform="rotate(20 200 200)"/></svg></div>
+<div><h2>Calle Murillo 254</h2><p class="dir">Entre Arenales y Charcas, Santa Cruz de la Sierra.</p>
+<a class="boton lleno" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Calle+Murillo+254+Santa+Cruz+de+la+Sierra">Cómo llegar</a>
+<p class="fonos">Llamanos al <a href="tel:+59133304919">3 304919</a> o al <a href="tel:+59133347949">3 347949</a></p></div>
+</div></section>
+
+<div class="marco"><section class="recojo"><h2>En 2027 vamos por tu ropa sucia y te la regresamos limpia.</h2><p>Escribinos y te avisamos cuando empiece el recojo a domicilio.</p>
+<a class="boton borde" target="_blank" rel="noopener" href="https://wa.me/59160900300?text=Hola%20Labatodo%2C%20av%C3%ADsenme%20cuando%20empiece%20el%20recojo%20a%20domicilio.">Avisame cuando empiece</a></section></div>
+</main>
+
+<section class="panel"><div class="marco"><h2>Tu panel de precios</h2>
+<p>Cambiá un precio acá y mirá cómo se actualiza arriba. En la página final, esta parte se abre con clave y tus clientes no la ven.</p>
+<div class="campos" id="campos"></div></div></section>
+<footer class="pie"><div class="marco">Página demo creada por Pixel Studio Bolivia</div></footer>
+
+<div class="barra" id="barra"><p aria-live="polite"><b id="total"></b><span id="resumen"></span></p><a class="boton" id="enviar" target="_blank" rel="noopener">Enviar pedido</a></div>
+
 <script>
-const S=[["lavaseco","Lavaseco","Prendas delicadas y trajes"],["vapor","Lavado al vapor","Limpieza con vapor"],["kilo","Lavado por kilo","La ropa de todos los días"],["edredon","Edredones","Promo 3x2"]];
-let P={};try{P=JSON.parse(localStorage.getItem("labatodo"))||{}}catch(e){}
-const $=id=>document.getElementById(id),price=k=>P[k]?"Bs "+P[k]:"Consultar";
-S.forEach(([k,n,d])=>{
-$("list").insertAdjacentHTML("beforeend",`<label class="svc"><input type="checkbox" value="${n}"><div><b>${n}</b><small>${d}</small></div><span class="price" id="p-${k}"></span></label>`);
-$("fields").insertAdjacentHTML("beforeend",`<label>${n} (Bs)<input type="number" min="0" step="0.5" data-k="${k}"></label>`)});
-function draw(){S.forEach(([k])=>$("p-"+k).textContent=price(k));
-const sel=[...document.querySelectorAll("#list input:checked")].map(i=>i.value);
-$("send").href="https://wa.me/59160900300?text="+encodeURIComponent("Hola Labatodo, quiero consultar"+(sel.length?" por: "+sel.join(", "):"")+".")}
-$("list").onchange=draw;
-$("open").onclick=()=>{document.querySelectorAll("[data-k]").forEach(i=>i.value=P[i.dataset.k]||"");$("panel").showModal()};
-$("fields").oninput=e=>{P[e.target.dataset.k]=e.target.value;try{localStorage.setItem("labatodo",JSON.stringify(P))}catch(e){}draw()};
-draw();
+const S=[
+{k:"kilo",n:"Lavado por kilo",d:"La ropa de todos los días",u:["kilo","kilos"],m:n=>n+(n>1?" kilos":" kilo")+" de ropa",c:["#fff","#f3b9bc","#9ed8e6"]},
+{k:"seco",n:"Lavaseco",d:"Trajes, vestidos y prendas delicadas",u:["prenda"],m:n=>n+(n>1?" prendas":" prenda")+" a lavaseco",c:["#8d817b","#c9bfba"]},
+{k:"vapor",n:"Lavado al vapor",d:"Se cuenta por prenda",u:["prenda"],m:n=>n+(n>1?" prendas":" prenda")+" al vapor",c:["#e8464d","#f6d4a2"]},
+{k:"edredon",n:"Edredones",d:"Se cuentan por unidad",u:["edredón"],m:n=>n+(n>1?" edredones":" edredón"),c:["#3b7bdc","#fff","#c9d3cf"]}];
+const $=i=>document.getElementById(i),Q={};
+let P={precios:{},promo:true};try{P=Object.assign(P,JSON.parse(localStorage.getItem("labatodo-demo")))}catch(e){}
+const bs=n=>"Bs "+n.toLocaleString("es-BO",{maximumFractionDigits:2});
+S.forEach(s=>{Q[s.k]=0;
+$("filas").insertAdjacentHTML("beforeend",`<div class="fila"><h3>${s.n}</h3><p>${s.d}<br><span class="precio" id="p-${s.k}"></span></p><div class="pasos"><button data-k="${s.k}" data-d="-1" aria-label="Quitar ${s.n}">−</button><output id="q-${s.k}">0</output><button data-k="${s.k}" data-d="1" aria-label="Agregar ${s.n}">+</button></div></div>`);
+$("campos").insertAdjacentHTML("beforeend",`<label><span>${s.n}<small>Bs por ${s.u[0]}</small></span><input type="number" inputmode="decimal" min="0" step="0.5" placeholder="0" data-p="${s.k}" value="${P.precios[s.k]||""}"></label>`)});
+$("campos").insertAdjacentHTML("beforeend",`<label><span>Promo 3x2 en edredones<small>Se muestra en tu página</small></span><input type="checkbox" id="conpromo" ${P.promo?"checked":""}></label>`);
+const lugares=[[200,275,12],[140,238,-38],[262,236,48],[205,205,170],[150,155,115],[255,160,-120],[200,122,80]];
+function ropa(){
+  let l=[];S.forEach(s=>{for(let i=0;i<Math.min(Q[s.k],4);i++)l.push([i,s.k,s.c[i%s.c.length]])});
+  l.sort((a,b)=>a[0]-b[0]);
+  if(!l.length)l=[[0,"kilo","#fff"],[0,"media","#e8464d"],[0,"media","#9ed8e6"]];
+  $("ropa").innerHTML=l.slice(0,7).map(([,k,c],i)=>{const[x,y,r]=lugares[i];return`<use href="#g-${k}" fill="${c}" stroke="#2d2623" stroke-opacity=".25" stroke-width="1.5" transform="translate(${x} ${y}) rotate(${r}) scale(1.22)"/>`}).join("")}
+function pintar(){
+  let t=0,falta=false,partes=[];
+  S.forEach(s=>{const q=Q[s.k],p=+P.precios[s.k]||0;
+    $("q-"+s.k).textContent=q;document.querySelector(`[data-k=${s.k}][data-d="-1"]`).disabled=!q;
+    $("p-"+s.k).textContent=p?bs(p)+" por "+s.u[0]:"Precio por WhatsApp";
+    if(q){partes.push(s.m(q));p?t+=p*(s.k=="edredon"&&P.promo?q-Math.floor(q/3):q):falta=true}});
+  $("promo").hidden=!P.promo;
+  const hay=partes.length>0;$("barra").classList.toggle("ver",hay);document.body.classList.toggle("con-pedido",hay);
+  if(hay){const tx=falta?"Te pasamos el precio":"Total "+bs(t);$("total").textContent=tx;$("resumen").textContent=partes.join(", ");
+  $("enviar").href="https://wa.me/59160900300?text="+encodeURIComponent("Hola Labatodo, quiero llevar:\n"+partes.map(x=>"- "+x).join("\n")+(P.promo&&Q.edredon>2?"\nCon la promo 3x2 de edredones.":"")+(falta?"\n¿Cuánto sería?":"\nTotal: "+bs(t)))}
+  ropa()}
+const calma=matchMedia("(prefers-reduced-motion:reduce)");
+function centrifugar(){if(!calma.matches&&$("tambor").animate)$("ropa").animate([{transform:"rotate(0)"},{transform:"rotate(720deg)"}],{duration:1300,easing:"cubic-bezier(.2,.7,.2,1)"})}
+$("filas").onclick=e=>{const b=e.target.closest("button");if(!b)return;Q[b.dataset.k]=Math.max(0,Q[b.dataset.k]+ +b.dataset.d);pintar();if(b.dataset.d>0)centrifugar()};
+$("tres").onclick=()=>{Q.edredon+=3;pintar();centrifugar()};
+$("campos").oninput=e=>{if(e.target.dataset.p)P.precios[e.target.dataset.p]=Math.max(0,+e.target.value||0);else P.promo=e.target.checked;
+  try{localStorage.setItem("labatodo-demo",JSON.stringify(P))}catch(x){}pintar()};
+pintar();
 </script></body></html>
