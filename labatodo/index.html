@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Labatodo · Lavandería en Santa Cruz</title>
+<style>
+:root{--r:#d3121a;--ink:#2b2625;--mut:#6d6563;--sky:#e8f6fa;--line:#e7e1e0}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.5;padding-bottom:90px}
+.demo{background:var(--ink);color:#fff;font-size:11px;text-align:center;padding:6px}
+section,header{padding:40px 22px;max-width:860px;margin:0 auto}
+header{text-align:center}header img{width:min(300px,80%)}
+h1{font-size:34px;line-height:1.1;margin:8px 0 12px;text-wrap:balance}h2{font-size:26px;margin-bottom:16px}
+p{color:var(--mut)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 22px;font:700 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.wa{background:#25d366;color:#06210f}.red{background:var(--r);color:#fff}.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.svc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;cursor:pointer}
+.svc input{width:22px;height:22px;accent-color:var(--r);flex:none}.svc div{flex:1}.svc b{display:block}.svc small{color:var(--mut)}
+.price{font-weight:700;color:var(--r);white-space:nowrap}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--sky)}.photos img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.box{background:var(--sky);border-radius:20px;padding:22px;margin-bottom:10px}
+.promo{background:var(--r);color:#fff;border-radius:20px;padding:26px;text-align:center}.promo b{font-size:52px;display:block;line-height:1}
+a.tel{color:var(--r);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px;text-align:center}.bar .btn{width:min(100%,420px)}
+dialog{border:0;border-radius:20px;padding:22px;width:min(92vw,400px);margin:auto}dialog::backdrop{background:#0008}
+dialog label{display:block;font-size:13px;margin-top:12px}dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:24px}
+</style></head><body>
+<div class="demo">Demo de propuesta para Labatodo · hecha por Pixel Studio Bolivia</div>
+<header>
+<img src="img/logo.jpg" alt="Labatodo, se escribe mal pero se lava bien. Lavandería">
+<h1>Tu ropa limpia, sin complicarte</h1>
+<p>Lavaseco, lavado al vapor y lavado por kilo en el centro de Santa Cruz.</p>
+<div class="acts"><a class="btn red" href="#servicios">Ver servicios</a><a class="btn ghost" href="#donde">Cómo llegar</a></div>
+</header>
+<section id="servicios"><h2>Servicios</h2><p style="margin-bottom:16px">Marcá lo que necesitás y consultá por WhatsApp.</p><div id="list"></div></section>
+<section><div class="promo"><b>3x2</b>Te lavamos 3 edredones por el precio de 2</div></section>
+<section><h2>Así trabajamos</h2><div class="photos"><img src="img/maquinas.jpg" alt="Lavadoras industriales"><img src="img/edredones.jpg" alt="Edredones lavados y doblados"><img src="img/confianza.jpg" alt="Apretón de manos con guantes"></div></section>
+<section><div class="box"><h2>Recojo y entrega a domicilio</h2><p>Próximamente en 2027. Vamos por tu ropa y te la devolvemos limpia.</p></div></section>
+<section id="donde"><h2>Dónde estamos</h2>
+<p>Calle Murillo 254, entre Arenales y Charcas</p>
+<p>Fijos: <a class="tel" href="tel:+59133304919">3 304919</a> · <a class="tel" href="tel:+59133347949">3 347949</a></p>
+<p>WhatsApp: <a class="tel" href="https://wa.me/59160900300">60900300</a></p>
+<div class="acts" style="justify-content:flex-start"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Calle+Murillo+254+Santa+Cruz+de+la+Sierra" target="_blank" rel="noopener">Abrir en Maps</a></div></section>
+<footer>Página demo creada por Pixel Studio Bolivia<br><button class="btn ghost" id="open" style="margin-top:12px">Probar el panel de precios</button></footer>
+<div class="bar"><a class="btn wa" id="send" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+<dialog id="panel"><form method="dialog"><h2>Panel de precios</h2><p>Demo: los cambios se guardan solo en este dispositivo.</p><div id="fields"></div><div class="acts"><button class="btn red">Listo</button></div></form></dialog>
+<script>
+const S=[["lavaseco","Lavaseco","Prendas delicadas y trajes"],["vapor","Lavado al vapor","Limpieza con vapor"],["kilo","Lavado por kilo","La ropa de todos los días"],["edredon","Edredones","Promo 3x2"]];
+let P={};try{P=JSON.parse(localStorage.getItem("labatodo"))||{}}catch(e){}
+const $=id=>document.getElementById(id),price=k=>P[k]?"Bs "+P[k]:"Consultar";
+S.forEach(([k,n,d])=>{
+$("list").insertAdjacentHTML("beforeend",`<label class="svc"><input type="checkbox" value="${n}"><div><b>${n}</b><small>${d}</small></div><span class="price" id="p-${k}"></span></label>`);
+$("fields").insertAdjacentHTML("beforeend",`<label>${n} (Bs)<input type="number" min="0" step="0.5" data-k="${k}"></label>`)});
+function draw(){S.forEach(([k])=>$("p-"+k).textContent=price(k));
+const sel=[...document.querySelectorAll("#list input:checked")].map(i=>i.value);
+$("send").href="https://wa.me/59160900300?text="+encodeURIComponent("Hola Labatodo, quiero consultar"+(sel.length?" por: "+sel.join(", "):"")+".")}
+$("list").onchange=draw;
+$("open").onclick=()=>{document.querySelectorAll("[data-k]").forEach(i=>i.value=P[i.dataset.k]||"");$("panel").showModal()};
+$("fields").oninput=e=>{P[e.target.dataset.k]=e.target.value;try{localStorage.setItem("labatodo",JSON.stringify(P))}catch(e){}draw()};
+draw();
+</script></body></html>
