@@ -1,0 +1,139 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      font-weight: 700;
+      src: url("assets/fonts/Caveat-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #3a2a1c;
+    }
+    #cu-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #cu-foto {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    /* Letra del cuaderno: lapicero azul, y rojo para la pregunta */
+    .cu-t {
+      position: absolute;
+      font-family: "Caveat";
+      font-weight: 700;
+      color: #24409f;
+      white-space: nowrap;
+      line-height: 1.1;
+      padding: 0 14px 0 6px;
+      mix-blend-mode: multiply;
+    }
+    .cu-r {
+      color: #c3261c;
+    }
+    #cu-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      mix-blend-mode: multiply;
+    }
+    #cu-svg path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1 2;
+    }
+  </style>
+  <div id="root" data-composition-id="cuaderno" data-width="1080" data-height="1920">
+    <div id="cu-cam" data-layout-ignore>
+      <img id="cu-foto" src="assets/img/mostrador.jpg" alt="" />
+      <div id="cu-t0" class="cu-t" style="left: 186px; top: 384px; font-size: 80px; rotate: -1.4deg">Ventas de hoy</div>
+      <div id="cu-t1" class="cu-t" style="left: 186px; top: 510px; font-size: 84px; rotate: -0.6deg">2 leches</div>
+      <div id="cu-a1" class="cu-t" style="right: 232px; top: 506px; font-size: 84px; rotate: -1deg">15</div>
+      <div id="cu-t2" class="cu-t" style="left: 186px; top: 614px; font-size: 84px; rotate: 0.5deg">1 yogurt</div>
+      <div id="cu-a2" class="cu-t" style="right: 230px; top: 612px; font-size: 84px; rotate: 0.8deg">14</div>
+      <div id="cu-t3" class="cu-t" style="left: 186px; top: 718px; font-size: 84px; rotate: -0.8deg">1 mantequilla</div>
+      <div id="cu-a3" class="cu-t" style="right: 224px; top: 712px; font-size: 84px; rotate: -1.6deg">14,50</div>
+      <div id="cu-t4" class="cu-t" style="right: 214px; top: 838px; font-size: 88px; rotate: -2.2deg">43,5 ?</div>
+      <div id="cu-t5" class="cu-t" style="left: 186px; top: 946px; font-size: 78px; rotate: -0.7deg">fiado Dña. Rosa &nbsp;20?</div>
+      <div id="cu-t7" class="cu-t cu-r" style="left: 196px; top: 1056px; font-size: 104px; rotate: -1.5deg">ganancia =</div>
+      <div id="cu-t8" class="cu-t cu-r" style="left: 652px; top: 1046px; font-size: 118px; rotate: -3deg">¿¿??</div>
+      <svg id="cu-svg" viewBox="0 0 1080 1920" aria-hidden="true">
+        <path id="cu-u0" pathLength="1" d="M190 486 C300 476 470 492 622 478" stroke="#24409f" stroke-width="5" />
+        <path id="cu-s1" pathLength="1" d="M640 838 C708 828 786 842 858 830" stroke="#24409f" stroke-width="5" />
+        <path id="cu-c1" pathLength="1" d="M806 1052 C700 1040 618 1078 624 1128 C632 1190 780 1204 872 1180 C950 1158 962 1096 900 1066 C862 1048 812 1044 770 1052" stroke="#c3261c" stroke-width="7" />
+        <path id="cu-c2" pathLength="1" d="M838 1044 C716 1022 600 1070 610 1136 C620 1204 800 1216 892 1184 C966 1156 972 1088 912 1058 C880 1042 840 1038 800 1042" stroke="#c3261c" stroke-width="6" />
+        <path id="cu-c3" pathLength="1" d="M790 1060 C690 1056 636 1090 642 1126 C650 1176 770 1190 856 1170 C930 1152 940 1104 892 1076 C858 1058 816 1054 780 1062" stroke="#c3261c" stroke-width="6" />
+        <path id="cu-u2" pathLength="1" d="M204 1176 C300 1166 420 1182 560 1168 M230 1196 C330 1188 440 1200 540 1190" stroke="#c3261c" stroke-width="6" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Cámara: c = punto del cuaderno, f = dónde cae en pantalla, s = escala, r = giro
+    const cam = (s, cx, cy, fx, fy, r = 0) => {
+      const a = (r * Math.PI) / 180;
+      return {
+        scale: s,
+        rotation: r,
+        x: fx - s * (cx * Math.cos(a) - cy * Math.sin(a)),
+        y: fy - s * (cx * Math.sin(a) + cy * Math.cos(a)),
+        transformOrigin: "0 0",
+      };
+    };
+    const TODO = cam(1, 0, 0, 0, 0);
+    const PREGUNTA = cam(1.22, 540, 1120, 540, 944);
+    const SUMA = cam(1.9, 726, 760, 600, 800, -3);
+    const FIADO = cam(1.5, 520, 975, 540, 760, 2);
+    const DUDA = cam(1.28, 581, 1090, 540, 800, -1.5);
+    // Plano final: casi entero, con la línea roja por encima de la franja del subtítulo
+    const FINAL = cam(1.1, 540, 1100, 540, 1025);
+    const oculto = { clipPath: "inset(-20% 100% -20% 0%)" };
+    const escrito = { clipPath: "inset(-20% 0% -20% 0%)" };
+    const escribe = (id, at, dur) => tl.fromTo(id, oculto, { ...escrito, duration: dur, ease: "none" }, at);
+    const traza = (id, at, dur) =>
+      tl.fromTo(id, { strokeDashoffset: 1.02 }, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, at);
+
+    gsap.set("#cu-cam", TODO);
+    // Todo lo que se escribe después empieza oculto
+    gsap.set(["#cu-t2", "#cu-a2", "#cu-t3", "#cu-a3", "#cu-t4", "#cu-t5", "#cu-t7", "#cu-t8"], oculto);
+    gsap.set(["#cu-s1", "#cu-c1", "#cu-c2", "#cu-c3", "#cu-u2"], { strokeDashoffset: 1.02 });
+    gsap.set("#cu-u0", { strokeDashoffset: 0 });
+
+    // 0,0–1,6 «¿Tienes un micromercado?»: se anotan las ventas
+    escribe("#cu-t2", 0.25, 0.42);
+    escribe("#cu-a2", 0.69, 0.16);
+    escribe("#cu-t3", 0.95, 0.5);
+    escribe("#cu-a3", 1.47, 0.22);
+    // 1,6–4,3 «A ver: ¿cuánto ganaste hoy?»
+    tl.to("#cu-cam", { ...PREGUNTA, duration: 0.4, ease: "power2.inOut" }, 1.58);
+    escribe("#cu-t7", 2.3, 0.55);
+    escribe("#cu-t8", 2.86, 0.26);
+    traza("#cu-c1", 3.12, 0.4);
+    // 4,3–7,4 «Si lo anotas todo en un cuaderno, seguro no lo sabes.»: tres planos cortos
+    tl.set("#cu-cam", SUMA, 4.32);
+    traza("#cu-s1", 4.4, 0.2);
+    escribe("#cu-t4", 4.6, 0.42);
+    tl.set("#cu-cam", FIADO, 5.16);
+    escribe("#cu-t5", 5.22, 0.7);
+    tl.set("#cu-cam", DUDA, 6.16);
+    traza("#cu-c2", 6.24, 0.36);
+    traza("#cu-c3", 6.6, 0.34);
+    traza("#cu-u2", 6.94, 0.34);
+    // 7,45–7,95: vuelve a la hoja completa para que el lector la barra
+    tl.to("#cu-cam", { ...FINAL, duration: 0.5, ease: "power2.inOut" }, 7.44);
+    tl.set({}, {}, 8.6);
+    window.__timelines["cuaderno"] = tl;
+  </script>
+</template>

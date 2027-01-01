@@ -1,0 +1,547 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 500;
+      src: url("assets/fonts/Barlow-500.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 600;
+      src: url("assets/fonts/Barlow-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 700;
+      src: url("assets/fonts/Barlow-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 600;
+      src: url("assets/fonts/BarlowCondensed-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 700;
+      src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2");
+    }
+    /* Estilos reales de Caserita, al doble de tamaño (pantalla de 540 px vista a 1080 px) */
+    .cz{--ink:#16255c;--ink2:#52608f;--label:#ffd426;--paper:#fff;--floor:#e6ebf3;--line:#c9d2e3;--red:#b3261e;--green:#0d6e3f;color:var(--ink);font:500 32px/1.4 Barlow,sans-serif;box-sizing:border-box}
+    .cz *{box-sizing:border-box;margin:0;padding:0}
+    .cz button,.cz input{font:inherit;color:inherit}
+    .cz button{cursor:pointer;background:none;border:0}
+    .cz .demo{background:var(--ink);color:#fff;font-size:26px;text-align:center;padding:12px 24px}
+    .cz .demo a{color:var(--label)}
+    .cz header{background:var(--paper);display:flex;align-items:center;gap:56px;padding:0 48px;border-bottom:4px solid var(--ink)}
+    .cz .brand{font:700 56px/1 "Barlow Condensed",sans-serif;background:var(--label);padding:28px 32px;margin-left:-48px}
+    .cz nav{display:flex;gap:8px;align-self:stretch}
+    .cz nav button{padding:0 32px;font-weight:600;border-bottom:8px solid transparent;border-top:8px solid transparent}
+    .cz nav button[aria-current]{border-bottom-color:var(--ink)}
+    .cz nav .n{background:var(--red);color:#fff;border-radius:18px;font-size:24px;padding:2px 14px;margin-left:8px}
+    .cz .x-turno{margin-left:auto;font-size:28px;color:var(--ink2)}
+    .cz main{flex:1;padding:40px 48px;width:100%;max-width:3000px;margin:auto}
+    .cz h1{font:700 64px/1.1 "Barlow Condensed",sans-serif}
+    .cz h2{font:700 46px/1.1 "Barlow Condensed",sans-serif;margin-bottom:24px}
+    .cz .head{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:32px}
+    .cz .head h1{margin-right:auto}
+    .cz .btn{border:4px solid var(--ink);border-radius:12px;padding:18px 32px;font-weight:600;background:var(--paper)}
+    .cz .btn.p{background:var(--ink);color:#fff}
+    .cz .btn:disabled{opacity:.4;cursor:not-allowed}
+    .cz .link{text-decoration:underline;font-weight:600;padding:12px}
+    .cz .link.r{color:var(--red)}
+    .cz input{border:4px solid var(--line);border-radius:12px;background:#fff;padding:20px 24px;width:100%;min-width:0}
+    .cz input:focus{border-color:var(--ink);outline:none}
+    .cz .x-q{font-size:38px;padding:28px 32px;border-color:var(--ink)}
+    .cz .cats{display:flex;gap:12px;overflow-x:auto;padding:24px 0}
+    .cz .cats button{flex:none;padding:14px 28px;border-radius:12px;font-weight:600}
+    .cz .cats button[aria-pressed=true]{background:var(--ink);color:#fff}
+    .cz .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:28px 20px}
+    .cz .prod{background:var(--paper);text-align:left;display:flex;flex-direction:column;min-height:264px;border-radius:8px;overflow:hidden}
+    .cz .prod b{padding:22px 24px 4px;font-weight:600;line-height:1.2}
+    .cz .prod small{padding:0 24px 16px;color:var(--ink2);font-size:26px}
+    .cz .prod small.w{color:var(--red);font-weight:600}
+    .cz .tag{margin-top:auto;background:var(--label);padding:6px 24px 10px;font:700 64px/1 "Barlow Condensed",sans-serif;display:flex;align-items:baseline;gap:10px}
+    .cz .tag i{font:600 30px "Barlow Condensed",sans-serif}
+    .cz .ticket{background:var(--paper);position:sticky;top:32px;padding:40px 40px 52px;--z:20px;
+     -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%}
+    .cz .lines{max-height:44vh;overflow:auto;border-block:4px dashed var(--line)}
+    .cz .ln{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 0}
+    .cz .ln+.ln{border-top:2px solid var(--line)}
+    .cz .ln strong{font-weight:600}
+    .cz .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .cz .qty{display:flex;align-items:center;gap:12px}
+    .cz .qty button{width:68px;height:68px;border:4px solid var(--line);border-radius:12px;font-weight:700}
+    .cz .qty span{min-width:116px;text-align:center}
+    .cz .empty{padding:56px 8px;color:var(--ink2)}
+    .cz .tot{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0}
+    .cz .tot b{font:700 100px/1 "Barlow Condensed",sans-serif}
+    .cz .pay{width:100%;font-size:38px;padding:28px}
+    .cz .tw{overflow-x:auto;background:var(--paper)}
+    .cz table{border-collapse:collapse;width:100%}
+    .cz th,.cz td{text-align:left;padding:20px 28px;border-bottom:2px solid var(--line);white-space:nowrap}
+    .cz th{font-size:28px;color:var(--ink2);font-weight:600}
+    .cz td.num,.cz th.num{text-align:right}
+    .cz .bad{color:var(--red);font-weight:600}
+    .cz .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:56px}
+    .cz .two>*{min-width:0}
+    .cz .sum{display:flex;flex-wrap:wrap;gap:24px 88px;background:var(--paper);padding:36px 40px;margin-bottom:48px}
+    .cz .sum div{font-size:30px;color:var(--ink2)}
+    .cz .sum b{display:block;font:700 68px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+    .cz .bars{background:var(--paper);padding:36px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:18px 24px;align-items:center}
+    .cz .bars i{display:block;height:40px;background:var(--ink);min-width:4px}
+    .cz .bars i.t{background:var(--label)}
+    .cz .x-form .f{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .cz .x-form label{display:block;font-size:28px;font-weight:600;min-width:0}
+    .cz .x-form .w{grid-column:1/-1}
+    .cz .act{display:flex;gap:20px;justify-content:flex-end;margin-top:40px;flex-wrap:wrap}
+    .cz .seg{display:flex;gap:16px;margin:24px 0}
+    .cz .seg label{flex:1}
+    .cz .seg span{display:block;text-align:center;padding:24px 8px;border:4px solid var(--line);border-radius:12px;font-size:32px}
+    .cz .big{font:700 84px/1.1 "Barlow Condensed",sans-serif}
+    .cz .err{color:var(--red);font-weight:600;margin-top:20px;min-height:1.4em}
+    .cz .hint{color:var(--ink2);font-size:28px}
+    .cz .rc{font-size:30px}
+    .cz .rc div{display:flex;justify-content:space-between;gap:24px;padding:6px 0}
+    .cz .rc hr{border:0;border-top:4px dashed var(--line);margin:16px 0}
+    .cz .rc p{text-align:center}
+    .cz .two{grid-template-columns:1fr}
+    .cz main{padding:28px}
+    .cz header{flex-wrap:wrap;gap:0;padding:0 28px}
+    .cz .brand{margin-left:-28px;padding:20px 28px;font-size:48px}
+    .cz .x-turno{font-size:26px}
+    .cz nav{order:3;width:calc(100% + 56px);margin:0 -28px;border-top:2px solid var(--line)}
+    .cz nav button{flex:1;padding:18px 4px;font-size:30px}
+    .cz .shelf{grid-template-columns:1fr 1fr}
+    .cz .ticket{position:static}
+    .cz .lines{max-height:none}
+    .cz .x-turno{margin-left:auto;font-size:26px;color:var(--ink2)}
+    .cz .x-dlg{position:absolute;left:60px;width:960px;background:#fff;border-radius:16px;padding:48px;color:var(--ink)}
+    .cz .cats,.cz .tw,.cz .lines{overflow:hidden}
+    .cz .prod{position:relative}
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #cj-wipe {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e6ebf3;
+    }
+    #cj-cam,
+    #cj-page {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+    }
+    #cj-cam {
+      height: 1920px;
+    }
+    #cj-top {
+      height: 60px;
+      background: #16255c;
+    }
+    #cj-hueco {
+      height: 118px;
+    }
+    #cj-campo {
+      position: absolute;
+      left: 28px;
+      top: 336px;
+      width: 1024px;
+    }
+    #cj-banda {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 250px;
+      background: linear-gradient(#16255c 0 100px, #e6ebf3 100px);
+      visibility: hidden;
+    }
+    #cj-laser {
+      position: absolute;
+      left: -28px;
+      top: 53px;
+      width: 1080px;
+      height: 12px;
+      background: #ff2a1f;
+      box-shadow: 0 0 26px 8px rgba(255, 42, 31, 0.55);
+      opacity: 0;
+    }
+    #cj-venta {
+      position: absolute;
+      left: 28px;
+      top: 2400px;
+      width: 1024px;
+    }
+    #cj-go {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      display: none;
+      justify-content: space-between;
+      background: #16255c;
+      color: #fff;
+      padding: 32px 40px;
+      font-weight: 700;
+      font-size: 36px;
+    }
+    #cj-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 37, 92, 0.55);
+      opacity: 0;
+    }
+    #cj-cobrar {
+      top: 244px;
+      display: none;
+    }
+    #cj-recibo {
+      top: 280px;
+      display: none;
+    }
+    .cj-seg {
+      background: #fff;
+    }
+    #cj-cambio {
+      position: relative;
+      display: inline-block;
+      padding: 0 18px;
+      margin-left: -18px;
+      isolation: isolate;
+    }
+    #cj-clab {
+      position: absolute;
+      inset: 4px 0;
+      background: #ffd426;
+      z-index: -1;
+    }
+    #cj-rwrap {
+      position: relative;
+    }
+    #cj-caret {
+      position: absolute;
+      left: 28px;
+      top: 21px;
+      width: 4px;
+      height: 44px;
+      background: #16255c;
+      display: none;
+    }
+    #cj-beam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 14px;
+      background: #ff2a1f;
+      box-shadow: 0 0 44px 16px rgba(255, 42, 31, 0.6);
+    }
+    #cj-cur {
+      position: absolute;
+      left: 0;
+      top: 0;
+      filter: drop-shadow(0 8px 10px rgba(22, 37, 92, 0.35));
+    }
+  </style>
+  <div id="root" data-composition-id="caja" data-width="1080" data-height="1920">
+    <div id="cj-wipe">
+      <div id="cj-cam" class="cz" data-layout-ignore>
+        <div id="cj-page">
+          <div id="cj-top"></div>
+          <div class="demo">Demo con datos de ejemplo, hecha por Pixel Studio Bolivia. <a style="text-decoration: underline">Pedir para mi negocio</a></div>
+          <header>
+            <div class="brand" id="cj-brand">Caserita</div>
+            <nav class="x-nav">
+              <button style="border-bottom-color: #16255c">Caja</button><button>Productos</button
+              ><button>Inventario<span class="n">5</span></button><button>Reportes</button>
+            </nav>
+            <div class="x-turno">Caja abierta <button class="link">Cerrar caja</button></div>
+          </header>
+          <main>
+            <div id="cj-hueco"></div>
+            <div class="cats x-cats"><button style="background: #16255c; color: #fff">Todo</button><button>Lácteos</button><button>Abarrotes</button><button>Bebidas</button><button>Frutas y verduras</button><button>Limpieza</button><button>Snacks</button></div>
+            <div class="shelf x-shelf"><button class="prod"><b>Leche entera 1 L</b><small class="">Quedan 48</small><span class="tag"><i>Bs</i>7,50</span></button>
+<button class="prod"><b>Yogurt frutilla 1 L</b><small class="">Quedan 14</small><span class="tag"><i>Bs</i>14,00</span></button>
+<button class="prod"><b>Queso criollo</b><small class="">Quedan 6,5 kg</small><span class="tag"><i>Bs</i>42,00<i>el kilo</i></span></button>
+<button class="prod"><b>Mantequilla 200 g</b><small class="">Quedan 7</small><span class="tag"><i>Bs</i>14,50</span></button>
+<button class="prod"><b>Arroz grano largo 1 kg</b><small class="">Quedan 60</small><span class="tag"><i>Bs</i>11,00</span></button>
+<button class="prod"><b>Azúcar blanca 1 kg</b><small class="">Quedan 42</small><span class="tag"><i>Bs</i>8,00</span></button>
+<button class="prod"><b>Aceite vegetal 900 ml</b><small class="">Quedan 30</small><span class="tag"><i>Bs</i>16,00</span></button>
+<button class="prod"><b>Fideo tallarín 400 g</b><small class="w">Quedan 3</small><span class="tag"><i>Bs</i>6,50</span></button>
+<button class="prod"><b>Harina de trigo 1 kg</b><small class="">Quedan 25</small><span class="tag"><i>Bs</i>9,00</span></button>
+<button class="prod"><b>Huevos, maple de 30</b><small class="">Quedan 11</small><span class="tag"><i>Bs</i>32,00</span></button>
+<button class="prod"><b>Gaseosa cola 2 L</b><small class="">Quedan 36</small><span class="tag"><i>Bs</i>13,00</span></button>
+<button class="prod"><b>Agua sin gas 2 L</b><small class="">Quedan 40</small><span class="tag"><i>Bs</i>7,00</span></button></div>
+          </main>
+          <div id="cj-venta">
+            <aside class="ticket x-ticket">
+              <h2>Venta actual</h2>
+              <div class="lines">
+                <p class="empty" id="cj-empty">Escanea o toca un producto para empezar.</p>
+                <div class="ln" id="cj-l1" style="display: none">
+                  <strong>Leche entera 1 L</strong
+                  ><span class="num"><span id="cj-p1a">7,50</span><span id="cj-p1b" style="display: none">15,00</span></span>
+                  <div class="qty">
+                    <button>−</button><span><span id="cj-q1a">1</span><span id="cj-q1b" style="display: none">2</span></span
+                    ><button>+</button>
+                  </div>
+                  <button class="link r">Quitar</button>
+                </div>
+                <div class="ln" id="cj-l2" style="display: none">
+                  <strong>Yogurt frutilla 1 L</strong><span class="num">14,00</span>
+                  <div class="qty"><button>−</button><span>1</span><button>+</button></div>
+                  <button class="link r">Quitar</button>
+                </div>
+                <div class="ln" id="cj-l3" style="display: none">
+                  <strong>Mantequilla 200 g</strong><span class="num">14,50</span>
+                  <div class="qty"><button>−</button><span>1</span><button>+</button></div>
+                  <button class="link r">Quitar</button>
+                </div>
+              </div>
+              <div class="tot">
+                <span>Total Bs</span
+                ><b id="cj-tot"
+                  ><span id="cj-t0">0,00</span><span id="cj-t1" style="display: none">7,50</span
+                  ><span id="cj-t2" style="display: none">15,00</span><span id="cj-t3" style="display: none">29,00</span
+                  ><span id="cj-t4" style="display: none">43,50</span></b
+                >
+              </div>
+              <button class="btn p pay" id="cj-pay" style="opacity: 0.4">Cobrar (F4)</button>
+              <button class="link r" id="cj-vaciar" style="display: none; margin: 20px auto 0">Vaciar venta</button>
+            </aside>
+          </div>
+        </div>
+        <div id="cj-banda"></div>
+        <div id="cj-campo">
+          <input type="search" id="cj-q" class="x-q" value="" placeholder="Escanea o busca un producto" />
+          <div id="cj-laser"></div>
+        </div>
+        <div id="cj-go">
+          <span>Ver venta</span
+          ><span
+            >Bs <span id="cj-g1">7,50</span><span id="cj-g2" style="display: none">15,00</span
+            ><span id="cj-g3" style="display: none">29,00</span><span id="cj-g4" style="display: none">43,50</span></span
+          >
+        </div>
+        <div id="cj-dim"></div>
+        <div class="x-dlg" id="cj-cobrar">
+          <div class="x-form">
+            <h2>Cobrar</h2>
+            <div class="big">Bs 43,50</div>
+            <div class="seg">
+              <label><span class="cj-seg" id="cj-s1">Efectivo</span></label
+              ><label><span class="cj-seg" id="cj-s2">QR</span></label
+              ><label><span class="cj-seg" id="cj-s3">Tarjeta</span></label>
+            </div>
+            <div class="f">
+              <div class="w f x-cash" id="cj-cash">
+                <label
+                  >Recibido (Bs)
+                  <div id="cj-rwrap"><input id="cj-recv" class="x-recv" value="" /><i id="cj-caret"></i></div
+                ></label>
+                <label
+                  >Cambio (Bs)
+                  <div class="big x-chg">
+                    <span id="cj-cambio"
+                      ><i id="cj-clab"></i><span id="cj-c0">0,00</span><span id="cj-c1" style="display: none">6,50</span></span
+                    >
+                  </div></label
+                >
+              </div>
+              <label>Nombre del cliente (opcional)<input value="" /></label>
+              <label>NIT o CI (opcional)<input value="" /></label>
+            </div>
+            <p class="err"></p>
+            <div class="act">
+              <button type="button" class="btn">Cancelar</button><button class="btn p">Confirmar cobro</button>
+            </div>
+          </div>
+        </div>
+        <div class="x-dlg" id="cj-recibo">
+          <div id="cj-rc"><div class="rc"><p><b class="big" style="font-size:28px">Caserita</b></p><p>Recibo n.º 79, 2/1 07:45 p. m.</p><hr><div><span>2 × Leche entera 1 L</span><span class="num">15,00</span></div><div><span>1 × Yogurt frutilla 1 L</span><span class="num">14,00</span></div><div><span>1 × Mantequilla 200 g</span><span class="num">14,50</span></div><hr><div><b>Total Bs</b><b>43,50</b></div><div><span>Efectivo</span><span>50,00</span></div><div><b>Cambio</b><b>6,50</b></div><hr><p class="hint">Recibo de prueba. No es una factura fiscal.</p></div></div>
+          <div class="act"><button class="btn">Imprimir</button><button class="btn p">Listo</button></div>
+        </div>
+      </div>
+      <svg id="cj-cur" width="84" height="112" viewBox="0 0 84 112" aria-hidden="true" data-layout-allow-overflow><path d="M6 4 L6 88 L28 68 L44 104 L60 97 L44 62 L76 62 Z" fill="#16255c" stroke="#fff" stroke-width="7" stroke-linejoin="round" /></svg>
+    </div>
+    <div id="cj-beam" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    gsap.config({ force3D: false });
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#cj-cobrar > *", { opacity: 0 });
+    // Los tiempos se escriben en segundos del video; la escena empieza en 8,0
+    const T = (s) => +(s - 8).toFixed(3);
+    const INK = "#16255c";
+    const cur = "#cj-cur";
+    const mueve = (x, y, s, d, ease = "power3.out") => tl.to(cur, { x: x - 6, y: y - 4, duration: d, ease }, T(s));
+    const clic = (s) =>
+      tl
+        .to(cur, { scale: 0.82, duration: 0.07, ease: "power2.in" }, T(s) - 0.07)
+        .to(cur, { scale: 1, duration: 0.12, ease: "power2.out" }, T(s));
+    const cambia = (ids, i, s) => ids.forEach((id, k) => tl.set(id, { display: k === i ? "inline" : "none" }, T(s)));
+    const destello = (id, s) =>
+      tl.fromTo(
+        id,
+        { backgroundColor: "rgba(255,212,38,1)" },
+        { backgroundColor: "rgba(255,212,38,0)", duration: 0.5, ease: "power1.out", immediateRender: false },
+        T(s),
+      );
+
+    gsap.set(cur, { x: 1190, y: 1560, transformOrigin: "6px 4px" });
+    gsap.set("#cj-brand", { transformOrigin: "0px 0px" });
+    gsap.set("#cj-clab", { scaleX: 0, transformOrigin: "0% 50%" });
+
+    // 8,0–8,5: el lector barre el cuaderno y deja el sistema en su lugar
+    tl.fromTo(
+      "#cj-wipe",
+      { clipPath: "inset(0px 0px 1920px 0px)" },
+      { clipPath: "inset(0px 0px 0px 0px)", duration: 0.5, ease: "power2.inOut" },
+      0,
+    );
+    tl.fromTo("#cj-beam", { y: -7 }, { y: 1913, duration: 0.5, ease: "power2.inOut" }, 0);
+    tl.set("#cj-beam", { opacity: 0 }, 0.5);
+
+    // 8,64: «Caserita» se dice y la etiqueta de la marca se adelanta
+    tl.to("#cj-brand", { scale: 2.5, duration: 0.3, ease: "expo.out" }, T(8.64));
+    tl.to("#cj-brand", { scale: 1, duration: 0.2, ease: "power3.in" }, T(9.4));
+
+    // 9,65–10,0: baja hasta la venta; el campo del lector se queda arriba
+    const BAJA = 2150;
+    const e = gsap.parseEase("power3.inOut");
+    tl.to("#cj-page", { y: -BAJA, duration: 0.35, ease: "power3.inOut" }, T(9.65));
+    tl.to("#cj-campo", { y: -216, duration: 0.35, ease: (p) => Math.min(1, (e(p) * BAJA) / 216) }, T(9.65));
+    tl.set("#cj-banda", { visibility: "visible" }, T(9.65) + 0.12);
+
+    // 10,0 · 10,5 · 11,0 · 11,5: cuatro lecturas, una por pulso
+    const lee = (codigo, s) => {
+      tl.set("#cj-q", { attr: { value: codigo } }, T(s));
+      tl.set("#cj-q", { attr: { value: "" } }, T(s) + 0.3);
+      tl.fromTo(
+        "#cj-laser",
+        { opacity: 1, scaleX: 0.25 },
+        { opacity: 0, scaleX: 1, duration: 0.3, ease: "power2.out", immediateRender: false },
+        T(s),
+      );
+    };
+    const TOTAL = ["#cj-t0", "#cj-t1", "#cj-t2", "#cj-t3", "#cj-t4"];
+    const BARRA = ["#cj-g0", "#cj-g1", "#cj-g2", "#cj-g3", "#cj-g4"];
+    const total = (i, s) => {
+      cambia(TOTAL, i, s);
+      if (i) cambia(BARRA.slice(1), i - 1, s);
+      tl.fromTo(
+        "#cj-tot",
+        { scale: 1.1 },
+        { scale: 1, duration: 0.2, ease: "power2.out", transformOrigin: "100% 60%", immediateRender: false },
+        T(s),
+      );
+    };
+    lee("7770000001001", 10.0);
+    tl.set("#cj-empty", { display: "none" }, T(10.0));
+    tl.set("#cj-l1", { display: "grid" }, T(10.0));
+    tl.set("#cj-pay", { opacity: 1 }, T(10.0));
+    tl.set("#cj-vaciar", { display: "block" }, T(10.0));
+    tl.set("#cj-go", { display: "flex" }, T(10.0));
+    destello("#cj-l1", 10.0);
+    total(1, 10.0);
+
+    lee("7770000001001", 10.5);
+    cambia(["#cj-p1a", "#cj-p1b"], 1, 10.5);
+    cambia(["#cj-q1a", "#cj-q1b"], 1, 10.5);
+    destello("#cj-l1", 10.5);
+    total(2, 10.5);
+
+    lee("7770000001002", 11.0);
+    tl.set("#cj-l2", { display: "grid" }, T(11.0));
+    destello("#cj-l2", 11.0);
+    total(3, 11.0);
+
+    lee("7770000001004", 11.5);
+    // con la tercera línea la venta ya no cabe: sube lo justo para dejar el total a la vista
+    tl.to("#cj-page", { y: -(BAJA + 130), duration: 0.28, ease: "power3.out" }, T(11.5));
+    tl.set("#cj-l3", { display: "grid" }, T(11.5));
+    destello("#cj-l3", 11.5);
+    total(4, 11.5);
+
+    // 13,0: clic en Cobrar; la ventana sale del propio botón
+    mueve(706, 940, 12.35, 0.55);
+    clic(13.0);
+    tl.fromTo("#cj-dim", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "none", immediateRender: false }, T(13.0));
+    tl.set("#cj-cobrar", { display: "block" }, T(13.0));
+    // En el cuadro del clic todavía se ve el botón; el panel aparece en dos cuadros
+    tl.fromTo("#cj-cobrar", { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none", immediateRender: false }, T(13.0));
+    // El panel sale blanco del botón y su contenido aparece cuando ya tiene tamaño
+    tl.to("#cj-cobrar > *", { opacity: 1, duration: 0.14, ease: "none" }, T(13.1));
+    // Con el cobro abierto el botón queda tapado; se oculta para que no asome bajo el panel en QR y Tarjeta
+    tl.set("#cj-pay", { visibility: "hidden" }, T(13.32));
+    tl.fromTo(
+      "#cj-cobrar",
+      { clipPath: "inset(632px 8px 138px 8px round 12px)" },
+      { clipPath: "inset(0px 0px 0px 0px round 16px)", duration: 0.32, ease: "expo.out", immediateRender: false },
+      T(13.0),
+    );
+
+    // Efectivo (ya marcado) · 14,1 QR · 14,68 tarjeta · 15,15 efectivo otra vez
+    const SEG = ["#cj-s1", "#cj-s2", "#cj-s3"];
+    const paga = (i, s, conEfectivo) => {
+      SEG.forEach((id, k) =>
+        tl.set(
+          id,
+          k === i
+            ? { backgroundColor: INK, color: "#fff", borderColor: INK }
+            : { backgroundColor: "#fff", color: INK, borderColor: "#c9d2e3" },
+          T(s),
+        ),
+      );
+      tl.set("#cj-cash", { display: conEfectivo ? "grid" : "none" }, T(s));
+    };
+    gsap.set("#cj-s1", { backgroundColor: INK, color: "#fff", borderColor: INK });
+    mueve(566, 552, 13.5, 0.5, "power3.inOut");
+    clic(14.1);
+    paga(1, 14.1, false);
+    mueve(858, 552, 14.25, 0.36, "power3.inOut");
+    clic(14.68);
+    paga(2, 14.68, false);
+    mueve(272, 552, 14.78, 0.32, "power3.inOut");
+    clic(15.15);
+    paga(0, 15.15, true);
+
+    // 15,42: clic en «Recibido» · 15,6 y 15,84: se escribe 50 · 15,84: cambio 6,50
+    mueve(352, 704, 15.2, 0.2, "power3.inOut");
+    clic(15.42);
+    tl.set("#cj-recv", { borderColor: INK }, T(15.42));
+    tl.set("#cj-caret", { display: "block" }, T(15.42));
+    mueve(418, 876, 15.47, 0.25, "power2.inOut");
+    tl.set("#cj-recv", { attr: { value: "5" } }, T(15.6));
+    tl.set("#cj-caret", { x: 19 }, T(15.6));
+    tl.set("#cj-recv", { attr: { value: "50" } }, T(15.84));
+    tl.set("#cj-caret", { x: 39 }, T(15.84));
+    cambia(["#cj-c0", "#cj-c1"], 1, 15.84);
+    tl.to("#cj-clab", { scaleX: 1, duration: 0.2, ease: "power4.out" }, T(15.84));
+
+    // 17,0: confirmar; sale el recibo · 18,0: «Listo»
+    mueve(838, 1044, 16.5, 0.42, "power3.inOut");
+    clic(17.0);
+    tl.set("#cj-cobrar", { display: "none" }, T(17.0));
+    tl.set("#cj-recibo", { display: "block" }, T(17.0));
+    tl.set(["#cj-l1", "#cj-l2", "#cj-l3", "#cj-vaciar", "#cj-go"], { display: "none" }, T(17.0));
+    tl.set("#cj-empty", { display: "block" }, T(17.0));
+    tl.set("#cj-pay", { opacity: 0.4, visibility: "visible" }, T(17.0));
+    cambia(TOTAL, 0, 17.0);
+    tl.fromTo(
+      "#cj-rc",
+      { clipPath: "inset(0px 0px 100% 0px)" },
+      { clipPath: "inset(0px 0px 0% 0px)", duration: 0.4, ease: "steps(8)", immediateRender: false },
+      T(17.0),
+    );
+    mueve(906, 966, 17.45, 0.38, "power3.inOut");
+    clic(18.0);
+    tl.set({}, {}, 10);
+    window.__timelines["caja"] = tl;
+  </script>
+</template>

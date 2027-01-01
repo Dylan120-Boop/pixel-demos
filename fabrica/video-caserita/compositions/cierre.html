@@ -1,0 +1,242 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 500;
+      src: url("assets/fonts/Barlow-500.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 600;
+      src: url("assets/fonts/Barlow-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 700;
+      src: url("assets/fonts/Barlow-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 600;
+      src: url("assets/fonts/BarlowCondensed-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 700;
+      src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ffd426;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      color: #16255c;
+    }
+    #ci-lema {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 800px;
+      font-size: 186px;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+    }
+    .ci-l {
+      white-space: nowrap;
+    }
+    .ci-w {
+      display: inline-block;
+    }
+    #ci-w6 {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      padding: 0 26px 10px;
+      margin: 14px 0 0 -26px;
+    }
+    #ci-w6l {
+      position: absolute;
+      inset: 0;
+      background: #16255c;
+    }
+    #ci-w6t {
+      position: relative;
+      display: inline-block;
+    }
+    #ci-azul {
+      position: absolute;
+      inset: 0;
+      background: #16255c;
+      visibility: hidden;
+    }
+    #ci-preg {
+      position: absolute;
+      left: 120px;
+      top: 312px;
+      width: 800px;
+      font-size: 180px;
+      line-height: 0.96;
+      color: #fff;
+    }
+    #ci-pl {
+      font-size: 130px;
+    }
+    #ci-p5 {
+      color: #16255c;
+      background: #ffd426;
+      padding: 0 20px 8px;
+      margin: 22px 0 0 -20px;
+    }
+    /* El cierre: un recibo que sale de la impresora. Texto a la izquierda: abajo a la derecha van los botones de TikTok */
+    #ci-papel {
+      position: absolute;
+      left: 100px;
+      top: 0;
+      width: 836px;
+      padding: 294px 48px 64px;
+      background: #fff;
+      font-family: Barlow, sans-serif;
+      font-weight: 500;
+      font-size: 33px;
+      line-height: 1.3;
+      visibility: hidden;
+      --z: 38px;
+      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%;
+      mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%;
+    }
+    #ci-marca {
+      display: inline-block;
+      background: #ffd426;
+      font: 700 120px/1 "Barlow Condensed", sans-serif;
+      padding: 10px 28px 18px;
+      margin-left: -28px;
+    }
+    #ci-que {
+      font: 600 46px/1.2 "Barlow Condensed", sans-serif;
+      margin-top: 14px;
+    }
+    .ci-raya {
+      border-top: 5px dashed #c9d2e3;
+      margin: 18px 0;
+    }
+    .ci-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 3px 0;
+    }
+    .ci-fila b {
+      font-weight: 600;
+    }
+    #ci-cta {
+      font: 700 56px/1.1 "Barlow Condensed", sans-serif;
+    }
+    #ci-wa {
+      font-weight: 600;
+      font-size: 36px;
+      color: #52608f;
+      margin-top: 12px;
+    }
+    #ci-num {
+      position: relative;
+      display: inline-block;
+      font: 700 176px/1 "Barlow Condensed", sans-serif;
+      padding: 0 24px 12px;
+      margin-left: -24px;
+    }
+    #ci-numl {
+      position: absolute;
+      inset: 10px 0 6px;
+      background: #ffd426;
+    }
+    #ci-numt {
+      position: relative;
+    }
+    #ci-firma {
+      color: #52608f;
+      font-size: 32px;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="ci-lema">
+      <div class="ci-l"><span class="ci-w" id="ci-w1">Tu</span> <span class="ci-w" id="ci-w2">negocio,</span></div>
+      <div class="ci-l"><span class="ci-w" id="ci-w3">con</span> <span class="ci-w" id="ci-w4">las</span></div>
+      <div class="ci-l"><span class="ci-w" id="ci-w5">cuentas</span></div>
+      <div class="ci-l">
+        <span class="ci-w" id="ci-w6"><i id="ci-w6l" data-layout-ignore data-layout-allow-occlusion></i><span id="ci-w6t">claras.</span></span>
+      </div>
+    </div>
+    <div id="ci-azul" data-layout-allow-occlusion></div>
+    <div id="ci-preg">
+      <div class="ci-l"><span class="ci-w" id="ci-p1">¿Lo</span> <span class="ci-w" id="ci-p2">quieres</span></div>
+      <div class="ci-l"><span class="ci-w" id="ci-p3">en</span> <span class="ci-w" id="ci-p4">tu</span></div>
+      <div class="ci-l" id="ci-pl"><span class="ci-w" id="ci-p5">micromercado?</span></div>
+    </div>
+    <div id="ci-papel" data-layout-allow-occlusion>
+      <div id="ci-marca">Caserita</div>
+      <div id="ci-que">Sistema para micromercados</div>
+      <div class="ci-raya"></div>
+      <div class="ci-fila"><span>1 × Caja con lector de códigos</span><b>listo</b></div>
+      <div class="ci-fila"><span>1 × Cobro en efectivo, QR y tarjeta</span><b>listo</b></div>
+      <div class="ci-fila"><span>1 × Stock y vencimientos</span><b>listo</b></div>
+      <div class="ci-fila"><span>1 × Ventas y ganancia del día</span><b>listo</b></div>
+      <div class="ci-raya"></div>
+      <div id="ci-cta">Escríbeme y te lo muestro<br />funcionando</div>
+      <div id="ci-wa">WhatsApp</div>
+      <div id="ci-num"><i id="ci-numl"></i><span id="ci-numt">7611 3430</span></div>
+      <div class="ci-raya"></div>
+      <div id="ci-firma">Hecho por Pixel Studio Bolivia</div>
+    </div>
+  </div>
+  <script>
+    gsap.config({ force3D: false });
+    const tl = gsap.timeline({ paused: true });
+    // Tiempos en segundos del video; la escena empieza en 25,75
+    const T = (s) => +(s - 25.75).toFixed(3);
+    const llega = (id, s) =>
+      tl.fromTo(
+        id,
+        { opacity: 0, filter: "blur(10px)", scale: 1.06 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.14, ease: "power4.out", transformOrigin: "0% 60%" },
+        T(s),
+      );
+
+    // 25,8–28,0: «Tu negocio, con las cuentas claras.»: cada palabra cae cuando se dice
+    llega("#ci-w1", 25.8);
+    llega("#ci-w2", 25.9);
+    llega("#ci-w3", 26.56);
+    llega("#ci-w4", 26.72);
+    llega("#ci-w5", 26.88);
+    tl.fromTo("#ci-w6l", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power4.out", transformOrigin: "0% 50%" }, T(27.32));
+    tl.fromTo("#ci-w6t", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, T(27.36));
+
+    // 27,98–28,26: la etiqueta azul de «claras.» crece y se vuelve el fondo
+    tl.set("#ci-w6l", { transformOrigin: "50% 50%" }, T(27.98));
+    tl.to("#ci-w6l", { scaleX: 3, scaleY: 11, duration: 0.28, ease: "power2.in" }, T(27.98));
+    tl.to("#ci-w6t", { opacity: 0, duration: 0.1, ease: "none" }, T(28.14));
+    tl.set("#ci-azul", { visibility: "visible" }, T(28.26));
+    tl.set("#ci-lema", { visibility: "hidden" }, T(28.26));
+
+    // 28,22–29,84: «¿Lo quieres en tu micromercado?»
+    gsap.set("#ci-preg .ci-w", { opacity: 0 });
+    llega("#ci-p1", 28.26);
+    llega("#ci-p2", 28.4);
+    llega("#ci-p3", 28.64);
+    llega("#ci-p4", 28.76);
+    llega("#ci-p5", 28.88);
+
+    // 29,88: «Escríbeme»: sale el recibo con el contacto
+    gsap.set("#ci-papel", { y: -1400 });
+    tl.to("#ci-preg", { opacity: 0, y: 90, duration: 0.18, ease: "power3.in" }, T(29.82));
+    tl.set("#ci-papel", { visibility: "visible" }, T(29.88));
+    tl.fromTo("#ci-papel", { y: -1400 }, { y: -36, duration: 0.85, ease: "none", immediateRender: false }, T(29.9));
+    tl.to("#ci-papel", { y: 0, duration: 0.16, ease: "power2.out" }, T(30.75));
+
+    // 32,04: último golpe de la música: el número queda marcado
+    tl.fromTo("#ci-numl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power4.out", transformOrigin: "0% 50%" }, T(32.04));
+    tl.set({}, {}, 7.75);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

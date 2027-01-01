@@ -1,0 +1,294 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 500;
+      src: url("assets/fonts/Barlow-500.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 600;
+      src: url("assets/fonts/Barlow-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 700;
+      src: url("assets/fonts/Barlow-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 600;
+      src: url("assets/fonts/BarlowCondensed-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 700;
+      src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2");
+    }
+    /* Estilos reales de Caserita, al doble de tamaño (pantalla de 540 px vista a 1080 px) */
+    .cz{--ink:#16255c;--ink2:#52608f;--label:#ffd426;--paper:#fff;--floor:#e6ebf3;--line:#c9d2e3;--red:#b3261e;--green:#0d6e3f;color:var(--ink);font:500 32px/1.4 Barlow,sans-serif;box-sizing:border-box}
+    .cz *{box-sizing:border-box;margin:0;padding:0}
+    .cz button,.cz input{font:inherit;color:inherit}
+    .cz button{cursor:pointer;background:none;border:0}
+    .cz .demo{background:var(--ink);color:#fff;font-size:26px;text-align:center;padding:12px 24px}
+    .cz .demo a{color:var(--label)}
+    .cz header{background:var(--paper);display:flex;align-items:center;gap:56px;padding:0 48px;border-bottom:4px solid var(--ink)}
+    .cz .brand{font:700 56px/1 "Barlow Condensed",sans-serif;background:var(--label);padding:28px 32px;margin-left:-48px}
+    .cz nav{display:flex;gap:8px;align-self:stretch}
+    .cz nav button{padding:0 32px;font-weight:600;border-bottom:8px solid transparent;border-top:8px solid transparent}
+    .cz nav button[aria-current]{border-bottom-color:var(--ink)}
+    .cz nav .n{background:var(--red);color:#fff;border-radius:18px;font-size:24px;padding:2px 14px;margin-left:8px}
+    .cz .x-turno{margin-left:auto;font-size:28px;color:var(--ink2)}
+    .cz main{flex:1;padding:40px 48px;width:100%;max-width:3000px;margin:auto}
+    .cz h1{font:700 64px/1.1 "Barlow Condensed",sans-serif}
+    .cz h2{font:700 46px/1.1 "Barlow Condensed",sans-serif;margin-bottom:24px}
+    .cz .head{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:32px}
+    .cz .head h1{margin-right:auto}
+    .cz .btn{border:4px solid var(--ink);border-radius:12px;padding:18px 32px;font-weight:600;background:var(--paper)}
+    .cz .btn.p{background:var(--ink);color:#fff}
+    .cz .btn:disabled{opacity:.4;cursor:not-allowed}
+    .cz .link{text-decoration:underline;font-weight:600;padding:12px}
+    .cz .link.r{color:var(--red)}
+    .cz input{border:4px solid var(--line);border-radius:12px;background:#fff;padding:20px 24px;width:100%;min-width:0}
+    .cz input:focus{border-color:var(--ink);outline:none}
+    .cz .x-q{font-size:38px;padding:28px 32px;border-color:var(--ink)}
+    .cz .cats{display:flex;gap:12px;overflow-x:auto;padding:24px 0}
+    .cz .cats button{flex:none;padding:14px 28px;border-radius:12px;font-weight:600}
+    .cz .cats button[aria-pressed=true]{background:var(--ink);color:#fff}
+    .cz .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:28px 20px}
+    .cz .prod{background:var(--paper);text-align:left;display:flex;flex-direction:column;min-height:264px;border-radius:8px;overflow:hidden}
+    .cz .prod b{padding:22px 24px 4px;font-weight:600;line-height:1.2}
+    .cz .prod small{padding:0 24px 16px;color:var(--ink2);font-size:26px}
+    .cz .prod small.w{color:var(--red);font-weight:600}
+    .cz .tag{margin-top:auto;background:var(--label);padding:6px 24px 10px;font:700 64px/1 "Barlow Condensed",sans-serif;display:flex;align-items:baseline;gap:10px}
+    .cz .tag i{font:600 30px "Barlow Condensed",sans-serif}
+    .cz .ticket{background:var(--paper);position:sticky;top:32px;padding:40px 40px 52px;--z:20px;
+     -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%}
+    .cz .lines{max-height:44vh;overflow:auto;border-block:4px dashed var(--line)}
+    .cz .ln{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 0}
+    .cz .ln+.ln{border-top:2px solid var(--line)}
+    .cz .ln strong{font-weight:600}
+    .cz .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .cz .qty{display:flex;align-items:center;gap:12px}
+    .cz .qty button{width:68px;height:68px;border:4px solid var(--line);border-radius:12px;font-weight:700}
+    .cz .qty span{min-width:116px;text-align:center}
+    .cz .empty{padding:56px 8px;color:var(--ink2)}
+    .cz .tot{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0}
+    .cz .tot b{font:700 100px/1 "Barlow Condensed",sans-serif}
+    .cz .pay{width:100%;font-size:38px;padding:28px}
+    .cz .tw{overflow-x:auto;background:var(--paper)}
+    .cz table{border-collapse:collapse;width:100%}
+    .cz th,.cz td{text-align:left;padding:20px 28px;border-bottom:2px solid var(--line);white-space:nowrap}
+    .cz th{font-size:28px;color:var(--ink2);font-weight:600}
+    .cz td.num,.cz th.num{text-align:right}
+    .cz .bad{color:var(--red);font-weight:600}
+    .cz .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:56px}
+    .cz .two>*{min-width:0}
+    .cz .sum{display:flex;flex-wrap:wrap;gap:24px 88px;background:var(--paper);padding:36px 40px;margin-bottom:48px}
+    .cz .sum div{font-size:30px;color:var(--ink2)}
+    .cz .sum b{display:block;font:700 68px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+    .cz .bars{background:var(--paper);padding:36px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:18px 24px;align-items:center}
+    .cz .bars i{display:block;height:40px;background:var(--ink);min-width:4px}
+    .cz .bars i.t{background:var(--label)}
+    .cz .x-form .f{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .cz .x-form label{display:block;font-size:28px;font-weight:600;min-width:0}
+    .cz .x-form .w{grid-column:1/-1}
+    .cz .act{display:flex;gap:20px;justify-content:flex-end;margin-top:40px;flex-wrap:wrap}
+    .cz .seg{display:flex;gap:16px;margin:24px 0}
+    .cz .seg label{flex:1}
+    .cz .seg span{display:block;text-align:center;padding:24px 8px;border:4px solid var(--line);border-radius:12px;font-size:32px}
+    .cz .big{font:700 84px/1.1 "Barlow Condensed",sans-serif}
+    .cz .err{color:var(--red);font-weight:600;margin-top:20px;min-height:1.4em}
+    .cz .hint{color:var(--ink2);font-size:28px}
+    .cz .rc{font-size:30px}
+    .cz .rc div{display:flex;justify-content:space-between;gap:24px;padding:6px 0}
+    .cz .rc hr{border:0;border-top:4px dashed var(--line);margin:16px 0}
+    .cz .rc p{text-align:center}
+    .cz .two{grid-template-columns:1fr}
+    .cz main{padding:28px}
+    .cz header{flex-wrap:wrap;gap:0;padding:0 28px}
+    .cz .brand{margin-left:-28px;padding:20px 28px;font-size:48px}
+    .cz .x-turno{font-size:26px}
+    .cz nav{order:3;width:calc(100% + 56px);margin:0 -28px;border-top:2px solid var(--line)}
+    .cz nav button{flex:1;padding:18px 4px;font-size:30px}
+    .cz .shelf{grid-template-columns:1fr 1fr}
+    .cz .ticket{position:static}
+    .cz .lines{max-height:none}
+    .cz .x-turno{margin-left:auto;font-size:26px;color:var(--ink2)}
+    .cz .x-dlg{position:absolute;left:60px;width:960px;background:#fff;border-radius:16px;padding:48px;color:var(--ink)}
+    .cz .cats,.cz .tw,.cz .lines{overflow:hidden}
+    .cz .prod{position:relative}
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e6ebf3;
+    }
+    #st-cam,
+    #st-page {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+    }
+    #st-cam {
+      height: 1920px;
+    }
+    #st-top {
+      height: 60px;
+      background: #16255c;
+    }
+    .st-chip {
+      position: absolute;
+      left: 240px;
+      top: 66px;
+      background: #16255c;
+      color: #fff;
+      border-radius: 12px;
+      padding: 0 14px 4px;
+      font: 700 46px/1.2 "Barlow Condensed", sans-serif;
+      opacity: 0;
+    }
+    .st-hw {
+      position: relative;
+      display: inline-block;
+      padding: 2px 16px 4px;
+      margin-left: -16px;
+    }
+    .st-hl {
+      position: absolute;
+      inset: 0;
+      background: #ffd426;
+    }
+    .st-ht {
+      position: relative;
+    }
+    #st-cur {
+      position: absolute;
+      left: 0;
+      top: 0;
+      filter: drop-shadow(0 8px 10px rgba(22, 37, 92, 0.35));
+    }
+  </style>
+  <div id="root" data-composition-id="stock" data-width="1080" data-height="1920">
+    <div id="st-cam" class="cz" data-layout-ignore>
+      <div id="st-page">
+        <div id="st-top"></div>
+        <div class="demo">Demo con datos de ejemplo, hecha por Pixel Studio Bolivia. <a style="text-decoration: underline">Pedir para mi negocio</a></div>
+        <header>
+          <div class="brand">Caserita</div>
+          <nav class="x-nav">
+            <button id="st-n1" style="border-bottom-color: #16255c">Caja</button><button>Productos</button
+            ><button id="st-n3"
+              >Inventario<span class="n" id="st-bdg"><span id="st-b5">5</span><span id="st-b6" style="display: none">6</span></span></button
+            ><button>Reportes</button>
+          </nav>
+          <div class="x-turno">Caja abierta <button class="link">Cerrar caja</button></div>
+        </header>
+        <main id="st-caja">
+          <input type="search" class="x-q" value="" placeholder="Escanea o busca un producto" />
+          <div class="cats x-cats"><button style="background: #16255c; color: #fff">Todo</button><button>Lácteos</button><button>Abarrotes</button><button>Bebidas</button><button>Frutas y verduras</button><button>Limpieza</button><button>Snacks</button></div>
+          <div class="shelf x-shelf"><button class="prod"><b>Leche entera 1 L</b><small id="st-s1">Quedan <span id="st-s1a">48</span><span id="st-s1b" style="display: none">46</span></small><span class="st-chip" id="st-k1">−2</span><span class="tag"><i>Bs</i>7,50</span></button>
+<button class="prod"><b>Yogurt frutilla 1 L</b><small id="st-s2">Quedan <span id="st-s2a">14</span><span id="st-s2b" style="display: none">13</span></small><span class="st-chip" id="st-k2">−1</span><span class="tag"><i>Bs</i>14,00</span></button>
+<button class="prod"><b>Queso criollo</b><small class="">Quedan 6,5 kg</small><span class="tag"><i>Bs</i>42,00<i>el kilo</i></span></button>
+<button class="prod"><b>Mantequilla 200 g</b><small id="st-s3">Quedan <span id="st-s3a">7</span><span id="st-s3b" style="display: none">6</span></small><span class="st-chip" id="st-k3">−1</span><span class="tag"><i>Bs</i>14,50</span></button>
+<button class="prod"><b>Arroz grano largo 1 kg</b><small class="">Quedan 60</small><span class="tag"><i>Bs</i>11,00</span></button>
+<button class="prod"><b>Azúcar blanca 1 kg</b><small class="">Quedan 42</small><span class="tag"><i>Bs</i>8,00</span></button>
+<button class="prod"><b>Aceite vegetal 900 ml</b><small class="">Quedan 30</small><span class="tag"><i>Bs</i>16,00</span></button>
+<button class="prod"><b>Fideo tallarín 400 g</b><small class="w">Quedan 3</small><span class="tag"><i>Bs</i>6,50</span></button>
+<button class="prod"><b>Harina de trigo 1 kg</b><small class="">Quedan 25</small><span class="tag"><i>Bs</i>9,00</span></button>
+<button class="prod"><b>Huevos, maple de 30</b><small class="">Quedan 11</small><span class="tag"><i>Bs</i>32,00</span></button>
+<button class="prod"><b>Gaseosa cola 2 L</b><small class="">Quedan 36</small><span class="tag"><i>Bs</i>13,00</span></button>
+<button class="prod"><b>Agua sin gas 2 L</b><small class="">Quedan 40</small><span class="tag"><i>Bs</i>7,00</span></button></div>
+        </main>
+        <main id="st-inv" style="display: none">
+          <div class="head"><h1>Inventario</h1><button class="btn p">Registrar compra</button><button class="btn">Registrar merma</button><button class="btn">Corregir stock</button></div>
+ <div class="sum"><div><b>Bs 4.794,65</b>Mercadería a costo</div><div><b>Bs 6.274,00</b>Mercadería a precio de venta</div></div>
+ <div class="two"><section id="st-sec1"><h2><span class="st-hw"><i class="st-hl" id="st-hl1"></i><span class="st-ht">Por reponer</span></span></h2><div class="tw"><table><thead><tr><th>Producto</th><th class="num">Quedan</th><th class="num">Mínimo</th><th></th></tr></thead><tbody><tr><td>Jugo de durazno 1 L</td><td class="num bad">0</td><td class="num">6</td><td><button class="link">Registrar compra</button></td></tr><tr><td>Fideo tallarín 400 g</td><td class="num bad">3</td><td class="num">12</td><td><button class="link">Registrar compra</button></td></tr><tr><td>Mantequilla 200 g</td><td class="num bad">6</td><td class="num">6</td><td><button class="link">Registrar compra</button></td></tr></tbody></table></div></section>
+ <section id="st-sec2"><h2><span class="st-hw"><i class="st-hl" id="st-hl2"></i><span class="st-ht">Vencen en 7 días o menos</span></span></h2><div class="tw"><table><thead><tr><th>Producto</th><th>Vence</th><th class="num">Stock</th><th></th></tr></thead><tbody><tr><td>Plátano</td><td class="bad">05/01/2027</td><td class="num">12 kg</td><td><button class="link">Registrar merma</button></td></tr><tr><td>Yogurt frutilla 1 L</td><td class="bad">06/01/2027</td><td class="num">13</td><td><button class="link">Registrar merma</button></td></tr><tr><td>Tomate</td><td class="bad">07/01/2027</td><td class="num">17,5 kg</td><td><button class="link">Registrar merma</button></td></tr></tbody></table></div></section></div>
+ <div id="st-mov"><h2>Últimos movimientos</h2><div class="tw"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Movimiento</th><th class="num">Cantidad</th><th class="num">Stock final</th><th>Nota</th></tr></thead><tbody><tr><td>2/1 07:45 p. m.</td><td>Mantequilla 200 g</td><td>Venta</td><td class="num bad">-1</td><td class="num">6</td><td>Venta n.º 79</td></tr><tr><td>2/1 07:45 p. m.</td><td>Yogurt frutilla 1 L</td><td>Venta</td><td class="num bad">-1</td><td class="num">13</td><td>Venta n.º 79</td></tr><tr><td>2/1 07:45 p. m.</td><td>Leche entera 1 L</td><td>Venta</td><td class="num bad">-2</td><td class="num">46</td><td>Venta n.º 79</td></tr></tbody></table></div></div>
+        </main>
+      </div>
+    </div>
+    <svg id="st-cur" width="84" height="112" viewBox="0 0 84 112" aria-hidden="true" data-layout-allow-overflow><path d="M6 4 L6 88 L28 68 L44 104 L60 97 L44 62 L76 62 Z" fill="#16255c" stroke="#fff" stroke-width="7" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    gsap.config({ force3D: false });
+    const tl = gsap.timeline({ paused: true });
+    // Tiempos en segundos del video; la escena empieza en 18,0
+    const T = (s) => +(s - 18).toFixed(3);
+    const INK = "#16255c";
+    const cur = "#st-cur";
+    const mueve = (x, y, s, d, ease = "power3.out") => tl.to(cur, { x: x - 6, y: y - 4, duration: d, ease }, T(s));
+    const clic = (s) =>
+      tl
+        .to(cur, { scale: 0.82, duration: 0.07, ease: "power2.in" }, T(s) - 0.07)
+        .to(cur, { scale: 1, duration: 0.12, ease: "power2.out" }, T(s));
+
+    gsap.set(cur, { x: 900, y: 962, transformOrigin: "6px 4px" });
+    gsap.set([".st-hl"], { scaleX: 0, transformOrigin: "0% 50%" });
+    gsap.set(["#st-s1", "#st-s2", "#st-s3"], { transformOrigin: "24px 40%" });
+
+    // 18,0: el clic en «Listo» deja la caja limpia; la pantalla llega un poco grande y se asienta
+    tl.fromTo("#st-cam", { scale: 1.035 }, { scale: 1, duration: 0.3, ease: "power2.out", transformOrigin: "540px 760px" }, 0);
+    mueve(1210, 1180, 18.02, 0.24, "power3.in");
+
+    // 18,25 · 18,5 · 18,75: lo vendido sale del stock
+    const baja = (n, s, rojo) => {
+      tl.set(`#st-s${n}a`, { display: "none" }, T(s));
+      tl.set(`#st-s${n}b`, { display: "inline" }, T(s));
+      tl.fromTo(
+        `#st-s${n}`,
+        { scale: 1 },
+        { scale: 1.3, duration: 0.16, ease: "power4.out", immediateRender: false },
+        T(s),
+      );
+      tl.fromTo(
+        `#st-k${n}`,
+        { opacity: 1, scale: 0.5 },
+        { opacity: 1, scale: 1, duration: 0.16, ease: "power4.out", immediateRender: false },
+        T(s),
+      );
+      if (rojo) tl.set(`#st-s${n}`, { color: "#b3261e", fontWeight: 600 }, T(s));
+    };
+    baja(1, 18.25);
+    baja(2, 18.5);
+    baja(3, 18.75, true);
+
+    // 19,0: «te avisa»: el aviso de Inventario pasa de 5 a 6
+    tl.set("#st-b5", { display: "none" }, T(19.0));
+    tl.set("#st-b6", { display: "inline" }, T(19.0));
+    tl.fromTo(
+      "#st-bdg",
+      { scale: 1.9 },
+      { scale: 1, duration: 0.3, ease: "power3.out", transformOrigin: "50% 50%", immediateRender: false },
+      T(19.0),
+    );
+
+    // 19,5: clic en Inventario y baja a las dos listas
+    mueve(700, 270, 19.08, 0.34, "power3.out");
+    clic(19.5);
+    tl.set("#st-n1", { borderBottomColor: "rgba(22,37,92,0)" }, T(19.5));
+    tl.set("#st-n3", { borderBottomColor: INK }, T(19.5));
+    tl.set("#st-caja", { display: "none" }, T(19.5));
+    tl.set("#st-inv", { display: "block" }, T(19.5));
+    tl.to("#st-page", { y: -620, duration: 0.35, ease: "power3.inOut" }, T(19.55));
+    mueve(1210, 760, 19.6, 0.26, "power3.in");
+
+    // 19,95: «qué reponer» · 20,75: «por vencer»
+    tl.to("#st-hl1", { scaleX: 1, duration: 0.22, ease: "power4.out" }, T(19.95));
+    tl.to(["#st-sec2", "#st-mov"], { opacity: 0.25, duration: 0.18, ease: "none" }, T(19.62));
+    tl.to("#st-page", { y: -732, duration: 0.3, ease: "power3.inOut" }, T(20.42));
+    tl.to("#st-hl2", { scaleX: 1, duration: 0.22, ease: "power4.out" }, T(20.75));
+    tl.to("#st-sec2", { opacity: 1, duration: 0.18, ease: "none" }, T(20.75));
+    tl.to("#st-sec1", { opacity: 0.25, duration: 0.18, ease: "none" }, T(20.75));
+
+    // 21,5–22,0: vuelve arriba y clic en Reportes
+    tl.to("#st-page", { y: 0, duration: 0.35, ease: "power3.inOut" }, T(21.48));
+    tl.to(["#st-sec1", "#st-mov"], { opacity: 1, duration: 0.2, ease: "none" }, T(21.48));
+    mueve(962, 270, 21.55, 0.36, "power3.out");
+    clic(22.0);
+    tl.set({}, {}, 4);
+    window.__timelines["stock"] = tl;
+  </script>
+</template>
