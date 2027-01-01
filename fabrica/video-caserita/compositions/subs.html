@@ -1,0 +1,144 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 500;
+      src: url("assets/fonts/Barlow-500.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 600;
+      src: url("assets/fonts/Barlow-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 700;
+      src: url("assets/fonts/Barlow-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 600;
+      src: url("assets/fonts/BarlowCondensed-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 700;
+      src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .sb-g {
+      position: absolute;
+      left: 0;
+      bottom: 676px;
+      width: 1080px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .sb-b {
+      display: inline-block;
+      background: #16255c;
+      border-radius: 16px;
+      padding: 6px 28px 14px;
+      font: 700 72px/1.12 "Barlow Condensed", sans-serif;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .sb-w {
+      display: inline-block;
+      opacity: 0.4;
+    }
+    .sb-on {
+      opacity: 1;
+    }
+    .sb-k {
+      color: #ffd426;
+    }
+  </style>
+  <div id="root" data-composition-id="subs" data-width="1080" data-height="1920">
+    <div class="sb-g" style="opacity: 1; visibility: visible" id="sb-g1" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-on" id="sb-g1w1">¿Tienes</span> <span class="sb-w sb-on" id="sb-g1w2">un</span><br /><span class="sb-w sb-on sb-k" id="sb-g1w3">micromercado?</span></div></div>
+    <div class="sb-g" id="sb-g2" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g2w1">A</span> <span class="sb-w" id="sb-g2w2">ver:</span></div></div>
+    <div class="sb-g" id="sb-g3" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g3w1">¿Cuánto</span><br /><span class="sb-w sb-k" id="sb-g3w2">ganaste</span> <span class="sb-w" id="sb-g3w3">hoy?</span></div></div>
+    <div class="sb-g" id="sb-g4" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g4w1">Si</span> <span class="sb-w" id="sb-g4w2">lo</span> <span class="sb-w" id="sb-g4w3">anotas</span></div></div>
+    <div class="sb-g" id="sb-g5" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g5w1">todo</span> <span class="sb-w" id="sb-g5w2">en</span> <span class="sb-w" id="sb-g5w3">un</span></div></div>
+    <div class="sb-g" id="sb-g6" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g6w1">cuaderno,</span></div></div>
+    <div class="sb-g" id="sb-g7" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g7w1">seguro</span></div></div>
+    <div class="sb-g" id="sb-g8" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g8w1">no</span> <span class="sb-w sb-k" id="sb-g8w2">lo</span> <span class="sb-w sb-k" id="sb-g8w3">sabes.</span></div></div>
+    <div class="sb-g" id="sb-g9" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g9w1">Por</span> <span class="sb-w" id="sb-g9w2">eso</span> <span class="sb-w" id="sb-g9w3">hice</span></div></div>
+    <div class="sb-g" id="sb-g10" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g10w1">Caserita.</span></div></div>
+    <div class="sb-g" id="sb-g11" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g11w1">Escaneas</span></div></div>
+    <div class="sb-g" id="sb-g12" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g12w1">los</span> <span class="sb-w" id="sb-g12w2">productos,</span></div></div>
+    <div class="sb-g" id="sb-g13" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g13w1">y</span> <span class="sb-w" id="sb-g13w2">la</span> <span class="sb-w" id="sb-g13w3">venta</span></div></div>
+    <div class="sb-g" id="sb-g14" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g14w1">se</span> <span class="sb-w sb-k" id="sb-g14w2">arma</span> <span class="sb-w sb-k" id="sb-g14w3">sola.</span></div></div>
+    <div class="sb-g" id="sb-g15" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g15w1">Cobras</span> <span class="sb-w" id="sb-g15w2">en</span></div></div>
+    <div class="sb-g" id="sb-g16" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g16w1">efectivo,</span></div></div>
+    <div class="sb-g" id="sb-g17" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g17w1">QR</span> <span class="sb-w" id="sb-g17w2">o</span> <span class="sb-w sb-k" id="sb-g17w3">tarjeta,</span></div></div>
+    <div class="sb-g" id="sb-g18" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g18w1">y</span> <span class="sb-w" id="sb-g18w2">te</span> <span class="sb-w" id="sb-g18w3">da</span> <span class="sb-w" id="sb-g18w4">el</span></div></div>
+    <div class="sb-g" id="sb-g19" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g19w1">cambio</span> <span class="sb-w sb-k" id="sb-g19w2">exacto.</span></div></div>
+    <div class="sb-g" id="sb-g20" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g20w1">Cada</span> <span class="sb-w" id="sb-g20w2">venta</span></div></div>
+    <div class="sb-g" id="sb-g21" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g21w1">descuenta</span></div></div>
+    <div class="sb-g" id="sb-g22" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g22w1">tu</span> <span class="sb-w sb-k" id="sb-g22w2">stock,</span></div></div>
+    <div class="sb-g" id="sb-g23" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g23w1">y</span> <span class="sb-w" id="sb-g23w2">te</span> <span class="sb-w" id="sb-g23w3">avisa</span></div></div>
+    <div class="sb-g" id="sb-g24" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g24w1">qué</span> <span class="sb-w sb-k" id="sb-g24w2">reponer,</span></div></div>
+    <div class="sb-g" id="sb-g25" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g25w1">y</span> <span class="sb-w" id="sb-g25w2">qué</span> <span class="sb-w" id="sb-g25w3">está</span></div></div>
+    <div class="sb-g" id="sb-g26" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g26w1">por</span> <span class="sb-w sb-k" id="sb-g26w2">vencer.</span></div></div>
+    <div class="sb-g" id="sb-g27" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g27w1">Y</span> <span class="sb-w" id="sb-g27w2">al</span> <span class="sb-w" id="sb-g27w3">final</span></div></div>
+    <div class="sb-g" id="sb-g28" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g28w1">del</span> <span class="sb-w" id="sb-g28w2">día,</span></div></div>
+    <div class="sb-g" id="sb-g29" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g29w1">sabes</span> <span class="sb-w" id="sb-g29w2">cuánto</span></div></div>
+    <div class="sb-g" id="sb-g30" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g30w1">vendiste,</span></div></div>
+    <div class="sb-g" id="sb-g31" data-layout-allow-overlap><div class="sb-b"><span class="sb-w" id="sb-g31w1">y</span> <span class="sb-w" id="sb-g31w2">cuánto</span></div></div>
+    <div class="sb-g" id="sb-g32" data-layout-allow-overlap><div class="sb-b"><span class="sb-w sb-k" id="sb-g32w1">ganaste.</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Cada grupo: [entra, sale, [segundo en que se dice cada palabra]]
+    const GRUPOS = [
+      [0, 1.55, [0.15, 0.32, 0.48]],
+      [1.55, 2.27, [1.6, 1.76]],
+      [2.27, 4.27, [2.32, 2.64, 3.08]],
+      [4.27, 4.93, [4.32, 4.44, 4.56]],
+      [4.93, 5.38, [4.96, 5.16, 5.28]],
+      [5.38, 6.12, [5.4]],
+      [6.12, 6.66, [6.16]],
+      [6.66, 7.75, [6.68, 6.8, 6.96]],
+      [8.0, 8.62, [8.05, 8.16, 8.4]],
+      [8.62, 9.85, [8.64]],
+      [9.9, 10.3, [9.95]],
+      [10.3, 11.04, [10.32, 10.68]],
+      [11.04, 11.66, [11.08, 11.2, 11.44]],
+      [11.66, 12.8, [11.68, 11.84, 12.16]],
+      [12.8, 13.3, [12.86, 13.2]],
+      [13.3, 14.04, [13.32]],
+      [14.04, 15.28, [14.08, 14.56, 14.64]],
+      [15.28, 15.82, [15.31, 15.36, 15.56, 15.68]],
+      [15.82, 17.1, [15.84, 16.16]],
+      [17.12, 17.72, [17.18, 17.44]],
+      [17.72, 18.22, [17.76]],
+      [18.22, 19.0, [18.24, 18.52]],
+      [19.0, 19.58, [19.03, 19.12, 19.2]],
+      [19.58, 20.34, [19.6, 19.76]],
+      [20.34, 21.02, [20.36, 20.56, 20.72]],
+      [21.02, 21.9, [21.04, 21.16]],
+      [21.92, 22.38, [21.97, 22.0, 22.2]],
+      [22.38, 22.9, [22.4, 22.56]],
+      [22.9, 23.6, [22.92, 23.28]],
+      [23.6, 24.26, [23.64]],
+      [24.26, 24.78, [24.28, 24.48]],
+      [24.78, 25.4, [24.8]],
+    ];
+    GRUPOS.forEach(([entra, sale, palabras], i) => {
+      const g = `#sb-g${i + 1}`;
+      tl.set(g, { opacity: 1, visibility: "visible" }, entra);
+      if (entra > 0)
+        tl.fromTo(`${g} .sb-b`, { scale: 0.93 }, { scale: 1, duration: 0.12, ease: "power4.out", immediateRender: false }, entra);
+      palabras.forEach((s, k) => tl.to(`${g}w${k + 1}`, { opacity: 1, duration: 0.07, ease: "none" }, Math.max(s, entra)));
+      tl.set(g, { opacity: 0, visibility: "hidden" }, sale);
+    });
+    tl.set({}, {}, 25.4);
+    window.__timelines["subs"] = tl;
+  </script>
+</template>

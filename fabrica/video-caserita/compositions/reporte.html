@@ -1,0 +1,253 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 500;
+      src: url("assets/fonts/Barlow-500.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 600;
+      src: url("assets/fonts/Barlow-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow";
+      font-weight: 700;
+      src: url("assets/fonts/Barlow-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 600;
+      src: url("assets/fonts/BarlowCondensed-600.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Barlow Condensed";
+      font-weight: 700;
+      src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Caveat";
+      font-weight: 700;
+      src: url("assets/fonts/Caveat-700.woff2") format("woff2");
+    }
+    /* Estilos reales de Caserita, al doble de tamaño (pantalla de 540 px vista a 1080 px) */
+    .cz{--ink:#16255c;--ink2:#52608f;--label:#ffd426;--paper:#fff;--floor:#e6ebf3;--line:#c9d2e3;--red:#b3261e;--green:#0d6e3f;color:var(--ink);font:500 32px/1.4 Barlow,sans-serif;box-sizing:border-box}
+    .cz *{box-sizing:border-box;margin:0;padding:0}
+    .cz button,.cz input{font:inherit;color:inherit}
+    .cz button{cursor:pointer;background:none;border:0}
+    .cz .demo{background:var(--ink);color:#fff;font-size:26px;text-align:center;padding:12px 24px}
+    .cz .demo a{color:var(--label)}
+    .cz header{background:var(--paper);display:flex;align-items:center;gap:56px;padding:0 48px;border-bottom:4px solid var(--ink)}
+    .cz .brand{font:700 56px/1 "Barlow Condensed",sans-serif;background:var(--label);padding:28px 32px;margin-left:-48px}
+    .cz nav{display:flex;gap:8px;align-self:stretch}
+    .cz nav button{padding:0 32px;font-weight:600;border-bottom:8px solid transparent;border-top:8px solid transparent}
+    .cz nav button[aria-current]{border-bottom-color:var(--ink)}
+    .cz nav .n{background:var(--red);color:#fff;border-radius:18px;font-size:24px;padding:2px 14px;margin-left:8px}
+    .cz .x-turno{margin-left:auto;font-size:28px;color:var(--ink2)}
+    .cz main{flex:1;padding:40px 48px;width:100%;max-width:3000px;margin:auto}
+    .cz h1{font:700 64px/1.1 "Barlow Condensed",sans-serif}
+    .cz h2{font:700 46px/1.1 "Barlow Condensed",sans-serif;margin-bottom:24px}
+    .cz .head{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:32px}
+    .cz .head h1{margin-right:auto}
+    .cz .btn{border:4px solid var(--ink);border-radius:12px;padding:18px 32px;font-weight:600;background:var(--paper)}
+    .cz .btn.p{background:var(--ink);color:#fff}
+    .cz .btn:disabled{opacity:.4;cursor:not-allowed}
+    .cz .link{text-decoration:underline;font-weight:600;padding:12px}
+    .cz .link.r{color:var(--red)}
+    .cz input{border:4px solid var(--line);border-radius:12px;background:#fff;padding:20px 24px;width:100%;min-width:0}
+    .cz input:focus{border-color:var(--ink);outline:none}
+    .cz .x-q{font-size:38px;padding:28px 32px;border-color:var(--ink)}
+    .cz .cats{display:flex;gap:12px;overflow-x:auto;padding:24px 0}
+    .cz .cats button{flex:none;padding:14px 28px;border-radius:12px;font-weight:600}
+    .cz .cats button[aria-pressed=true]{background:var(--ink);color:#fff}
+    .cz .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:28px 20px}
+    .cz .prod{background:var(--paper);text-align:left;display:flex;flex-direction:column;min-height:264px;border-radius:8px;overflow:hidden}
+    .cz .prod b{padding:22px 24px 4px;font-weight:600;line-height:1.2}
+    .cz .prod small{padding:0 24px 16px;color:var(--ink2);font-size:26px}
+    .cz .prod small.w{color:var(--red);font-weight:600}
+    .cz .tag{margin-top:auto;background:var(--label);padding:6px 24px 10px;font:700 64px/1 "Barlow Condensed",sans-serif;display:flex;align-items:baseline;gap:10px}
+    .cz .tag i{font:600 30px "Barlow Condensed",sans-serif}
+    .cz .ticket{background:var(--paper);position:sticky;top:32px;padding:40px 40px 52px;--z:20px;
+     -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%}
+    .cz .lines{max-height:44vh;overflow:auto;border-block:4px dashed var(--line)}
+    .cz .ln{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 0}
+    .cz .ln+.ln{border-top:2px solid var(--line)}
+    .cz .ln strong{font-weight:600}
+    .cz .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .cz .qty{display:flex;align-items:center;gap:12px}
+    .cz .qty button{width:68px;height:68px;border:4px solid var(--line);border-radius:12px;font-weight:700}
+    .cz .qty span{min-width:116px;text-align:center}
+    .cz .empty{padding:56px 8px;color:var(--ink2)}
+    .cz .tot{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0}
+    .cz .tot b{font:700 100px/1 "Barlow Condensed",sans-serif}
+    .cz .pay{width:100%;font-size:38px;padding:28px}
+    .cz .tw{overflow-x:auto;background:var(--paper)}
+    .cz table{border-collapse:collapse;width:100%}
+    .cz th,.cz td{text-align:left;padding:20px 28px;border-bottom:2px solid var(--line);white-space:nowrap}
+    .cz th{font-size:28px;color:var(--ink2);font-weight:600}
+    .cz td.num,.cz th.num{text-align:right}
+    .cz .bad{color:var(--red);font-weight:600}
+    .cz .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:56px}
+    .cz .two>*{min-width:0}
+    .cz .sum{display:flex;flex-wrap:wrap;gap:24px 88px;background:var(--paper);padding:36px 40px;margin-bottom:48px}
+    .cz .sum div{font-size:30px;color:var(--ink2)}
+    .cz .sum b{display:block;font:700 68px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+    .cz .bars{background:var(--paper);padding:36px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:18px 24px;align-items:center}
+    .cz .bars i{display:block;height:40px;background:var(--ink);min-width:4px}
+    .cz .bars i.t{background:var(--label)}
+    .cz .x-form .f{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .cz .x-form label{display:block;font-size:28px;font-weight:600;min-width:0}
+    .cz .x-form .w{grid-column:1/-1}
+    .cz .act{display:flex;gap:20px;justify-content:flex-end;margin-top:40px;flex-wrap:wrap}
+    .cz .seg{display:flex;gap:16px;margin:24px 0}
+    .cz .seg label{flex:1}
+    .cz .seg span{display:block;text-align:center;padding:24px 8px;border:4px solid var(--line);border-radius:12px;font-size:32px}
+    .cz .big{font:700 84px/1.1 "Barlow Condensed",sans-serif}
+    .cz .err{color:var(--red);font-weight:600;margin-top:20px;min-height:1.4em}
+    .cz .hint{color:var(--ink2);font-size:28px}
+    .cz .rc{font-size:30px}
+    .cz .rc div{display:flex;justify-content:space-between;gap:24px;padding:6px 0}
+    .cz .rc hr{border:0;border-top:4px dashed var(--line);margin:16px 0}
+    .cz .rc p{text-align:center}
+    .cz .two{grid-template-columns:1fr}
+    .cz main{padding:28px}
+    .cz header{flex-wrap:wrap;gap:0;padding:0 28px}
+    .cz .brand{margin-left:-28px;padding:20px 28px;font-size:48px}
+    .cz .x-turno{font-size:26px}
+    .cz nav{order:3;width:calc(100% + 56px);margin:0 -28px;border-top:2px solid var(--line)}
+    .cz nav button{flex:1;padding:18px 4px;font-size:30px}
+    .cz .shelf{grid-template-columns:1fr 1fr}
+    .cz .ticket{position:static}
+    .cz .lines{max-height:none}
+    .cz .x-turno{margin-left:auto;font-size:26px;color:var(--ink2)}
+    .cz .x-dlg{position:absolute;left:60px;width:960px;background:#fff;border-radius:16px;padding:48px;color:var(--ink)}
+    .cz .cats,.cz .tw,.cz .lines{overflow:hidden}
+    .cz .prod{position:relative}
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e6ebf3;
+    }
+    #rp-cam,
+    #rp-page {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+    }
+    #rp-cam {
+      height: 1920px;
+    }
+    #rp-top {
+      height: 60px;
+      background: #16255c;
+    }
+    #rp-gw {
+      z-index: 5;
+    }
+    .rp-hw {
+      position: relative;
+      display: inline-block;
+      padding: 0 12px;
+      margin-left: -12px;
+    }
+    .rp-hl {
+      position: absolute;
+      inset: 4px 0 2px;
+      background: #ffd426;
+    }
+    .rp-ht {
+      position: relative;
+    }
+    #rp-gq {
+      position: absolute;
+      left: 8px;
+      top: -22px;
+      font: 700 96px/1 "Caveat";
+      color: #c3261c;
+      white-space: nowrap;
+      padding-right: 12px;
+    }
+    #rp-cur {
+      position: absolute;
+      left: 0;
+      top: 0;
+      filter: drop-shadow(0 8px 10px rgba(22, 37, 92, 0.35));
+    }
+  </style>
+  <div id="root" data-composition-id="reporte" data-width="1080" data-height="1920">
+    <div id="rp-cam" class="cz" data-layout-ignore>
+      <div id="rp-page">
+        <div id="rp-top"></div>
+        <div class="demo">Demo con datos de ejemplo, hecha por Pixel Studio Bolivia. <a style="text-decoration: underline">Pedir para mi negocio</a></div>
+        <header>
+          <div class="brand">Caserita</div>
+          <nav class="x-nav">
+            <button>Caja</button><button>Productos</button><button>Inventario<span class="n">6</span></button
+            ><button style="border-bottom-color: #16255c">Reportes</button>
+          </nav>
+          <div class="x-turno">Caja abierta <button class="link">Cerrar caja</button></div>
+        </header>
+        <main>
+          <div class="head"><h1>Reportes</h1><button class="btn">Descargar ventas (CSV)</button></div>
+ <div class="sum"><div id="rp-kv"><b><span class="rp-hw"><i class="rp-hl" id="rp-vl"></i><span class="rp-ht">Bs 535,00</span></span></b>Vendido hoy</div><div id="rp-kg"><b><span class="rp-hw" id="rp-gw"><i class="rp-hl" id="rp-gl"></i><span class="rp-ht" id="rp-gn">Bs 109,90</span><span id="rp-gq">¿¿??</span></span></b>Ganancia bruta hoy</div><div><b>7</b>Ventas hoy</div><div><b>Bs 240,00</b>Efectivo</div><div><b>Bs 0,00</b>QR</div><div><b>Bs 295,00</b>Tarjeta</div></div>
+ <div class="two"><section><h2>Ventas de los últimos 7 días</h2><div class="bars"><span>dom 27</span><i class="" style="width:100%"></i><span class="num">1.078,75</span><span>lun 28</span><i class="" style="width:74.86720741599073%"></i><span class="num">807,63</span><span>mar 29</span><i class="" style="width:94.34530706836617%"></i><span class="num">1.017,75</span><span>mié 30</span><i class="" style="width:32.90845886442642%"></i><span class="num">355,00</span><span>jue 31</span><i class="" style="width:82.07462340672073%"></i><span class="num">885,38</span><span>vie 1</span><i class="" style="width:63.01367323290846%"></i><span class="num">679,76</span><span>Hoy</span><i class="t" style="width:49.59443800695249%"></i><span class="num">535,00</span></div></section>
+ <section><h2>Más vendidos de la semana</h2><div class="tw"><table><thead><tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Vendido</th><th class="num">Ganancia</th></tr></thead><tbody><tr><td>Huevos, maple de 30</td><td class="num">35</td><td class="num">1.120,00</td><td class="num">210,00</td></tr><tr><td>Aceite vegetal 900 ml</td><td class="num">34</td><td class="num">544,00</td><td class="num">85,00</td></tr><tr><td>Queso criollo</td><td class="num">10,75 kg</td><td class="num">451,50</td><td class="num">107,50</td></tr><tr><td>Detergente 900 g</td><td class="num">18</td><td class="num">315,00</td><td class="num">63,00</td></tr><tr><td>Gaseosa cola 2 L</td><td class="num">23</td><td class="num">299,00</td><td class="num">69,00</td></tr><tr><td>Chocolate de leche</td><td class="num">32</td><td class="num">272,00</td><td class="num">80,00</td></tr><tr><td>Mantequilla 200 g</td><td class="num">18</td><td class="num">261,00</td><td class="num">48,60</td></tr></tbody></table></div></section></div>
+ <h2>Ventas</h2><div class="tw"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Pago</th><th class="num">Total</th><th></th></tr></thead><tbody><tr class=""><td>79</td><td>2/1 07:45 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">43,50</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>78</td><td>2/1 04:55 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">132,50</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>77</td><td>2/1 02:06 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">64,00</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>76</td><td>2/1 11:17 a. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">81,50</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>75</td><td>2/1 08:27 a. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">73,00</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>74</td><td>2/1 05:38 a. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">54,50</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>73</td><td>2/1 02:49 a. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">86,00</td><td><button class="link">Ver recibo</button><button class="link r">Anular</button></td></tr><tr class=""><td>72</td><td>1/1 07:42 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">42,63</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>71</td><td>1/1 06:24 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">141,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>70</td><td>1/1 05:06 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">29,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>69</td><td>1/1 03:48 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">58,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>68</td><td>1/1 02:30 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">63,13</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>67</td><td>1/1 01:12 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">58,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>66</td><td>1/1 11:54 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">174,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>65</td><td>1/1 10:36 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">103,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>64</td><td>1/1 09:18 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">9,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>63</td><td>31/12 08:08 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">22,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>62</td><td>31/12 07:16 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">9,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>61</td><td>31/12 06:24 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">86,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>60</td><td>31/12 05:32 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">69,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>59</td><td>31/12 04:40 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">16,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>58</td><td>31/12 03:48 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">62,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>57</td><td>31/12 02:56 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">32,88</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>56</td><td>31/12 02:04 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">48,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>55</td><td>31/12 01:12 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">162,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>54</td><td>31/12 12:20 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">43,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>53</td><td>31/12 11:28 a. m.</td><td>Sin nombre</td><td>QR</td><td class="num">81,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>52</td><td>31/12 10:36 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">15,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>51</td><td>31/12 09:44 a. m.</td><td>Sin nombre</td><td>QR</td><td class="num">16,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>50</td><td>31/12 08:52 a. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">222,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>49</td><td>30/12 07:49 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">33,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>48</td><td>30/12 06:38 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">74,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>47</td><td>30/12 05:27 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">28,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>46</td><td>30/12 04:16 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">63,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>45</td><td>30/12 03:05 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">49,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>44</td><td>30/12 01:54 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">11,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>43</td><td>30/12 12:43 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">17,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>42</td><td>30/12 11:32 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">39,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>41</td><td>30/12 10:21 a. m.</td><td>Sin nombre</td><td>QR</td><td class="num">11,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>40</td><td>30/12 09:10 a. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">28,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>39</td><td>29/12 08:08 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">42,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>38</td><td>29/12 07:16 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">53,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>37</td><td>29/12 06:24 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">134,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>36</td><td>29/12 05:32 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">85,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>35</td><td>29/12 04:40 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">46,75</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>34</td><td>29/12 03:48 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">85,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>33</td><td>29/12 02:56 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">102,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>32</td><td>29/12 02:04 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">56,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>31</td><td>29/12 01:12 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">46,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>30</td><td>29/12 12:20 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">44,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>29</td><td>29/12 11:28 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">102,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>28</td><td>29/12 10:36 a. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">54,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>27</td><td>29/12 09:44 a. m.</td><td>Sin nombre</td><td>QR</td><td class="num">164,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>26</td><td>28/12 08:04 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">17,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>25</td><td>28/12 07:08 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">81,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>24</td><td>28/12 06:12 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">48,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>23</td><td>28/12 05:17 p. m.</td><td>Sin nombre</td><td>Tarjeta</td><td class="num">56,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>22</td><td>28/12 04:21 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">87,00</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>21</td><td>28/12 03:25 p. m.</td><td>Sin nombre</td><td>QR</td><td class="num">68,50</td><td><button class="link">Ver recibo</button></td></tr><tr class=""><td>20</td><td>28/12 02:30 p. m.</td><td>Sin nombre</td><td>Efectivo</td><td class="num">68,50</td><td><button class="link">Ver recibo</button></td></tr></tbody></table></div>
+ <h2 style="margin-top:28px">Cierres de caja</h2><div class="tw"><p class="empty" style="padding:20px">Cuando cierres la caja, verás aquí si cuadró.</p></div>
+        </main>
+      </div>
+    </div>
+    <svg id="rp-cur" width="84" height="112" viewBox="0 0 84 112" aria-hidden="true" data-layout-allow-overflow><path d="M6 4 L6 88 L28 68 L44 104 L60 97 L44 62 L76 62 Z" fill="#16255c" stroke="#fff" stroke-width="7" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    gsap.config({ force3D: false });
+    const tl = gsap.timeline({ paused: true });
+    // Tiempos en segundos del video; la escena empieza en 22,0
+    const T = (s) => +(s - 22).toFixed(3);
+    const cur = "#rp-cur";
+    // Cámara: el punto (cx, cy) de la página cae en (fx, fy) de la pantalla, a escala s
+    const cam = (s, cx, cy, fx, fy) => ({ scale: s, x: fx - s * cx, y: fy - s * cy, transformOrigin: "0px 0px" });
+    const VENDIDO = cam(2.95, 68, 548, 130, 428);
+    const GANANCIA = cam(2.95, 403, 548, 130, 428);
+
+    gsap.set(cur, { x: 956, y: 266, transformOrigin: "6px 4px" });
+    gsap.set([".rp-hl"], { scaleX: 0, transformOrigin: "0% 50%" });
+    gsap.set("#rp-gn", { opacity: 0 });
+
+    // 22,0: clic en Reportes; la pantalla llega un poco grande y se asienta
+    tl.fromTo("#rp-cam", { scale: 1.035, x: 0, y: 0 }, { scale: 1, duration: 0.3, ease: "power2.out", transformOrigin: "540px 760px" }, 0);
+    tl.to(cur, { x: 1210, y: 560, duration: 0.26, ease: "power3.in" }, T(22.12));
+
+    // 22,92: corte a «Vendido hoy» · 23,64: «vendiste»
+    tl.set("#rp-cam", VENDIDO, T(22.92));
+    tl.set("#rp-page .sum > div:not(#rp-kv)", { opacity: 0.2 }, T(22.92));
+    tl.set("#rp-page .head", { opacity: 0 }, T(22.92));
+    tl.set("#rp-page .sum ~ *", { opacity: 0.2 }, T(22.92));
+    tl.to("#rp-vl", { scaleX: 1, duration: 0.22, ease: "power4.out" }, T(23.64));
+
+    // 24,28: barrido a «Ganancia bruta hoy», que sigue con la duda del cuaderno
+    tl.to("#rp-cam", { ...GANANCIA, duration: 0.24, ease: "power3.inOut" }, T(24.28));
+    tl.to("#rp-kv", { opacity: 0.2, duration: 0.2, ease: "none" }, T(24.28));
+    tl.to("#rp-kg", { opacity: 1, duration: 0.2, ease: "none" }, T(24.28));
+
+    // 24,8: «ganaste»: la duda se va y queda el número
+    tl.set("#rp-gq", { display: "none" }, T(24.8));
+    tl.set("#rp-gn", { opacity: 1 }, T(24.8));
+    tl.set("#rp-gl", { scaleX: 1 }, T(24.8));
+    tl.fromTo(
+      "#rp-gw",
+      { scale: 1.32 },
+      { scale: 1, duration: 0.2, ease: "power4.out", transformOrigin: "30% 60%", immediateRender: false },
+      T(24.8),
+    );
+
+    // 25,4–25,76: la etiqueta amarilla crece hasta llenar la pantalla y el número se va con ella
+    tl.set("#rp-gl", { transformOrigin: "50% 50%" }, T(25.4));
+    tl.to("#rp-gl", { scaleX: 3.4, scaleY: 15, duration: 0.36, ease: "power2.in" }, T(25.4));
+    tl.to("#rp-gn", { opacity: 0, duration: 0.12, ease: "none" }, T(25.62));
+    tl.set({}, {}, 3.8);
+    window.__timelines["reporte"] = tl;
+  </script>
+</template>
