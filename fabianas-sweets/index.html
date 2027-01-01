@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabiana's Sweets, postres y tortas por pedido</title>
+<meta name="description" content="Queques, cheesecakes, brownies, tortas y mesas dulces de Fabiana's Sweets. Elige, mira el total y manda tu pedido por WhatsApp.">
+<meta name="theme-color" content="#EAB6E0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#EAB6E0;--rosa2:#F6DDF1;--crema:#FEF7DA;--fucsia:#CF1E89;--naranja:#E59A33;--cafe:#4B2417;--cafe2:#7A5144;--tit:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--crema);color:var(--cafe);font:600 16px/1.5 Quicksand,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.hay{padding-bottom:84px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--fucsia);outline-offset:3px}
+h1,h2,h3.t{font-family:var(--tit);font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+.w{max-width:1200px;margin:auto;padding-inline:20px}
+.demo{background:var(--cafe);color:var(--crema);font-size:13px;text-align:center;padding:6px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;background:var(--fucsia);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.l{background:none;color:var(--fucsia);box-shadow:inset 0 0 0 2px var(--fucsia)}
+
+/* portada: el glaseado chorrea sobre la foto */
+.top{position:relative}
+.glas{position:absolute;inset:0 0 auto;z-index:3;height:70px;background:var(--rosa);animation:caer 1.1s cubic-bezier(.2,.9,.3,1) both}
+.glas svg{position:absolute;top:calc(100% - 1px);left:0;width:100%;height:110px}
+.glas .w{display:flex;align-items:center;justify-content:space-between;height:100%;position:relative;z-index:1}
+.logo{font:400 27px/1 var(--tit);color:var(--cafe);text-decoration:none}
+.glas nav{display:flex;gap:26px}.glas nav a{text-decoration:none;font-weight:700;padding:10px 0}
+@keyframes caer{from{transform:translateY(-185px)}}
+.foto{height:min(54svh,500px)}.foto img{object-position:50% 68%}
+.hola{padding:26px 20px 44px}
+.hola h1{font-size:clamp(42px,6.4vw,84px);color:var(--fucsia)}
+.hola p{margin:12px 0 22px;font-size:18px;max-width:30em}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:899px){.demo{font-size:12px;padding-inline:6px}.bts{gap:8px}.bts .btn{padding-inline:18px;font-size:16px}.glas nav a:not(:last-child){display:none}}
+@media(min-width:900px){
+ .top{display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,calc(100svh - 34px))}
+ .foto{order:2;height:auto;position:relative}.foto img{position:absolute;inset:0;object-position:50% 60%}
+ .hola{align-self:center;padding:190px 48px 60px max(20px,calc((100vw - 1160px)/2))}
+}
+
+/* catálogo */
+.cats{position:sticky;top:0;z-index:5;background:var(--rosa);overflow-x:auto;scrollbar-width:none}
+.cats div{display:flex;gap:4px;width:max-content;min-width:100%;max-width:none;padding:8px 14px}
+@media(min-width:900px){.cats div{justify-content:center}}
+.cats a{padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap}
+.cats a.on{background:var(--cafe);color:#fff}
+.cat{padding-block:52px 8px}
+.cat:last-child{padding-bottom:72px}
+.cat>p{margin-top:8px;color:var(--cafe2)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;margin-top:22px}
+@media(min-width:700px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}}
+@media(min-width:700px){.p .im{aspect-ratio:4/3}.p .im+button{margin-top:calc(75% - 30px)}#galletas .g{grid-template-columns:repeat(2,minmax(0,1fr))}#galletas .im{aspect-ratio:16/9}#galletas .im+button{margin-top:calc(56.25% - 30px)}}
+.p{position:relative}
+.p .im{aspect-ratio:1;border-radius:22px;overflow:hidden}
+.p h3{font-size:17px;line-height:1.2;font-weight:700;margin-top:24px}
+.p small{display:block;font-size:14px;line-height:1.35;color:var(--cafe2);margin-top:3px}
+.p .pr{font:400 21px/1.2 var(--tit);color:var(--fucsia);margin-top:5px}
+.p .pr.c{font:700 15px/1.4 Quicksand,sans-serif}
+.p .im+button{position:absolute;right:10px;top:0;margin-top:calc(100% - 30px);min-width:52px;height:52px;padding:0 14px;border-radius:999px;background:var(--fucsia);color:#fff;font:400 24px/1 var(--tit);border:4px solid var(--crema)}
+.p .im+button.si{background:var(--cafe)}
+
+/* torta a pedido */
+#torta{background:var(--rosa);padding-block:64px}
+#torta .w{display:grid;gap:30px}
+#torta h2+p{margin-top:10px;max-width:34em}
+.mod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0}
+.mod label,.sab label{cursor:pointer;text-align:center;font-weight:700;font-size:14px;line-height:1.25}
+.mod img{height:auto;aspect-ratio:3/4;border-radius:18px;margin-bottom:8px}
+.mod input,.sab input{position:absolute;opacity:0;pointer-events:none}
+input:checked+img{outline:5px solid var(--fucsia);outline-offset:-5px}
+input:focus-visible+img{outline:5px solid var(--cafe);outline-offset:2px}
+fieldset{border:0}legend,.lb{font-weight:700;font-size:17px;margin-bottom:10px;display:block}
+.f{display:grid;gap:24px;align-content:start}
+.sab{display:flex;flex-wrap:wrap;gap:12px}.sab label{width:72px}.sab img{width:72px;height:72px;border-radius:50%;margin-bottom:6px}
+.num{display:inline-flex;align-items:center;background:#fff;border-radius:999px}
+.num button{width:48px;height:48px;font:400 24px/1 var(--tit);color:var(--fucsia)}
+.num b{min-width:34px;text-align:center;font-size:18px}
+.in{width:100%;min-height:52px;padding:12px 18px;border:2px solid transparent;border-radius:18px;background:#fff;font-size:16px}
+.in:focus{outline:0;border-color:var(--fucsia)}
+::placeholder{color:#94746a;opacity:1}
+@media(min-width:900px){#torta .w{grid-template-columns:1.15fr 1fr;gap:34px 56px}#torta .ti{grid-column:1/-1}}
+
+/* pasos y cierre */
+.pas{padding-block:64px}
+.pas ol{list-style:none;display:grid;gap:22px;margin-top:26px;counter-reset:p}
+.pas li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;font-size:18px}
+.pas li::before{content:counter(p);width:52px;height:52px;border-radius:50%;background:var(--naranja);display:grid;place-items:center;font:400 24px/1 var(--tit)}
+@media(min-width:900px){.pas ol{grid-template-columns:repeat(3,1fr);gap:32px}}
+footer{background:var(--fucsia);color:#fff;padding-block:60px 34px}
+footer .tel{display:inline-block;font:400 clamp(44px,11vw,104px)/1 var(--tit);text-decoration:none;margin:12px 0 10px}
+footer .fin{margin-top:40px;font-size:14px}
+footer :focus-visible{outline-color:#fff}
+
+/* pedido */
+.bar{position:fixed;inset:auto 12px 12px;z-index:20;max-width:560px;margin:auto;width:calc(100% - 24px);display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:8px 24px;border-radius:999px;background:var(--cafe);color:#fff;font-weight:700;font-size:17px;transform:translateY(120px);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility .35s}
+.hay .bar{transform:none;visibility:visible}
+.bar b{font:400 22px/1 var(--tit)}
+dialog{margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;border:0;border-radius:28px 28px 0 0;background:var(--crema);color:var(--cafe);padding:26px 20px 24px;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(75,36,23,.55)}
+dialog[open]{animation:sube .28s cubic-bezier(.2,.9,.3,1)}@keyframes sube{from{transform:translateY(60px);opacity:0}}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px;padding:32px}}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
+.dh h3{font-size:30px}.x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rosa2);font-size:24px;line-height:1}
+.op{display:flex;align-items:center;gap:12px;min-height:50px;font-size:17px;cursor:pointer}
+.op+.op{border-top:1px solid #ead9b8}.op input{width:22px;height:22px;accent-color:var(--fucsia)}.op span{flex:1}
+dialog fieldset+fieldset{margin-top:20px}dialog .btn{width:100%;margin-top:22px}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid #ead9b8}
+.it small{display:block;color:var(--cafe2);font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;font-size:18px}.tot b{font:400 32px/1 var(--tit);color:var(--fucsia)}
+.cam{display:grid;gap:14px}.cam label{font-size:15px;font-weight:700}.cam .in{margin-top:5px;display:block}
+.nt{font-size:14px;color:var(--cafe2);margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="demo">Demo de propuesta para Fabiana's Sweets, hecha por Pixel Studio Bolivia</div>
+
+<header class="top">
+ <div class="glas">
+  <div class="w"><a class="logo" href="#">Fabiana's Sweets</a><nav><a href="#catalogo">Catálogo</a><a href="#torta">Tu torta</a><a href="#contacto">Contacto</a></nav></div>
+  <svg id="drip" aria-hidden="true"></svg>
+ </div>
+ <div class="foto"><img src="img/torta-frutilla.jpg" alt="Torta de tres capas con crema y frutillas" fetchpriority="high"></div>
+ <div class="hola">
+  <h1>Una magia de sabor</h1>
+  <p>Queques, cheesecakes, brownies y tortas por pedido. Elige lo que se te antoja, mira el total y mándalo por WhatsApp.</p>
+  <div class="bts"><a class="btn" href="#catalogo">Hacer mi pedido</a><a class="btn l" href="#torta">Pedir una torta</a></div>
+ </div>
+</header>
+
+<main>
+<nav class="cats" id="catalogo" aria-label="Categorías"><div id="chips"></div></nav>
+<div class="w" id="lista"></div>
+
+<section id="torta"><form class="w" id="ft">
+ <div class="ti"><h2>La torta de tu cumpleaños</h2><p>Cuéntanos cómo la quieres y te pasamos el precio por WhatsApp.</p></div>
+ <fieldset><legend>¿Cuál se parece a la que buscas?</legend><div class="mod">
+  <label><input type="radio" name="mod" value="Con frutillas y crema" checked><img src="img/torta-frutilla.jpg" alt="" style="object-position:48% 76%">Con frutillas y crema</label>
+  <label><input type="radio" name="mod" value="Blanca con perlas doradas"><img src="img/torta-cumple.jpg" alt="" loading="lazy">Blanca con perlas doradas</label>
+  <label><input type="radio" name="mod" value="De zanahoria con nueces"><img src="img/torta-zanahoria.jpg" alt="" loading="lazy">De zanahoria con nueces</label>
+ </div></fieldset>
+ <div class="f">
+  <fieldset><legend>Sabor</legend><div class="sab">
+   <label><input type="radio" name="sab" value="Red velvet" checked><img src="img/sabor-red-velvet.jpg" alt="">Red velvet</label>
+   <label><input type="radio" name="sab" value="Vainilla"><img src="img/sabor-vainilla.jpg" alt="">Vainilla</label>
+   <label><input type="radio" name="sab" value="Chocolate"><img src="img/sabor-chocolate.jpg" alt="">Chocolate</label>
+   <label><input type="radio" name="sab" value="Zanahoria"><img src="img/sabor-zanahoria.jpg" alt="">Zanahoria</label>
+  </div></fieldset>
+  <div><span class="lb" id="lp">¿Para cuántas personas?</span><div class="num" role="group" aria-labelledby="lp"><button type="button" data-n="-5" aria-label="Menos personas">−</button><b id="per" aria-live="polite">15</b><button type="button" data-n="5" aria-label="Más personas">+</button></div></div>
+  <label><span class="lb">¿Qué mensaje lleva?</span><input class="in" id="msj" maxlength="60" placeholder="Feliz cumpleaños, Valentina"></label>
+  <label><span class="lb">¿Para qué fecha?</span><input class="in fecha" id="tf" type="date"></label>
+  <button class="btn">Consultar precio por WhatsApp</button>
+ </div>
+</form></section>
+
+<section class="pas w"><h2>Así de fácil es pedir</h2><ol>
+ <li>Elige tus postres y la cantidad.</li><li>Mira el total y pon la fecha en que los necesitas.</li><li>Mándalo por WhatsApp y te confirmamos.</li>
+</ol></section>
+</main>
+
+<footer id="contacto"><div class="w">
+ <h2>¿Se te antojó algo?</h2>
+ <a class="tel" href="https://wa.me/59162000368?text=Hola%20Fabiana%27s%20Sweets%2C%20quiero%20hacer%20un%20pedido">62000368</a>
+ <p>Escríbenos por WhatsApp. También estamos en TikTok como Fabiana's Sweets.</p>
+ <p class="fin">Página demo creada por Pixel Studio Bolivia</p>
+</div></footer>
+
+<button class="bar" id="bar"><span id="bn"></span><b id="bt"></b></button>
+<dialog id="dop" aria-labelledby="ot"></dialog>
+<dialog id="dped" aria-labelledby="pt"><div class="dh"><h3 class="t" id="pt">Tu pedido</h3><button class="x" aria-label="Cerrar">×</button></div>
+ <div id="its"></div><div class="tot"><span>Total</span><b id="tt"></b></div><p class="nt" id="avi" hidden></p>
+ <form id="fp" class="cam"><label>Tu nombre<input class="in" id="nom" autocomplete="name" required></label><label>¿Para qué fecha?<input class="in fecha" id="pf" type="date" required></label><label>Tu zona, para coordinar la entrega<input class="in" id="zon" placeholder="Opcional"></label><label>Algo más que debamos saber<input class="in" id="not" placeholder="Opcional"></label>
+ <button class="btn">Enviar pedido por WhatsApp</button></form></dialog>
+
+<script>
+{
+const WA='59162000368';
+// PRODUCTOS: id, nombre, precio en Bs (null = a consultar), detalle, opciones [nombre, precio], sabores
+const CATS=[
+ ['queques','Queques y tortas','Enteros, para compartir.',[
+  {id:'queque-chocolate',n:'Queque de chocolate',p:40},
+  {id:'queque-vainilla',n:'Queque de vainilla simple',p:25},
+  {id:'queque-nido',n:'Queque de Nido',p:null},
+  {id:'torta-brownie',n:'Torta brownie',p:120,d:'8 a 10 porciones'},
+  {id:'pie-limon',n:'Pie de limón',p:90,d:'8 a 12 personas'},
+  {id:'cheesecake-frutos',n:'Cheesecake de sabores',d:'Entero, de maracuyá u otros sabores',op:[['Maracuyá',180],['Otro sabor',null]]}]],
+ ['porciones','Postres personales','Para darte un gusto.',[
+  {id:'cheesecake',n:'Cheesecake',op:[['Porción',20],['Entero',160]],s:['Dulce de leche','Oreo','Frutos rojos']},
+  {id:'brownie',n:'Brownie clásico',p:8},
+  {id:'brownie-rv',n:'Brownie red velvet',p:8},
+  {id:'mousse',n:'Mousse de frutilla',op:[['Chico',8],['Grande',15]]},
+  {id:'carlota',n:'Carlota de limón',p:12},
+  {id:'mini-donas',n:'Mini donas',p:15,d:'8 unidades con toppings a elección'}]],
+ ['galletas','Galletas y roles','Grandes y con relleno.',[
+  {id:'galletas',n:'Galletas grandes',p:null,s:['Red velvet','Nido','Oreo','Chispas de chocolate','Red velvet rellena de cheesecake','Rellena de pie de limón','Rellena de Nutella']},
+  {id:'roles',n:'Roles de canela',p:null,d:'Con topping a elección',s:['Oreo','Nutella','Nutella y Oreo','Dulce de leche','Nutefresa','Chocolate','Frutos rojos']}]],
+ ['eventos','Para eventos','Bandejas listas para tu mesa dulce.',[
+  {id:'cupcakes',n:'Cupcakes personalizados',p:90,d:'12 unidades'},
+  {id:'cakepops',n:'Cake pops personalizados',p:90,d:'12 unidades'},
+  {id:'mini-brownies',n:'Mini brownies',p:125,d:'36 unidades'},
+  {id:'mini-flanes',n:'Mini flanes',p:200,d:'25 unidades'},
+  {id:'shots',n:'Shots de mousse de frutilla',p:170,d:'50 unidades'},
+  {id:'mini-galletas',n:'Mini galletas',p:200,d:'100 unidades'}]]
+];
+const $=i=>document.getElementById(i), bs=v=>v==null?'A consultar':'Bs '+v;
+const P={};CATS.forEach(c=>c[3].forEach(x=>P[x.id]=x));
+const precio=x=>x.op?x.op.map(o=>o[1]).filter(v=>v!=null).map(v=>'Bs '+v).join(' / '):bs(x.p);
+
+$('chips').innerHTML=CATS.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('');
+$('lista').innerHTML=CATS.map(c=>`<section class="cat" id="${c[0]}"><h2>${c[1]}</h2><p>${c[2]}</p><div class="g">${c[3].map(x=>`<article class="p"><div class="im"><img src="img/${x.id}.jpg" alt="${x.n}" loading="lazy"></div><button data-id="${x.id}">+</button><h3>${x.n}</h3>${x.d||x.s?`<small>${x.d||x.s.length+' sabores'}</small>`:''}<p class="pr${!x.op&&x.p==null?' c':''}">${precio(x)}</p></article>`).join('')}</div></section>`).join('');
+
+// carrito: clave "id|opción|sabor" -> cantidad
+let car={};
+try{const g=JSON.parse(localStorage.getItem('fabianas')||'{}');for(const k in g)if(P[k.split('|')[0]]&&g[k]>0)car[k]=g[k]}catch(e){}
+const lin=k=>{const [id,o,s]=k.split('|'),x=P[id],op=x.op&&(x.op.find(a=>a[0]===o)||x.op[0]);return{n:x.n,det:[op&&op[0],s,!s&&x.d].filter(Boolean).join(', '),p:op?op[1]:x.p,q:car[k]}};
+function pinta(){
+ try{localStorage.setItem('fabianas',JSON.stringify(car))}catch(e){}
+ const ks=Object.keys(car),L=ks.map(lin),t=L.reduce((a,l)=>a+(l.p||0)*l.q,0),n=L.reduce((a,l)=>a+l.q,0),falta=L.some(l=>l.p==null);
+ document.body.classList.toggle('hay',n>0);
+ $('bn').textContent='Ver pedido ('+n+')';$('bt').textContent=t?'Bs '+t:'A consultar';$('tt').textContent=t?'Bs '+t:'A consultar';
+ $('avi').hidden=!falta;$('avi').textContent='Hay productos sin precio en tu pedido. Te confirmamos el total por WhatsApp.';$('avi').style.cssText='margin:-6px 0 16px';
+ document.querySelectorAll('.p button').forEach(b=>{const q=ks.filter(k=>k.split('|')[0]===b.dataset.id).reduce((a,k)=>a+car[k],0);b.textContent=q||'+';b.classList.toggle('si',q>0);b.setAttribute('aria-label','Agregar '+P[b.dataset.id].n+(q?', llevas '+q:''))});
+ $('its').innerHTML=ks.map((k,i)=>`<div class="it"><div>${L[i].n}<small>${L[i].det?L[i].det+'<br>':''}${L[i].p==null?'Precio a consultar':'Bs '+L[i].p*L[i].q}</small></div><div class="num"><button data-k="${k}" data-d="-1" aria-label="Quitar uno de ${L[i].n}">−</button><b>${L[i].q}</b><button data-k="${k}" data-d="1" aria-label="Agregar uno de ${L[i].n}">+</button></div></div>`).join('');
+ if(!n&&$('dped').open)$('dped').close();
+}
+const suma=(k,d)=>{car[k]=(car[k]||0)+d;if(car[k]<1)delete car[k];pinta()};
+
+$('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=P[b.dataset.id];
+ if(!x.op&&!x.s)return suma(x.id+'||',1);
+ const rad=(n,a)=>a.map((o,i)=>`<label class="op"><input type="radio" name="${n}" value="${o[0]}"${i?'':' checked'}><span>${o[0]}</span>${o.length>1?`<b>${bs(o[1])}</b>`:''}</label>`).join('');
+ $('dop').innerHTML=`<div class="dh"><h3 class="t" id="ot">${x.n}</h3><button class="x" aria-label="Cerrar">×</button></div><form>${x.op?`<fieldset><legend>${x.s||x.id==='mousse'?'Tamaño':'Sabor'}</legend>${rad('o',x.op)}</fieldset>`:''}${x.s?`<fieldset><legend>${x.id==='roles'?'Topping':'Sabor'}</legend>${rad('s',x.s.map(s=>[s]))}</fieldset>`:''}<button class="btn">Agregar al pedido</button></form>`;
+ $('dop').querySelector('form').onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target);suma([x.id,f.get('o')||'',f.get('s')||''].join('|'),1);$('dop').close()};
+ $('dop').showModal()};
+$('its').onclick=e=>{const b=e.target.closest('button');if(b)suma(b.dataset.k,+b.dataset.d)};
+$('bar').onclick=()=>$('dped').showModal();
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()}));
+
+// WhatsApp
+const fecha=v=>v?new Date(v+'T12:00').toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'}):'';
+const manda=t=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+const h=new Date(),hoy=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0');
+document.querySelectorAll('.fecha').forEach(i=>i.min=hoy);
+$('fp').onsubmit=e=>{e.preventDefault();const L=Object.keys(car).map(lin),t=L.reduce((a,l)=>a+(l.p||0)*l.q,0),falta=L.some(l=>l.p==null);
+ manda(["Hola Fabiana's Sweets, quiero hacer este pedido:",'',...L.map(l=>`${l.q} x ${l.n}${l.det?' ('+l.det+')':''}: ${l.p==null?'a consultar':'Bs '+l.p*l.q}`),'',`Total: ${t?'Bs '+t:'a consultar'}${t&&falta?' más lo que falta consultar':''}`,'','Nombre: '+$('nom').value.trim(),'Fecha: '+fecha($('pf').value),$('zon').value.trim()&&'Zona: '+$('zon').value.trim(),$('not').value.trim()&&'Nota: '+$('not').value.trim()].filter((x,i,a)=>x||(x===''&&i<a.length-2)).join('\n'))};
+let per=15;
+$('ft').onclick=e=>{const b=e.target.closest('[data-n]');if(b){per=Math.min(100,Math.max(5,per+ +b.dataset.n));$('per').textContent=per}};
+$('ft').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ manda(["Hola Fabiana's Sweets, quiero consultar el precio de una torta:",'','Modelo: '+f.get('mod'),'Sabor: '+f.get('sab'),'Para '+per+' personas',$('msj').value.trim()&&'Mensaje: '+$('msj').value.trim(),$('tf').value&&'Fecha: '+fecha($('tf').value)].filter((x,i)=>x||i===1).join('\n'))};
+
+// glaseado: gotas de ancho fijo para que no se deformen en pantallas grandes
+const drip=$('drip'),GO=[[46,62],[30,22],[38,84],[52,34],[34,58],[28,14],[44,98],[40,30],[30,66],[48,40]];
+function glas(){const W=drip.clientWidth;let x=-14,i=0,d='M-14 0V8',pt='';
+ while(x<W+20){const [w,l]=GO[i%GO.length],r=w/2,g=22,y=Math.max(l-r,10);
+  d+=`V${y}a${r} ${r} 0 0 0 ${w} 0V16a${g/2} ${g/2} 0 0 1 ${g} 0`;
+  if(i%3===0)pt+=`<circle cx="${x+r}" cy="${y-2}" r="7" fill="${i%2?'#E59A33':'#E83FA8'}"/>`;
+  x+=w+g;i++}
+ drip.innerHTML=`<path d="${d}V0Z" fill="#EAB6E0"/>${pt}`}
+glas();const ro=new ResizeObserver(glas);ro.observe(drip);
+
+// categoría activa
+const ch=[...$('chips').children],secs=CATS.map(c=>$(c[0]));
+function activa(){let a=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)a=i});if(a===activa.u)return;activa.u=a;ch.forEach((c,i)=>c.classList.toggle('on',i===a));if(a>=0){const c=ch[a],n=$('catalogo');n.scrollTo({left:c.offsetLeft-20,behavior:'smooth'})}}
+addEventListener('scroll',activa,{passive:true});activa();
+pinta();
+}
+</script>
+</body></html>
